@@ -364,6 +364,14 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .vsel{max-width:58%;font:inherit;font-weight:700;color:var(--ink);background:rgba(120,130,170,.14);border:0;border-radius:12px;padding:8px 10px}
 .vnote{flex:1;font-size:13px;color:#e4577a;font-weight:700;line-height:1.35}
 #vTest{padding:8px 16px;font-size:14px}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vchips .pill{padding:7px 12px;font-size:13px;border-radius:12px;background:rgba(120,130,170,.14);border:0;box-shadow:none;color:var(--ink)}
+.vchips .pill.sel{background:linear-gradient(160deg,var(--ac2),var(--ac));color:#fff}
+.row.vst{flex-wrap:wrap;gap:8px}
+.rtx b{color:#6a7aa8;font-weight:800;font-size:14px;margin-left:auto}
+.vtxt{flex:1 1 100%;font:inherit;font-weight:700;color:var(--ink);background:rgba(120,130,170,.14);border:0;border-radius:12px;padding:10px 12px;outline:0}
+.vst .rtx{flex:1 1 100%}
+.vst .vchips{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -400,6 +408,10 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
     <label class="row"><span class="rtx"><i class="ri" style="--rc:#1fb5a5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></i>Đọc câu hỏi và khen</span><input type="checkbox" id="sVoice"></label>
     <div class="row"><span class="rtx">Giọng đọc</span><select id="sVname" class="vsel"></select></div>
     <div class="row" id="vNoteRow"><span id="vNote" class="vnote"></span></div>
+    <div class="row vst"><span class="rtx">Kiểu giọng</span><div class="vchips" id="vStyles"></div></div>
+    <div class="row sl"><span class="rtx"><i class="ri" style="--rc:#8b5cf2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></i>Tông giọng<b id="vpV"></b></span><input type="range" id="sVp" min="50" max="200"></div>
+    <div class="row sl"><span class="rtx"><i class="ri" style="--rc:#1fb5a5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></i>Tốc độ nói<b id="vrV"></b></span><input type="range" id="sVr" min="50" max="150"></div>
+    <div class="row vst"><span class="rtx">Đọc chữ “bé” thành</span><div class="vchips" id="vBeChips"></div><input id="vBe" class="vtxt" type="text" maxlength="12" placeholder="Hoặc tự gõ cách đọc"></div>
     <div class="row"><span class="rtx">Nghe thử giọng</span><button class="pill" id="vTest">Nghe thử</button></div>
   </div>
   <div class="panel" id="tab-ver" style="display:none">
@@ -474,7 +486,7 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='1.5.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='1.6.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -1619,7 +1631,11 @@ function startMusic(){clearInterval(mtimer);mtimer=setInterval(()=>{tone(MEL[mi+
 $('musicBtn').onclick=()=>{S.set.music=S.set.music?0:1;save();setIcons();ac();startMusic()};
 /* ---- Giọng đọc tiếng Việt: chọn đúng giọng vi-VN, chuẩn hoá chữ trước khi đọc ---- */
 let VOICES=[];
-function loadVoices(){try{VOICES=(speechSynthesis.getVoices()||[]).filter(v=>/^vi/i.test(v.lang)||/viet/i.test(v.name))}catch(e){}}
+function loadVoices(){try{
+  const all=(speechSynthesis.getVoices()||[]).filter(v=>/^vi/i.test(v.lang)||/viet/i.test(v.name)),last={};
+  all.forEach(v=>{if(!last[v.name])last[v.name]=v});   /* trùng tên (vd. 2 giọng "Linh") thì chỉ giữ giọng đầu danh sách */
+  VOICES=all.filter(v=>last[v.name]===v);
+}catch(e){}}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(window.fillVoices)fillVoices()})}catch(e){}
 function pickVoice(){
   if(!VOICES.length)loadVoices();
@@ -1627,15 +1643,34 @@ function pickVoice(){
   return VOICES.find(v=>/enhanced|premium|nâng cao/i.test(v.name))||VOICES.find(v=>/linh/i.test(v.name))||VOICES[0]||null;
 }
 function normSpeech(t){
-  return String(t).normalize('NFC').replace(/<[^>]*>/g,' ').replace(/[−–—]/g,' trừ ').replace(/×/g,' nhân ').replace(/÷/g,' chia ').replace(/\s+/g,' ').trim().toLowerCase();
+  let r=String(t).normalize('NFC').replace(/<[^>]*>/g,' ').replace(/[−–—]/g,' trừ ').replace(/×/g,' nhân ').replace(/÷/g,' chia ').replace(/\s+/g,' ').trim().toLowerCase();
+  if(S.set.vbe)r=r.replace(/(^|[^\p{L}])bé(?![\p{L}])/gu,'$1'+S.set.vbe);   /* chữ "bé" có thể bị đọc sai: cho phép đọc thay bằng chữ khác */
+  return r;
 }
 function speak(t,o){try{if(!S.set.voice||!('speechSynthesis'in window))return;if(!(o&&o.queue))speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(normSpeech(t)),v=pickVoice();
-  u.lang=v?v.lang:'vi-VN';if(v)u.voice=v;u.rate=.9;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+  u.lang=v?v.lang:'vi-VN';if(v)u.voice=v;u.rate=S.set.vr||.9;u.pitch=S.set.vp||1.05;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- Cài đặt ---------- */
 $('setBtn').onclick=()=>{buildSet();show('settings')};
 $('setBack').onclick=()=>{buildHome();show('home')};
+const VSTYLES=[['Chuẩn',1.05,.9],['Vui tươi',1.4,1],['Trầm ấm',.75,.85],['Cô giáo',.95,.8],['Bạn nhí',1.75,1.05],['Chú robot',.55,.9]];
+function showVoiceCfg(){
+  const vp=S.set.vp||1.05,vr=S.set.vr||.9;
+  $('sVp').value=Math.round(vp*100);$('sVr').value=Math.round(vr*100);
+  $('vpV').textContent=' '+vp.toFixed(2);$('vrV').textContent=' '+vr.toFixed(2);
+  $('vStyles').innerHTML=VSTYLES.map((x,i)=>`<button class="pill ${Math.abs(x[1]-vp)<.01&&Math.abs(x[2]-vr)<.01?'sel':''}" data-vs="${i}">${x[0]}</button>`).join('');
+  const be=S.set.vbe||'';
+  $('vBeChips').innerHTML=[['bé','Giữ nguyên'],['em','Em'],['con','Con'],['bạn','Bạn']].map(x=>`<button class="pill ${(x[0]==='bé'?be==='':be===x[0])?'sel':''}" data-be="${x[0]}">${x[1]}</button>`).join('');
+  if(document.activeElement!==$('vBe'))$('vBe').value=['','em','con','bạn'].includes(be)?'':be;
+  updP();
+}
+$('vBeChips').onclick=e=>{const b=e.target.closest('[data-be]');if(!b)return;S.set.vbe=b.dataset.be==='bé'?'':b.dataset.be;save();showVoiceCfg();speak('Đúng rồi, bé giỏi lắm!')};
+$('vBe').onchange=e=>{S.set.vbe=e.target.value.trim().toLowerCase();save();showVoiceCfg();speak('Đúng rồi, bé giỏi lắm!')};
+$('vStyles').onclick=e=>{const b=e.target.closest('[data-vs]');if(!b)return;const x=VSTYLES[b.dataset.vs];S.set.vp=x[1];S.set.vr=x[2];save();showVoiceCfg();speak('Đúng rồi, bé giỏi lắm!')};
+$('sVp').oninput=e=>{S.set.vp=e.target.value/100;$('vpV').textContent=' '+S.set.vp.toFixed(2);updP()};
+$('sVr').oninput=e=>{S.set.vr=e.target.value/100;$('vrV').textContent=' '+S.set.vr.toFixed(2);updP()};
+$('sVp').onchange=$('sVr').onchange=()=>{save();showVoiceCfg();speak('Đúng rồi, bé giỏi lắm!')};
 function fillVoices(){
   const sel=$('sVname');if(!sel)return;loadVoices();
   sel.innerHTML=VOICES.length?VOICES.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}</option>`).join(''):'<option value="">Mặc định</option>';
@@ -1645,7 +1680,7 @@ function fillVoices(){
 }
 $('sVname').onchange=e=>{S.set.vname=e.target.value;save();speak('Đúng rồi, bé giỏi lắm!')};
 $('vTest').onclick=()=>speak('Đúng rồi, bé giỏi lắm!');
-function buildSet(){fillVoices();
+function buildSet(){fillVoices();showVoiceCfg();
   $('sMusic').checked=!!S.set.music;$('sSfx').checked=!!S.set.sfx;$('sVoice').checked=!!S.set.voice;
   $('sMv').value=S.set.mv*100;$('sSv').value=S.set.sv*100;
   updP();$('vCur').textContent=APP_VERSION;
@@ -1656,7 +1691,7 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]
   $('tab-snd').style.display=b.dataset.tab==='snd'?'':'none';$('tab-ver').style.display=b.dataset.tab==='ver'?'':'none';$('vChk').style.display=b.dataset.tab==='ver'?'block':'none'};
 [['sMusic','music'],['sSfx','sfx'],['sVoice','voice']].forEach(([id,k])=>$(id).onchange=e=>{S.set[k]=e.target.checked?1:0;save();setIcons();ac();if(k==='music')startMusic();if(k==='sfx')tone(660,.15)});
 $('sMv').oninput=e=>{S.set.mv=e.target.value/100;save();ac();startMusic()};
-function updP(){document.querySelectorAll('#settings input[type=range]').forEach(r=>r.style.setProperty('--p',r.value+'%'))}
+function updP(){document.querySelectorAll('#settings input[type=range]').forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'))}
 document.querySelectorAll('#settings input[type=range]').forEach(r=>r.addEventListener('input',updP));
 $('sSv').onchange=e=>{S.set.sv=e.target.value/100;save();tone(660,.15)};
 
