@@ -1170,6 +1170,24 @@ html[data-theme=dark] .shopt .shp{background:rgba(255,255,255,.1)}
 #roomShop .shopt.no .shp{background:rgba(227,93,93,.12);color:#d04a4a}
 #roomShop .shopt.hide .shp{background:rgba(120,130,170,.18);color:#5a6a98}
 .shopt .shtag,#roomShop .shopt .shtag{top:48px;left:14px}.shopt .shok,#roomShop .shopt .shok{top:48px;right:14px}
+
+/* ===== v3.10.0: Tiệm Kem Capy + hub công viên gọn (thẻ ngang) ===== */
+.park-games{grid-template-columns:1fr!important;gap:10px}
+.pg-card{display:grid!important;grid-template-columns:104px minmax(0,1fr);grid-auto-rows:auto;column-gap:12px;row-gap:3px;text-align:left!important;align-items:center;justify-items:start;padding:10px 12px!important}
+.pg-card .pg-art{grid-row:1/5;grid-column:1;width:104px;height:70px}
+.pg-card .pg-title,.pg-card .pg-tag,.pg-card .pg-desc,.pg-card .pg-go{grid-column:2}
+.pg-title{font-size:17px}.pg-desc{font-size:12.5px}.pg-card .pg-go{margin-top:2px;padding:5px 14px}
+.pg-card.ice{background:linear-gradient(160deg,rgba(228,244,255,.85),rgba(204,230,255,.55))}
+.pg-card.ice.sel{border-color:#2f9fd6;background:linear-gradient(160deg,rgba(214,238,255,.95),rgba(190,224,255,.7))}
+.pg-card.ice .pg-go{--ac:#1c96c5;--ac2:#5ccdf0}
+.park-setup-hero.ice{background:linear-gradient(160deg,rgba(228,244,255,.85),rgba(204,230,255,.55))}
+html[data-theme=dark] .pg-card.ice,html[data-theme=dark] .park-setup-hero.ice{background:linear-gradient(160deg,#1e3550,#172840)}
+.ice-pop{animation:icePop .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes icePop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.ice-spk{animation:iceTw 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes iceTw{50%{opacity:.35}}
+.mnote{display:flex;align-items:center;justify-content:center;gap:6px}
+.mnote svg{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -1269,6 +1287,26 @@ html[data-theme=dark] .shopt .shp{background:rgba(255,255,255,.1)}
         <div class="pg-desc">Tích luỹ nguyên liệu (1–10 điểm) &amp; nấu món ngon</div>
         <span class="pg-go">Chọn chơi ›</span>
       </button>
+
+      <button type="button" class="pg-card ice" data-pg="ice">
+        <div class="pg-art">
+          <svg viewBox="0 0 140 76">
+            <ellipse cx="70" cy="70" rx="44" ry="5" fill="rgba(30,90,140,.16)"/>
+            <path d="M46 20c0 22 12 32 14 40h20c2-8 14-18 14-40z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="2"/>
+            <clipPath id="hubIce"><path d="M47 22c0 20 12 30 14 38h18c2-8 14-18 14-38z"/></clipPath>
+            <g clip-path="url(#hubIce)"><rect x="40" y="48" width="60" height="14" fill="#ffd36a"/><rect x="40" y="38" width="60" height="10" fill="#ff8fb1"/><rect x="40" y="28" width="60" height="10" fill="#a78bfa"/><rect x="40" y="18" width="60" height="10" fill="#6cc3ff"/></g>
+            <rect x="67" y="60" width="6" height="8" fill="#cfe7ff"/><ellipse cx="70" cy="69" rx="15" ry="3.5" fill="#cfe7ff"/>
+            <circle cx="70" cy="13" r="6.5" fill="#e11d48"/><circle cx="68" cy="11" r="1.8" fill="#fda4af"/>
+            <path d="M72 8c1-5 5-6 8-5" stroke="#3a7d44" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M92 18l22-12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M92 18l22-12" stroke="#e63946" stroke-width="5" stroke-dasharray="3 4"/>
+            <path d="M28 14l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7z" fill="#ffd23a"/>
+          </svg>
+        </div>
+        <div class="pg-title">Tiệm Kem Capy</div>
+        <span class="pg-tag">50 điểm nguyên liệu</span>
+        <div class="pg-desc">Xếp từng lớp kem, rắc topping thật xinh</div>
+        <span class="pg-go">Chọn chơi ›</span>
+      </button>
     </div>
   </div>
 </section>
@@ -1365,6 +1403,7 @@ html[data-theme=dark] .shopt .shp{background:rgba(255,255,255,.1)}
       <div class="s" id="rqs"></div>
       <div class="em" id="rqem"></div>
       <div class="t" id="rqt"></div>
+      <button class="spk" id="rspk" title="Đọc câu hỏi"></button>
     </div>
     <div class="opts" id="ropts"></div>
   </div>
@@ -3342,6 +3381,153 @@ const DISH_SVG = {
   </svg>`
 };
 
+
+/* ---------- Game Làm Kem (Tiệm Kem Capy) — cùng cơ chế với Nấu Ăn ---------- */
+const iceScoop = (a, b) => `<svg viewBox="0 0 48 48"><path d="M7 30a17 17 0 0 1 34 0c0 4-4 5-6 3-2 4-7 4-11 0-4 4-9 4-11 0-2 2-6 1-6-3z" fill="${a}"/><path d="M13 24a12 12 0 0 1 9-9" stroke="${b}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M15 35l5 10 5-10z" fill="#e8b66f"/></svg>`;
+Object.assign(ING_SVG, {
+  ice_blue: iceScoop('#4da3ff', '#b5d8ff'), ice_purple: iceScoop('#8b5cf6', '#d3c2ff'), ice_pink: iceScoop('#ff7eb6', '#ffc9e0'),
+  ice_orange: iceScoop('#ffa94d', '#ffd9a8'), ice_yellow: iceScoop('#ffe066', '#fff3b0'), ice_vanilla: iceScoop('#fbe7b8', '#fffaf0'),
+  ice_choco: iceScoop('#7b4a2a', '#b98a62'), ice_straw: iceScoop('#ff8fb1', '#ffd0df'), ice_snow: iceScoop('#7fd4ff', '#d6f3ff'),
+  ice_grape: iceScoop('#9b6bd6', '#dcc6ff'),
+  cone: `<svg viewBox="0 0 48 48"><path d="M12 18h24L24 45z" fill="#e8b66f"/><path d="M17 24l11 12M24 20l12 12M14 31l7 7M31 20l-15 15M24 20L13 31" stroke="#c98d45" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="24" cy="18" rx="12" ry="4" fill="#f4cf8f"/></svg>`,
+  cherry: `<svg viewBox="0 0 48 48"><path d="M26 18c1-8 5-11 11-11" stroke="#3a7d44" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="23" cy="31" r="11" fill="#e11d48"/><circle cx="19" cy="27" r="3" fill="#fda4af"/><path d="M27 9c3-3 8-2 9 1-3 2-7 2-9-1z" fill="#52b788"/></svg>`,
+  sprinkles: `<svg viewBox="0 0 48 48"><g stroke-width="4.5" stroke-linecap="round"><path d="M10 14l7 3" stroke="#ff5d8f"/><path d="M26 8l3 7" stroke="#4da3ff"/><path d="M36 20l7-2" stroke="#ffd23a"/><path d="M14 28l8-3" stroke="#52b788"/><path d="M30 31l6 5" stroke="#8b5cf6"/><path d="M12 40l5-4" stroke="#ffa94d"/><path d="M24 22l4 5" stroke="#ff5d8f"/><path d="M38 36l1 7" stroke="#4da3ff"/></g></svg>`,
+  wafer: `<svg viewBox="0 0 48 48"><g transform="rotate(35 24 24)"><rect x="19" y="3" width="10" height="42" rx="4" fill="#f4d9a6"/><path d="M19 10h10M19 17h10M19 24h10M19 31h10M19 38h10" stroke="#d9b06b" stroke-width="2"/><rect x="19" y="3" width="10" height="6" rx="3" fill="#e63946"/></g></svg>`,
+  straw: `<svg viewBox="0 0 48 48"><path d="M10 44L30 8h10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 44L30 8h10" stroke="#e63946" stroke-width="7" fill="none" stroke-dasharray="4 5"/></svg>`,
+  shell: `<svg viewBox="0 0 48 48"><path d="M24 6C10 6 4 20 6 34c1 4 6 8 18 8s17-4 18-8C44 20 38 6 24 6z" fill="#ffb26b"/><path d="M24 8v34M16 10l-4 30M32 10l4 30M9 18l12 24M39 18L27 42" stroke="#ff7ab0" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`,
+  ginger: `<svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="8" fill="#c8843c"/><path d="M12 22l12 2 12-2 4 8-9 2v14h-5v-9h-4v9h-5V32l-9-2z" fill="#c8843c"/><circle cx="21" cy="11" r="1.4" fill="#fff"/><circle cx="27" cy="11" r="1.4" fill="#fff"/><path d="M21 15q3 2 6 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="28" r="1.6" fill="#ff5d8f"/></svg>`,
+  lemon: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#ffd23a"/><circle cx="24" cy="24" r="14" fill="#fff3a8"/><path d="M24 24V10M24 24l12-7M24 24l12 7M24 24V38M24 24l-12 7M24 24l-12-7" stroke="#ffd23a" stroke-width="2"/></svg>`,
+  whip: `<svg viewBox="0 0 48 48"><path d="M8 40c-3 0-4-6 2-7-3-5 3-9 8-7-1-6 9-9 12-3 6-1 9 5 6 9 5 1 5 8 0 8z" fill="#fff" stroke="#e2d6f3" stroke-width="1.5"/><path d="M14 36c6 2 14 2 20 0" stroke="#e2d6f3" stroke-width="1.6" fill="none"/></svg>`,
+  star: `<svg viewBox="0 0 48 48"><path d="M24 4l5.6 12 13 1.6-9.6 9 2.6 13L24 33.2 12.4 39.6 15 26.6 5.4 17.6l13-1.6z" fill="#ffd23a" stroke="#f2a100" stroke-width="2" stroke-linejoin="round"/></svg>`
+});
+
+const ICE_DISHES = [
+  { id: 'rainbow', name: 'Kem Ly Cầu Vồng', emoji: '🍨', shape: 'cup', ings: [
+    { id: 'l1', n: 'Kem xanh biển', k: 'ice_blue', t: 'layer', c: '#4da3ff' },
+    { id: 'l2', n: 'Kem nho tím', k: 'ice_purple', t: 'layer', c: '#8b5cf6' },
+    { id: 'l3', n: 'Kem dâu hồng', k: 'ice_pink', t: 'layer', c: '#ff7eb6' },
+    { id: 'l4', n: 'Kem cam', k: 'ice_orange', t: 'layer', c: '#ffa94d' },
+    { id: 'l5', n: 'Kem chanh vàng', k: 'ice_yellow', t: 'layer', c: '#ffe066' },
+    { id: 't1', n: 'Quả anh đào', k: 'cherry', t: 'top' },
+    { id: 't2', n: 'Kẹo rắc', k: 'sprinkles', t: 'top' },
+    { id: 't3', n: 'Ống quế', k: 'wafer', t: 'top' }
+  ] },
+  { id: 'cone', name: 'Kem Ốc Quế', emoji: '🍦', shape: 'cone', ings: [
+    { id: 'c0', n: 'Ốc quế', k: 'cone', t: 'cone' },
+    { id: 's1', n: 'Kem vani', k: 'ice_vanilla', t: 'scoop', c: '#fbe7b8' },
+    { id: 's2', n: 'Kem dâu', k: 'ice_straw', t: 'scoop', c: '#ff8fb1' },
+    { id: 's3', n: 'Kem socola', k: 'ice_choco', t: 'scoop', c: '#7b4a2a' },
+    { id: 't1', n: 'Quả anh đào', k: 'cherry', t: 'top' },
+    { id: 't2', n: 'Kẹo rắc', k: 'sprinkles', t: 'top' },
+    { id: 't3', n: 'Ống quế', k: 'wafer', t: 'top' }
+  ] },
+  { id: 'snow', name: 'Kem Tuyết Biển', emoji: '🍧', shape: 'cup', ings: [
+    { id: 'l1', n: 'Đá bào xanh', k: 'ice_snow', t: 'layer', c: '#7fd4ff' },
+    { id: 'l2', n: 'Siro nho', k: 'ice_grape', t: 'layer', c: '#a78bfa' },
+    { id: 'l3', n: 'Siro dâu', k: 'ice_pink', t: 'layer', c: '#f9a8d4' },
+    { id: 't1', n: 'Vỏ sò kẹo', k: 'shell', t: 'top' },
+    { id: 't2', n: 'Bánh gừng', k: 'ginger', t: 'top' },
+    { id: 't3', n: 'Quả mọng', k: 'berry', t: 'top' },
+    { id: 't4', n: 'Lát chanh', k: 'lemon', t: 'top' },
+    { id: 't5', n: 'Ống hút kẹo', k: 'straw', t: 'top' }
+  ] },
+  { id: 'sundae', name: 'Kem Sundae Dâu', emoji: '🍓', shape: 'cup', ings: [
+    { id: 'l1', n: 'Kem vani', k: 'ice_vanilla', t: 'layer', c: '#fbe7b8' },
+    { id: 'l2', n: 'Kem dâu', k: 'ice_straw', t: 'layer', c: '#ff6b8b' },
+    { id: 'l3', n: 'Kem socola', k: 'ice_choco', t: 'layer', c: '#7b4a2a' },
+    { id: 't1', n: 'Kem tươi', k: 'whip', t: 'top' },
+    { id: 't2', n: 'Quả anh đào', k: 'cherry', t: 'top' },
+    { id: 't3', n: 'Kẹo ngôi sao', k: 'star', t: 'top' }
+  ] }
+];
+let selectedIceId = 'rainbow';
+const isIceGame = () => parkGame === 'ice';
+const activeDishes = () => (isIceGame() ? ICE_DISHES : COOK_DISHES);
+const activeDishId = () => (isIceGame() ? selectedIceId : selectedDishId);
+
+function iceInner(k) { return (ING_SVG[k] || '').replace(/^<svg[^>]*>|<\/svg>$/g, ''); }
+
+function iceDishArt(d) {
+  const L = d.ings.filter(i => i.t === 'layer' || i.t === 'scoop');
+  const tops = d.ings.filter(i => i.t === 'top');
+  const slots = d.shape === 'cone'
+    ? [[90, -4, .62], [112, 14, .52], [68, 14, .52]]
+    : [[70, 22, .6], [112, 20, .6], [90, 4, .62]];
+  let g = '';
+  if (d.shape === 'cone') {
+    g += `<ellipse cx="90" cy="124" rx="52" ry="9" fill="rgba(30,90,140,.14)"/><path d="M70 66h40L90 122z" fill="#e8b66f"/><path d="M76 74l16 18M86 68l18 20M72 84l10 12" stroke="#c98d45" stroke-width="1.6" stroke-linecap="round"/>`;
+    const ys = [60, 40, 20], rs = [21, 19, 17];
+    L.slice(0, 3).forEach((l, i) => { g += `<ellipse cx="90" cy="${ys[i] + rs[i] * .72}" rx="${rs[i] * 1.06}" ry="${rs[i] * .3}" fill="${l.c}"/><circle cx="90" cy="${ys[i]}" r="${rs[i]}" fill="${l.c}"/><ellipse cx="90" cy="${ys[i] + rs[i] * .72}" rx="${rs[i] * 1.06}" ry="${rs[i] * .3}" fill="rgba(0,0,0,.1)"/>`; });
+  } else {
+    g += `<ellipse cx="90" cy="122" rx="54" ry="9" fill="rgba(30,90,140,.14)"/><rect x="84" y="94" width="12" height="20" fill="#cfe7ff"/><ellipse cx="90" cy="115" rx="27" ry="6" fill="#cfe7ff"/>`;
+    g += `<clipPath id="ic_${d.id}"><path d="M54 36C54 70 71 84 73 96h34c2-12 19-26 19-60z"/></clipPath><g clip-path="url(#ic_${d.id})">`;
+    const h = 62 / L.length;
+    L.forEach((l, i) => { g += `<rect x="40" y="${96 - (i + 1) * h}" width="100" height="${h + .5}" fill="${l.c}"/>`; });
+    g += `</g><path d="M54 36C54 70 71 84 73 96h34c2-12 19-26 19-60z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.5"/>`;
+  }
+  tops.slice(0, 3).forEach((t, i) => { const [x, y, sc] = slots[i]; g += `<g transform="translate(${x - 24 * sc} ${y - 24 * sc}) scale(${sc})">${iceInner(t.k)}</g>`; });
+  return `<svg viewBox="0 -16 180 156" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+ICE_DISHES.forEach(d => { DISH_SVG[d.id] = iceDishArt(d); });
+
+function renderIceScene(dish, ings, finale) {
+  const L = ings.filter(i => i.t === 'layer' || i.t === 'scoop');
+  const tops = ings.filter(i => i.t === 'top');
+  const frac = i => Math.min(1, i.cur / i.req);
+  const BODY = 'M380 118C380 215 430 262 430 290L530 290C530 262 580 215 580 118Z';
+  let g = '';
+  const place = (t, cx, cy, sc, rot) => `<g transform="translate(${cx - 24 * sc} ${cy - 24 * sc}) rotate(${rot} ${24 * sc} ${24 * sc}) scale(${sc})">${iceInner(t.k)}</g>`;
+  const topHtml = slots => {
+    let n = 0, h = '';
+    tops.forEach(t => {
+      if (t.cur <= 0) return;
+      const f = frac(t), pop = .4 + .6 * f;
+      const sl = t.k === 'straw' ? { x: slots.straw[0], y: slots.straw[1], s: 2.3, r: 6 } : slots.list[n++ % slots.list.length];
+      h += `<g class="ice-pop">${place(t, sl.x, sl.y, sl.s * pop, sl.r)}</g>`;
+    });
+    return h;
+  };
+  if (dish.shape === 'cone') {
+    const cone = ings.find(i => i.t === 'cone');
+    const cf = cone ? frac(cone) : 1;
+    g += `<ellipse cx="480" cy="384" rx="96" ry="12" fill="rgba(90,30,60,.28)"/>`;
+    if (!cone || cone.cur > 0) g += `<g transform="translate(480 376) scale(${.55 + .45 * cf}) translate(-480 -376)"><path d="M424 208h112L480 376z" fill="#e8b66f"/><path d="M446 226l52 60M470 214l56 64M432 250l34 40M514 218L452 290M540 214L470 332M430 224l76 100" stroke="#c98d45" stroke-width="3" stroke-linecap="round"/><ellipse cx="480" cy="208" rx="56" ry="12" fill="#f4cf8f"/></g>`;
+    const pos = [{ y: 192, r: 54 }, { y: 142, r: 50 }, { y: 94, r: 46 }];
+    L.slice(0, 3).forEach((l, i) => {
+      if (l.cur <= 0) return;
+      const p = pos[i], sc = .4 + .6 * frac(l);
+      g += `<g transform="translate(480 ${p.y}) scale(${sc})"><ellipse cx="0" cy="${p.r * .72}" rx="${p.r * 1.08}" ry="${p.r * .32}" fill="${l.c}"/><circle r="${p.r}" fill="${l.c}"/><ellipse cx="0" cy="${p.r * .72}" rx="${p.r * 1.08}" ry="${p.r * .32}" fill="rgba(0,0,0,.1)"/><path d="M${-p.r * .62} ${-p.r * .25}a${p.r * .72} ${p.r * .72} 0 0 1 ${p.r * .5} ${-p.r * .46}" stroke="rgba(255,255,255,.75)" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+    });
+    g += topHtml({ list: [{ x: 480, y: 36, s: 1.5, r: 0 }, { x: 526, y: 66, s: 1.4, r: 18 }, { x: 432, y: 70, s: 1.4, r: -18 }, { x: 570, y: 30, s: 1.3, r: 25 }], straw: [580, 60] });
+  } else {
+    g += `<ellipse cx="480" cy="356" rx="126" ry="22" fill="#7a2a3a"/><ellipse cx="480" cy="351" rx="104" ry="16" fill="#96384c"/>`;
+    g += `<rect x="466" y="288" width="28" height="56" rx="6" fill="rgba(210,235,255,.9)"/><ellipse cx="480" cy="346" rx="64" ry="12" fill="rgba(215,238,255,.95)"/>`;
+    g += `<clipPath id="iceBody"><path d="${BODY}"/></clipPath><g clip-path="url(#iceBody)"><rect x="370" y="118" width="220" height="176" fill="rgba(255,255,255,.2)"/>`;
+    let yb = 292; const per = 168 / Math.max(1, L.length);
+    L.forEach(l => {
+      const h = per * frac(l); if (h <= 0) return;
+      g += `<rect x="370" y="${yb - h}" width="220" height="${h + .5}" fill="${l.c}"/><ellipse cx="480" cy="${yb - h}" rx="112" ry="9" fill="rgba(255,255,255,.35)"/>`;
+      yb -= h;
+    });
+    g += `</g><path d="${BODY}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M398 140c2 56 22 96 40 126" stroke="rgba(255,255,255,.65)" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="480" cy="118" rx="100" ry="11" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4"/>`;
+    g += topHtml({ list: [{ x: 440, y: 96, s: 1.5, r: -14 }, { x: 524, y: 90, s: 1.5, r: 12 }, { x: 482, y: 66, s: 1.6, r: 0 }, { x: 566, y: 118, s: 1.35, r: 20 }, { x: 398, y: 116, s: 1.35, r: -22 }], straw: [574, 62] });
+  }
+  const spark = (x, y, s, d) => `<path class="ice-spk" style="animation-delay:${d}s" transform="translate(${x} ${y}) scale(${s})" d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" fill="#fff"/>`;
+  const fin = finale ? spark(340, 90, 1.6, 0) + spark(620, 140, 1.3, .2) + spark(560, 40, 1.8, .4) + spark(400, 200, 1.1, .6) + spark(650, 250, 1.5, .1) : '';
+  return `<svg class="kscene" viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="iSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab4ff"/><stop offset="1" stop-color="#d4c2ff"/></linearGradient>
+      <pattern id="iGing" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#ffadc9"/><rect width="45" height="90" fill="#ffc8dc" opacity=".85"/><rect width="90" height="45" fill="#ffc8dc" opacity=".85"/></pattern>
+    </defs>
+    <rect width="960" height="400" fill="url(#iSky)"/>
+    <rect y="150" width="960" height="70" fill="#7fd0ff" opacity=".55"/>
+    <rect y="214" width="960" height="60" fill="#ffe2b3"/>
+    <rect y="262" width="960" height="138" fill="url(#iGing)"/>
+    <g fill="#fff" opacity=".8"><circle cx="120" cy="60" r="5"/><circle cx="820" cy="90" r="4"/><circle cx="880" cy="40" r="6"/><circle cx="200" cy="130" r="3.5"/><circle cx="760" cy="170" r="3"/></g>
+    ${g}${fin}
+  </svg>`;
+}
+
 function buildPark() {
   $('parkBack').innerHTML = I.back;
   $('parkWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
@@ -3351,16 +3537,17 @@ function buildParkSetup() {
   $('parkSetupBack').innerHTML = I.back;
   $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
 
-  const isCook = parkGame === 'cook';
-  $('parkSetupTitle').textContent = isCook ? 'Đầu Bếp Nhí Capy' : 'Capy Đua Xe';
+  const isIce = isIceGame();
+  const isCook = parkGame === 'cook' || isIce;
+  $('parkSetupTitle').textContent = isIce ? 'Tiệm Kem Capy' : isCook ? 'Đầu Bếp Nhí Capy' : 'Capy Đua Xe';
 
   const hero = $('parkSetupHero');
-  hero.className = 'park-setup-hero' + (isCook ? ' cook' : '');
+  hero.className = 'park-setup-hero' + (isIce ? ' ice' : isCook ? ' cook' : '');
   hero.innerHTML = isCook ? `
-    <div class="psh-art">${DISH_SVG[selectedDishId] || DISH_SVG.burger}</div>
+    <div class="psh-art">${DISH_SVG[activeDishId()] || DISH_SVG.burger}</div>
     <div class="psh-info">
-      <div class="psh-name">Đầu Bếp Nhí Capy</div>
-      <div class="psh-sub">Tích luỹ đủ 50 điểm nguyên liệu để hoàn thành món ăn</div>
+      <div class="psh-name">${isIce ? 'Tiệm Kem Capy' : 'Đầu Bếp Nhí Capy'}</div>
+      <div class="psh-sub">${isIce ? 'Tích luỹ đủ 50 điểm nguyên liệu để làm ly kem thật xinh' : 'Tích luỹ đủ 50 điểm nguyên liệu để hoàn thành món ăn'}</div>
     </div>
   ` : `
     <div class="psh-art">
@@ -3382,8 +3569,8 @@ function buildParkSetup() {
   const dishWrap = $('cookDishWrap');
   if (isCook) {
     dishWrap.style.display = 'block';
-    $('cookDishes').innerHTML = COOK_DISHES.map(d => `
-      <button type="button" class="dish-btn ${d.id === selectedDishId ? 'sel' : ''}" data-dish="${d.id}">
+    $('cookDishes').innerHTML = activeDishes().map(d => `
+      <button type="button" class="dish-btn ${d.id === activeDishId() ? 'sel' : ''}" data-dish="${d.id}">
         <div class="dish-ico">${DISH_SVG[d.id] || ''}</div>
         <span>${d.name}</span>
       </button>
@@ -3414,7 +3601,11 @@ function buildParkSetup() {
   } else sw.style.display = 'none';
 
   const startBtn = $('startParkGameBtn');
-  if (isCook) {
+  if (isIce) {
+    startBtn.textContent = 'Bắt đầu làm kem (50 điểm)!';
+    startBtn.style.setProperty('--ac', '#1c96c5');
+    startBtn.style.setProperty('--ac2', '#5ccdf0');
+  } else if (isCook) {
     startBtn.textContent = 'Bắt đầu nấu ăn (50 điểm)!';
     startBtn.style.setProperty('--ac', '#d83b7a');
     startBtn.style.setProperty('--ac2', '#f45d8b');
@@ -3438,7 +3629,7 @@ $('parkGames').onclick = e => {
 };
 $('cookDishes').onclick = e => {
   const b = e.target.closest('[data-dish]');
-  if (b) { selectedDishId = b.dataset.dish; buildParkSetup(); }
+  if (b) { if (isIceGame()) selectedIceId = b.dataset.dish; else selectedDishId = b.dataset.dish; buildParkSetup(); }
 };
 $('raceTopics').onclick = e => { const b = e.target.closest('[data-rt]'); if (b) { raceTopic = b.dataset.rt; buildParkSetup(); } };
 $('raceRanges').onclick = e => { const b = e.target.closest('[data-rr]'); if (b) { raceRange = +b.dataset.rr; buildParkSetup(); } };
@@ -3501,9 +3692,12 @@ function startRaceGame() {
   raceIdx = 0; racePlayerPos = 0; raceStreak = 0; raceAnswered = 0;
   raceBotPos = [0, 0]; raceActive = true; raceLocked = false;
   $('raceQuit').innerHTML = I.close;
+  $('rspk').innerHTML = I.spk;
   show('raceScr');
   renderRaceQ();
 }
+
+$('rspk').onclick = () => { const q = raceQs[raceIdx]; if (q) speak(q.say, { queue: false }); };
 
 $('ropts').onclick = e => {
   const b = e.target.closest('.opt');
@@ -3516,6 +3710,7 @@ $('ropts').onclick = e => {
     b.classList.add('ok');
     raceAnswered++;
     racePlayerPos++;
+    S.stars++; save(); // mỗi câu đúng +1 sao như bài học
     raceStreak++;
     sfx('ok'); hap('ok'); confetti(b, 16);
 
@@ -3837,7 +4032,7 @@ function renderCookUI(isCookingFinale) {
   $('cookScorePill').innerHTML = `${I.star}<span>${cookEarned}</span>`;
   $('cookDishBadge').textContent = `${cookDish.emoji} ${cookDish.name}`;
   $('cookQBadge').textContent = `Câu ${cookQNum + 1}`;
-  $('cookKitchenArt').innerHTML = renderKitchenScene(doneCount, !!isCookingFinale);
+  $('cookKitchenArt').innerHTML = cookDish.shape ? renderIceScene(cookDish, cookIngs, !!isCookingFinale) : renderKitchenScene(doneCount, !!isCookingFinale);
 
   $('cookIngGrid').innerHTML = cookIngs.map((ing, i) => {
     const isDone = ing.cur >= ing.req;
@@ -3870,12 +4065,14 @@ function renderCookQuestion() {
 
 function startCookGame() {
   ac(); startMusic();
-  cookDish = COOK_DISHES.find(d => d.id === selectedDishId) || COOK_DISHES[0];
+  cookDish = activeDishes().find(d => d.id === activeDishId()) || activeDishes()[0];
   const reqs = genCookReqs(cookDish.ings.length);
   cookIngs = cookDish.ings.map((item, i) => ({
     id: item.id,
     n: item.n,
     k: item.k,
+    t: item.t,
+    c: item.c,
     req: reqs[i],
     cur: 0
   }));
@@ -3905,6 +4102,7 @@ $('copts').onclick = e => {
     b.classList.add('ok');
     cookEarned++;
     cookQNum++;
+    S.stars++; save(); // mỗi câu đúng +1 sao như bài học
     sfx('ok'); hap('ok'); confetti(b, 16);
 
     const targetIng = cookIngs.find(x => x.cur < x.req);
@@ -3942,8 +4140,9 @@ function finishCooking() {
   cookActive = false;
   $('cookStage').classList.add('cooking-now');
   renderCookUI(true);
-  toast(`${cookDish.emoji} Đang chế biến ${cookDish.name}...`);
-  speak(`Đủ nguyên liệu rồi! Cùng chế biến món ${cookDish.name} nào!`, { queue: false });
+  const ice = !!cookDish.shape;
+  toast(`${cookDish.emoji} ${ice ? 'Đang hoàn thiện' : 'Đang chế biến'} ${cookDish.name}...`);
+  speak(ice ? `Đủ nguyên liệu rồi! Cùng hoàn thiện món ${cookDish.name} nào!` : `Đủ nguyên liệu rồi! Cùng chế biến món ${cookDish.name} nào!`, { queue: false });
 
   setTimeout(() => {
     $('cookStage').classList.remove('cooking-now');
@@ -3955,7 +4154,7 @@ function finishCooking() {
 
     const dishArt = DISH_SVG[cookDish.id] || DISH_SVG.burger;
     showModal(`
-      <h3>MÓN NGON HOÀN THÀNH!</h3>
+      <h3>${ice ? 'KEM NGON HOÀN THÀNH!' : 'MÓN NGON HOÀN THÀNH!'}</h3>
       <div class="dish-showcase">
         ${dishArt}
       </div>
@@ -3963,10 +4162,10 @@ function finishCooking() {
       <div class="mnote" style="margin-top:6px">${I.star} +${bonus} sao thưởng</div>
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="big alt" id="cookParkBtn" style="margin-top:0;flex:1">Công viên</button>
-        <button class="big" id="cookAgainBtn" style="margin-top:0;flex:1">Nấu món mới</button>
+        <button class="big" id="cookAgainBtn" style="margin-top:0;flex:1;${ice ? '--ac:#1c96c5;--ac2:#5ccdf0' : ''}">${ice ? 'Làm kem mới' : 'Nấu món mới'}</button>
       </div>
     `);
-    speak(`Tuyệt vời! Bé đã nấu xong món ${cookDish.name} thơm ngon rồi!`);
+    speak(ice ? `Tuyệt vời! Bé đã làm xong ${cookDish.name} mát lạnh rồi!` : `Tuyệt vời! Bé đã nấu xong món ${cookDish.name} thơm ngon rồi!`);
     $('cookParkBtn').onclick = () => { closeModal(); buildPark(); show('parkScr'); };
     $('cookAgainBtn').onclick = () => { closeModal(); startCookGame(); };
   }, 1250);
@@ -3975,7 +4174,7 @@ function finishCooking() {
 $('cookQuit').onclick = () => { cookActive = false; buildPark(); show('parkScr'); };
 
 $('startParkGameBtn').onclick = () => {
-  if (parkGame === 'cook') startCookGame();
+  if (parkGame === 'cook' || parkGame === 'ice') startCookGame();
   else startRaceGame();
 };
 
