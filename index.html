@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Bé Học Toán</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -476,27 +476,24 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .mapbox{position:relative;margin-top:10px}.mapbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mn{position:absolute;transform:translate(-50%,-50%);width:84px;border:0;background:none;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink)}
 .mi{box-sizing:border-box;width:66px;height:66px;border-radius:50%;background:var(--glass);border:3px solid #fff;box-shadow:var(--gs);display:flex;align-items:center;justify-content:center;padding:4px}.mi svg{width:100%;height:100%}
-.mn em{font-style:normal;font-size:12px;font-weight:900;text-align:center;line-height:1.15;background:var(--glass);border-radius:99px;padding:2px 8px}
+.mn em{font-style:normal;font-size:12px;font-weight:900;text-align:center;line-height:1.2;max-width:100%;box-sizing:border-box;background:var(--glass);border-radius:99px;padding:2px 8px}
 .mn{gap:8px}.mi{flex:none}.mn em{position:relative;z-index:1;white-space:normal}
 .mn.done .mi{border-color:#34c759;box-shadow:0 0 0 4px #34c75955}
 .mn.open .mi{border-color:#2f6fe4;animation:pulse2 1.4s infinite}
-.mn.lock{opacity:.55;filter:grayscale(.7)}
-.mn.chest.ready .mi{background:#fff3c4;border-color:#ffb21f;animation:pulse2 1.1s infinite}.mn.chest.got{opacity:.6}
+.mn{z-index:1;width:124px}.mn.lock .mi{filter:grayscale(.8)}.mn.lock .mi svg{opacity:.75}.mn.lock em{color:#7a86a8}
+.mn.chest.ready .mi{background:#fff3c4;border-color:#ffb21f;animation:pulse2 1.1s infinite}.mn.chest.got .mi{filter:grayscale(.5)}.mn.chest.got em{color:#7a86a8}
 @keyframes pulse2{50%{transform:scale(1.1)}}
 #mapScr.on{display:flex;flex-direction:column;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:hidden}
-#mapBody{flex:1;min-height:0;display:flex;flex-direction:column;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
-.mapview{flex:1;min-height:0;position:relative;margin-top:4px;overflow:hidden}
-.mpg{position:absolute;inset:0}.mpg>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mpg.go{animation:mpIn .4s cubic-bezier(.2,.8,.3,1) both}
-@keyframes mpIn{from{opacity:0;transform:translateY(var(--mpy,70px))}to{opacity:1;transform:none}}
-#mapBody .mn{transform:translate(-50%,-50%) scale(var(--sc,1))}
-#mapBody .mi{background:var(--card)}#mapBody .mn em{background:var(--card)}#mapBody .mn.chest.ready .mi{background:#fff3c4}
-.mpbar{display:flex;align-items:center;justify-content:center;gap:16px;padding-top:8px}
-.mpb[disabled]{opacity:.35;pointer-events:none}.mpb svg{width:22px;height:22px}
-.mpdots{display:flex;align-items:center;gap:7px}
-.mpd{position:relative;width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(120,130,170,.4);transition:width .25s,background .25s;cursor:pointer}
-.mpd::after{content:"";position:absolute;inset:-12px -4px}.mpd.on{width:24px;background:var(--ac)}
-@media (prefers-reduced-motion:reduce){.mpg.go{animation:none}}
+#mapBody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;margin-top:6px;border-radius:26px;overflow:hidden}
+.mapscroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;cursor:grab;padding:10px 0 24px}
+.mapscroll::-webkit-scrollbar{display:none}
+.mapscroll.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.maptrack{position:relative;width:100%;max-width:560px;margin:0 auto}
+.maptrack>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapzone{z-index:2;position:absolute;left:50%;transform:translate(-50%,-50%);background:var(--glass);border:var(--gb);box-shadow:var(--gs);padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:900;color:var(--ac);white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#mapBody .mn{transform:translate(-50%,-50%);transition:transform .18s}
+#mapBody .mn:active{transform:translate(-50%,-50%) scale(.93)}
+#mapBody .mi{background:var(--card)}#mapBody .mn em{background:var(--card);box-shadow:0 3px 10px rgba(30,42,82,.12)}#mapBody .mn.chest.ready .mi{background:#fff3c4}
 .roomsvg{width:100%;border-radius:26px;box-shadow:var(--gs);display:block}#roomView{margin-top:12px;cursor:pointer}
 .rm{--rmz:#6c8cff}
 @keyframes rmBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.022,.978)}}
@@ -512,19 +509,26 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 @keyframes rmCloud{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
 @keyframes rmGlow{0%,100%{opacity:.72}50%{opacity:1}}
 @keyframes rmMote{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(8px,-26px)}}
-.rm-hop{transform-box:fill-box;transform-origin:50% 100%}
-.rm-body{transform-box:fill-box;transform-origin:50% 100%;animation:rmBreathe 3.6s ease-in-out infinite}
-.rm-head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s ease}
-.rm-ear{transform-box:fill-box;transform-origin:50% 90%;animation:rmEar 5.2s ease-in-out infinite}.rm-er{animation-delay:1.8s}
-.rm-eye{transform-box:fill-box;transform-origin:50% 50%;animation:rmBlink 4.8s infinite}
+@keyframes rmChew{0%,100%{transform:scale(1,1)}25%{transform:scale(1.08,.72)}50%{transform:scale(.95,1.12)}75%{transform:scale(1.06,.78)}}
+@keyframes rmEatHead{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(4px) rotate(-3deg)}70%{transform:translateY(4px) rotate(3deg)}}
+.rm-hop{transform-origin:0px 0px}
+.rm-body{transform-origin:0px 0px;animation:rmBreathe 3.6s ease-in-out infinite}
+.rm-head{transform-origin:0px -112px;transition:transform .45s ease}
+.rm-ear{animation:rmEar 5.2s ease-in-out infinite}.rm-el{transform-origin:-74px -206px}.rm-er{transform-origin:74px -206px;animation-delay:1.8s}
+.rm-eye{animation:rmBlink 4.8s infinite}.rm-eyel{transform-origin:-39px -188px}.rm-eyer{transform-origin:39px -188px}
+.rm-mouth{transform-origin:0px -136px}
 .e-shut,.e-joy,.zz,.hearts,.m-o{display:none}
 .rm-sleep .e-open{display:none}.rm-sleep .e-shut,.rm-sleep .zz{display:inline}
 .rm-sleep .rm-body{animation-duration:5.2s}
-.rm-sleep .rm-head{transform:translateY(5px) rotate(-3deg)}
+.rm-sleep .rm-head{transform:translateY(6px) rotate(-3deg)}
 .rm-joy .e-open{display:none}.rm-joy .e-joy,.rm-joy .hearts,.rm-joy .m-o{display:inline}.rm-joy .m-n{display:none}
 .rm-joy .rm-hop{animation:rmJoy 1.8s ease-in-out infinite}
 .rm-sleep.tap .e-shut,.rm-sleep.tap .zz{display:none}.rm-sleep.tap .e-open{display:inline}.rm-sleep.tap .rm-head{transform:none}
 .tap .rm-hop{animation:rmHop .85s ease-out}
+.eat .e-open,.eat .e-shut,.eat .m-n{display:none!important}
+.eat .e-joy,.eat .m-o,.eat .hearts{display:inline!important}
+.eat .rm-head{animation:rmEatHead .42s ease-in-out infinite!important}
+.eat .rm-mouth{animation:rmChew .34s ease-in-out infinite}
 .rm-z{font-weight:900;font-family:system-ui,Arial,sans-serif;fill:var(--rmz);stroke:#fff;stroke-width:3px;paint-order:stroke;opacity:0;transform-box:fill-box;animation:rmZ 3.6s ease-in-out infinite}
 .rm-h{transform-box:fill-box;animation:rmHeart 2.8s ease-out infinite}
 .rm-hb{transform-box:fill-box;animation:rmHeart 1.2s ease-out forwards}
@@ -552,6 +556,7 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .aprs.fs b{line-height:1;color:var(--ink)}.aprs.fs i{display:block;border-radius:99px;background:rgba(120,130,170,.4);width:70%}
 #roomWal{display:flex;align-items:center;gap:6px}.si{width:20px;height:20px;flex:none}
 #roomShop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+.accessory-group{grid-column:1/-1;min-width:0;margin:2px 0 8px}.accessory-group-title{font-size:14px;font-weight:900;color:var(--ink);padding:5px 2px 8px}.accessory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.accessory-card{min-height:112px}.accessory-card .shi{font-size:34px;display:flex;align-items:center;justify-content:center;min-height:48px}.accessory-card .shn{font-size:12px;line-height:1.25;min-height:30px}.accessory-card .shp{font-size:11px}#roomShop:has(.accessory-group){display:block}#roomShop:has(.accessory-group) .accessory-group{margin-bottom:12px}
 .shopt{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;font-family:inherit;background:linear-gradient(165deg,#e3edff,#b8cffa);box-shadow:0 5px 14px rgba(47,111,228,.22),inset 0 0 0 1.5px rgba(255,255,255,.7);-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .shopt:active{transform:scale(.95)}.shopt:disabled{cursor:default}
 .shopt.rare{background:linear-gradient(165deg,#f1e6ff,#c9b0ff)}
@@ -601,6 +606,223 @@ html[data-theme=dark] .vchips .pill,html[data-theme=dark] .vsel{background:rgba(
 /* chữ to */
 html.bigtxt .q .t{zoom:1.2}html.bigtxt .opt{zoom:1.12}html.bigtxt .tip{zoom:1.15}html.bigtxt .card.tc{font-size:1.1em}html.bigtxt .row{font-size:19px}html.bigtxt .mbub{font-size:17px}html.bigtxt .pill{font-size:19px}
 .sk .nw{position:absolute;top:6px;left:8px;background:#34c759;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;font-style:normal;font-weight:900}
+
+/* ===== NÂNG CẤP NHÀ CỦA CAPY (4 KHÔNG GIAN, CỬA HÀNG RIÊNG, MÀN NGANG) ===== */
+#roomScr.on{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1280px;padding:10px 16px 14px;overflow:hidden;box-sizing:border-box}
+#roomScr .rtop-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#roomScr .rtitle-wrap{display:flex;align-items:center;gap:10px}
+#roomScr .rtitle-wrap h2{margin:0;font-size:clamp(18px,2.3vw,24px);white-space:nowrap}
+.rtabs{display:flex;align-items:center;gap:5px;background:var(--glass);border:var(--gb);box-shadow:var(--gs);padding:4px;border-radius:999px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.rtab{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s,transform .15s;-webkit-tap-highlight-color:transparent}
+.rtab:active{transform:scale(.95)}
+.rtab.sel{background:linear-gradient(160deg,#6aa2ff,#2f6fe4);color:#fff;box-shadow:0 4px 12px rgba(47,111,228,.35)}
+.ractions{display:flex;align-items:center;gap:8px}
+#feedBtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(160deg,#5fd68a,#28a745);color:#fff;border:0;box-shadow:0 5px 14px rgba(40,167,69,.32);padding:8px 14px;font-size:14.5px;font-weight:900}
+#feedBtn.on{background:linear-gradient(160deg,#ff7675,#d63031);box-shadow:0 5px 14px rgba(214,48,49,.32)}
+#feedBtn svg{width:19px;height:19px;flex:none}
+#openShopBtn{position:relative;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(160deg,#ffb84d,#ff7a1a);color:#fff;border:0;box-shadow:0 5px 14px rgba(255,122,26,.35);padding:8px 15px;font-size:14.5px;font-weight:900}
+#openShopBtn svg{width:19px;height:19px;flex:none}
+#shopBdg{position:absolute;top:-6px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#2fb766;color:#fff;font-size:11.5px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#roomView{flex:1;min-height:0;margin-top:10px;border-radius:26px;overflow:hidden;box-shadow:var(--gs);position:relative;background:#fff0dc;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#roomView .roomsvg{width:100%;height:100%;display:block;border-radius:0;box-shadow:none}
+.rstyle-bar{position:absolute;top:12px;left:12px;right:12px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
+.rstyles{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.84);padding:4px;border-radius:999px;box-shadow:0 4px 14px rgba(30,42,82,.16);pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rstb{border:0;background:transparent;color:#1e2a52;font-family:inherit;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .18s,color .18s}
+.rstb i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1.5px solid rgba(0,0,0,.18)}
+.rstb.sel{background:#2f6fe4;color:#fff;box-shadow:0 2px 8px rgba(47,111,228,.35)}
+.rfed-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.86);color:#1e2a52;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:900;box-shadow:0 4px 14px rgba(30,42,82,.16);pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rfed-bar{width:54px;height:8px;border-radius:99px;background:rgba(30,42,82,.14);overflow:hidden}
+.rfed-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff9f14,#2fb766);transition:width .3s}
+html[data-theme=dark] .rstyles,html[data-theme=dark] .rfed-pill{background:rgba(30,36,71,.86);color:#e8ecff}
+html[data-theme=dark] .rstb{color:#e8ecff}
+.feed-dock{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:8px;background:rgba(255,255,255,.94);padding:8px 12px;border-radius:24px;box-shadow:0 10px 28px rgba(30,42,82,.25);max-width:95%;overflow-x:auto;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.feed-dock.on{display:flex;animation:scrIn .22s both}
+html[data-theme=dark] .feed-dock{background:rgba(30,36,71,.94)}
+.fbtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:68px;padding:7px 8px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .16s;-webkit-tap-highlight-color:transparent}
+.fbtn:active{transform:scale(.91)}
+.fbtn svg{width:34px;height:34px}
+.fbtn span{font-size:11.5px;font-weight:800;white-space:nowrap}
+.fbtn em{font-style:normal;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:99px;background:#e3fcec;color:#1e8235}
+.fbtn em.pr{background:#fff3c4;color:#b86b00}
+.fly-food{position:absolute;z-index:6;width:48px;height:48px;pointer-events:none;transition:transform .58s cubic-bezier(.22,.9,.34,1),opacity .58s ease}
+.shopt.hide{opacity:.78;background:linear-gradient(165deg,#eef2fa,#d7dfef)}
+.shopt.hide .shp{background:#6a7aa8}
+.rbub{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;background:rgba(255,255,255,.92);color:#1e2a52;padding:7px 18px;border-radius:999px;font-weight:800;font-size:14.5px;box-shadow:0 4px 14px rgba(30,42,82,.18);pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-theme=dark] .rbub{background:rgba(30,36,71,.92);color:#e8ecff}
+.shop-modal{position:fixed;inset:0;background:rgba(18,24,52,.54);display:none;align-items:center;justify-content:center;padding:14px;z-index:1005;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.shop-modal.on{display:flex}
+.shop-box{background:var(--card);border-radius:28px;width:min(880px,96vw);max-height:86dvh;display:flex;flex-direction:column;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.32);animation:scrIn .28s both}
+.shop-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.shop-hd h3{margin:0;font-size:21px;font-weight:900}
+.shop-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.shop-tabs .pill{padding:7px 14px;font-size:13.5px;white-space:nowrap;box-shadow:none;background:var(--soft)}
+.shop-tabs .pill.sel{background:linear-gradient(160deg,#6aa2ff,#2f6fe4);color:#fff}
+#roomShop{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:4px;padding:2px 2px 6px}
+@media (orientation:portrait){
+  #roomScr .rtop-bar{row-gap:8px}
+  #roomScr .rtabs{order:3;width:100%;justify-content:space-between}
+  #roomScr .rtab{flex:1;text-align:center;padding:7px 6px;font-size:12.5px}
+}
+
+/* ===== FIX UI v2: CỬA HÀNG TRANG TRÍ + NHÀ CỦA CAPY (iPhone / màn dọc) ===== */
+
+/* ---------- Cửa hàng: khung có chiều cao xác định, danh sách cuộn riêng ---------- */
+.shop-modal{
+  box-sizing:border-box;
+  padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  overflow:hidden;
+}
+.shop-box{
+  box-sizing:border-box;
+  display:flex;flex-direction:column;
+  width:min(880px,100%);
+  height:min(780px,100%);     /* chiều cao xác định -> vùng danh sách mới cuộn độc lập được */
+  max-height:100%;
+  min-height:0;min-width:0;
+  padding:14px;
+  border-radius:24px;
+  overflow:hidden;
+}
+.shop-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-bottom:8px}
+.shop-hd h3{flex:1 1 auto;min-width:0;margin:0;font-size:clamp(16px,4.8vw,21px);line-height:1.2}
+.shop-hd > div{flex:none}
+
+/* Danh mục: cuộn ngang trong khung, không tràn khỏi màn hình */
+.shop-tabs{
+  flex:none;position:relative;
+  display:flex;flex-wrap:nowrap;gap:6px;
+  min-width:0;max-width:100%;box-sizing:border-box;
+  overflow-x:auto;overflow-y:hidden;
+  padding:2px 2px 8px;margin:0 0 6px;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.shop-tabs::-webkit-scrollbar{display:none}
+.shop-tabs .pill{flex:0 0 auto;white-space:nowrap;padding:7px 14px;font-size:13.5px;box-shadow:none}
+
+/* Danh sách sản phẩm: hàng cao theo nội dung, không bị ép nhỏ */
+#roomShop{
+  flex:1 1 0;min-height:0;min-width:0;width:100%;box-sizing:border-box;
+  overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:max-content;
+  align-content:start;align-items:start;
+  gap:10px;margin:0;padding:2px 2px 12px;
+}
+@media (min-width:520px){#roomShop{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+#roomShop:has(.accessory-group){display:block}
+#roomShop .accessory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:10px;align-items:start}
+@media (min-width:520px){#roomShop .accessory-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* Thẻ sản phẩm: bo góc vừa phải, bóng nhẹ, nội dung nằm trọn trong thẻ */
+#roomShop .shopt{
+  box-sizing:border-box;width:100%;min-width:0;height:auto;min-height:156px;
+  display:flex;flex-direction:column;align-items:stretch;
+  border-radius:14px;
+  box-shadow:0 2px 8px rgba(47,111,228,.14),inset 0 0 0 1px rgba(255,255,255,.75);
+  overflow:hidden;animation:none;
+}
+#roomShop .shopt.can{box-shadow:0 2px 8px rgba(47,111,228,.14),inset 0 0 0 2px rgba(53,196,106,.7)}
+#roomShop .shopt .shn{
+  flex:0 0 auto;box-sizing:border-box;min-height:44px;height:auto;
+  padding:7px 8px;font-size:13px;line-height:1.25;
+  white-space:normal;overflow-wrap:break-word;word-break:normal;
+  text-wrap:balance;
+}
+#roomShop .shopt .shi{flex:1 0 auto;min-height:72px;height:auto;padding:8px;box-sizing:border-box}
+#roomShop .shopt .shi svg{width:auto;max-width:80%;height:68px}
+#roomShop .shopt .shp{flex:0 0 auto;min-height:34px;padding:6px;font-size:15px;line-height:1.2;white-space:normal;box-sizing:border-box}
+#roomShop .shopt .shtag,#roomShop .shopt .shok{top:50px}
+#roomShop .accessory-card{min-height:128px}
+#roomShop .accessory-card .shi{min-height:52px;font-size:34px}
+#roomShop .accessory-card .shn{min-height:36px}
+@media (prefers-reduced-motion:reduce){#roomShop .shopt{transition:none}}
+
+/* ---------- Nhà của Capy ---------- */
+#roomScr .rtop-bar{width:100%;min-width:0}
+#roomScr .ractions{flex-wrap:wrap}
+#roomScr.on{width:100%;max-width:1280px;min-width:0;box-sizing:border-box}
+
+/* Khung phòng = [khu nhân vật] + [khu chọn món]; hai khu tách riêng, không chồng nhau */
+#roomView{
+  display:flex;flex-direction:column;
+  flex:1 1 0;min-width:0;min-height:0;width:100%;box-sizing:border-box;
+  position:relative;overflow:hidden;isolation:isolate;
+  border-radius:22px;margin-top:8px;cursor:default;
+}
+.room-stage{position:relative;flex:1 1 0;min-height:160px;min-width:0;overflow:hidden;cursor:pointer}
+.room-stage > svg.roomsvg{position:absolute;inset:0;width:100%;height:100%;max-width:100%;border-radius:0;box-shadow:none}
+.room-stage .rbub{bottom:10px;max-width:calc(100% - 24px)}
+
+/* Thanh thức ăn: nằm dưới khu nhân vật, cuộn ngang trong khung */
+#roomView .feed-dock{
+  position:static;left:auto;right:auto;bottom:auto;transform:none;
+  flex:0 0 auto;display:none;
+  width:100%;max-width:none;min-width:0;box-sizing:border-box;
+  align-items:stretch;justify-content:flex-start;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  border-radius:0;
+  background:var(--card);
+  box-shadow:0 -4px 14px rgba(30,42,82,.12);
+  overflow-x:auto;overflow-y:hidden;
+  touch-action:pan-x;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  scroll-snap-type:x proximity;scroll-padding:0 12px;
+}
+#roomView .feed-dock.on{display:flex}
+#roomView .feed-dock::-webkit-scrollbar{display:none}
+#roomView .feed-dock .fbtn{
+  flex:0 0 84px;width:84px;min-width:84px;max-width:84px;min-height:96px;
+  box-sizing:border-box;padding:8px 6px;gap:4px;
+  justify-content:flex-start;scroll-snap-align:start;
+}
+#roomView .feed-dock .fbtn svg{width:38px;height:38px;flex:none}
+#roomView .feed-dock .fbtn span{
+  max-width:100%;min-height:28px;
+  font-size:12px;line-height:1.15;text-align:center;
+  white-space:normal;overflow-wrap:break-word;
+  display:flex;align-items:center;justify-content:center;
+}
+#roomView .feed-dock .fbtn em{margin-top:auto;white-space:nowrap}
+#roomView .fly-food{box-sizing:border-box}
+
+@media (orientation:portrait){
+  #roomScr.on{padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));gap:0}
+  #roomScr .rtop-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  #roomScr .rtitle-wrap{order:1;width:100%;min-width:0}
+  #roomScr .rtitle-wrap h2{min-width:0;white-space:normal;font-size:clamp(17px,5vw,21px)}
+  #roomScr .ractions{order:2;width:100%;justify-content:flex-end;gap:6px}
+  #roomScr .ractions > button{min-width:0;padding:7px 10px;font-size:13px}
+  #roomScr .rtabs{order:3;width:100%;min-width:0;box-sizing:border-box;display:flex;justify-content:stretch}
+  #roomScr .rtab{flex:1 1 0;min-width:0;padding:7px 4px;font-size:clamp(11px,3.1vw,12.5px);white-space:nowrap}
+}
+@media (max-width:360px){
+  #roomScr .ractions > button{padding:6px 8px;font-size:12px}
+  #roomScr .ractions > button svg{width:16px;height:16px}
+  .shop-box{padding:10px}
+}
+html[data-theme=dark] #roomView .feed-dock{background:rgba(30,36,71,.98)}
+
+
+
+/* ===== FIX: thanh trượt cuộn cửa hàng bị rung giật (iOS) ===== */
+/* Bỏ làm mờ nền: phòng phía sau có animation vô hạn nên iOS phải vẽ lại lớp mờ mỗi khung hình -> giật */
+.shop-modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,24,52,.62);overscroll-behavior:contain}
+/* Không giữ lớp animation sau khi hộp hiện xong (fill-mode both làm lớp cuộn bị ép composite) */
+.shop-box{animation:scrIn .28s backwards;isolation:isolate}
+/* Khi cửa hàng mở: tạm dừng animation của phòng phía sau và khoá cuộn trang nền */
+body:has(.shop-modal.on) #roomView *{animation-play-state:paused!important}
+html:has(.shop-modal.on),body:has(.shop-modal.on){overflow:hidden}
+#roomShop{touch-action:pan-y;overscroll-behavior-y:contain}
+
+/* ===== Tắt zoom bằng chạm: chụm 2 ngón, bấm đúp ===== */
+/* pan-x pan-y = chỉ cho vuốt, không cho chụm/bấm đúp để zoom (đặt cho mọi phần tử; các vùng cuộn riêng đã có touch-action riêng nên vẫn thắng) */
+*{touch-action:pan-x pan-y}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,textarea,select{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -641,9 +863,40 @@ html.bigtxt .q .t{zoom:1.2}html.bigtxt .opt{zoom:1.12}html.bigtxt .tip{zoom:1.15
   <div id="mapBody"></div>
 </section>
 <section id="roomScr" class="screen">
-  <div class="top"><button class="pill ib sq" id="roomBack"></button><h2 style="margin:0">Nhà của Capy</h2><div class="pill ib" id="roomWal"></div></div>
-  <div id="roomView"></div><div class="duetxt sm">Dùng sao kiếm được để mua đồ trang trí cho Capy</div><div id="roomShop"></div>
+  <div class="rtop-bar">
+    <div class="rtitle-wrap">
+      <button class="pill ib sq" id="roomBack"></button>
+      <h2>Nhà của Capy</h2>
+    </div>
+    <div class="rtabs" id="roomTabs"></div>
+    <div class="ractions">
+      <div class="pill ib" id="roomWal"></div>
+      <button class="pill ib" id="feedBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 6c1-2.5 3.5-3.5 5-3"/><path d="M9 6c1.5-1.2 3.5-1.2 5 0"/></svg>
+        <span>Cho ăn</span>
+      </button>
+      <button class="pill ib" id="openShopBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span>Cửa hàng</span>
+        <b id="shopBdg">0</b>
+      </button>
+    </div>
+  </div>
+  <div id="roomView"></div>
 </section>
+<div class="shop-modal" id="shopModal">
+  <div class="shop-box">
+    <div class="shop-hd">
+      <h3>Cửa hàng trang trí</h3>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="pill ib" id="shopWal"></div>
+        <button class="pill ib sq" id="closeShopBtn"></button>
+      </div>
+    </div>
+    <div class="shop-tabs" id="shopCats"></div>
+    <div id="roomShop"></div>
+  </div>
+</div>
 <section id="settings" class="screen">
   <div class="top"><button class="pill ib sq" id="setBack"></button><h2 style="margin:0">Cài đặt</h2><span style="width:50px"></span></div>
   <div class="tabs seg"><button class="pill sel" data-tab="snd">Âm thanh</button><button class="pill" data-tab="voi">Giọng đọc</button><button class="pill" data-tab="par">Phụ huynh</button><button class="pill" data-tab="ver">Hệ thống</button></div>
@@ -741,7 +994,7 @@ html.bigtxt .q .t{zoom:1.2}html.bigtxt .opt{zoom:1.12}html.bigtxt .tip{zoom:1.15
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.3.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.5.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -2348,77 +2601,248 @@ $('dailyBtn').onclick=()=>{buildDaily();show('dailyScr')};
 $('dailyBack').onclick=()=>{buildHome();show('home')};
 $('dailyGo').onclick=()=>{if(S.daily.days[dkey()])return;ac();startMusic();startDaily()};
 
-/* ---------- Bản đồ phiêu lưu ---------- */
+/* ---------- Bản đồ phiêu lưu (vuốt dọc liên tục xem toàn bộ roadmap) ---------- */
 const topicDone=id=>Object.keys(S.stats).some(k=>k.startsWith(id+'-')&&S.stats[k].best>=6)||(S.log[id]&&S.log[id].c>=8&&S.log[id].c/S.log[id].t>=.6);
 const CHEST='<svg viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="22" rx="5" fill="#b9733a" stroke="#7a4520" stroke-width="3"/><path d="M6 22a18 12 0 0 1 36 0z" fill="#d98f45" stroke="#7a4520" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="22" width="8" height="10" rx="2" fill="#ffd23a" stroke="#7a4520" stroke-width="2.4"/><path d="M6 31h36" stroke="#7a4520" stroke-width="2.4"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="#9aa6c8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9aa6c8" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const MAP_PER=7;let mapPg=0,mapNodes=[],mapInfo=[],mapLock=0;
-const CHV='<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const mapPages=()=>Math.max(1,Math.ceil(mapNodes.length/MAP_PER));
+let mapNodes=[],mapInfo=[],mapMoved=false;
 function buildMap(keep){
+  const prevTop=$('mapScroll')?$('mapScroll').scrollTop:null;
   const nodes=[];TOPICS.forEach((t,i)=>{nodes.push({k:'t',t,i});if((i+1)%4===0)nodes.push({k:'c',c:(i+1)/4-1,from:i-3,to:i})});
   const info=nodes.map(n=>{let st,inner,lab;
-    if(n.k==='t'){const dn=topicDone(n.t.id),un=n.i===0||topicDone(TOPICS[n.i-1].id);st=dn?'done':un?'open':'lock';inner=st==='lock'?LOCK:n.t.i;lab=n.t.n}
+    if(n.k==='t'){const dn=topicDone(n.t.id),un=n.i===0||topicDone(TOPICS[n.i-1].id);st=dn?'done':un?'open':'lock';inner=st==='lock'?LOCK:n.t.i;lab=`${n.i+1}. ${n.t.n}`}
     else{const can=TOPICS.slice(n.from,n.to+1).every(t=>topicDone(t.id)),got=S.chest[n.c];st=got?'got':can?'ready':'lock';inner=CHEST;lab=got?'Đã nhận':can?'Mở rương!':'Rương thưởng'}
     return{st,inner,lab}});
   mapNodes=nodes;mapInfo=info;
-  if(!keep||mapPg>=mapPages()){let cur=info.findIndex(x=>x.st==='open'||x.st==='ready');if(cur<0)cur=nodes.length-1;mapPg=Math.floor(cur/MAP_PER)}
-  $('mapBody').innerHTML=`<div class="mapview" id="mapView"></div><div class="mpbar"><button class="pill ib sq mpb" data-mg="-1" aria-label="Lùi lại">${CHV.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button><div class="mpdots" id="mapDots"></div><button class="pill ib sq mpb" data-mg="1" aria-label="Đi tiếp">${CHV}</button></div>`;
-  mapRender(0);
-}
-function mapRender(dir){
-  const mv=$('mapView');if(!mv||!mapNodes.length)return;
-  const nodes=mapNodes,info=mapInfo,P=mapPages(),a=mapPg*MAP_PER,cnt=Math.min(MAP_PER,nodes.length-a);
-  const H=mv.clientHeight||560,sc=Math.max(.55,Math.min(1,H/MAP_PER/106)).toFixed(2);
-  const pos=q=>({x:50+30*Math.sin((a+q)*.95),y:100-(q+.5)*100/MAP_PER});
+  const N=nodes.length,stepY=150,padTop=90,padBot=150,H=padTop+padBot+(N-1)*stepY;
+  const pos=j=>({x:50+27*Math.sin(j*.88),y:H-padBot-j*stepY});
   let seg='',html='';
-  for(let q=(mapPg>0?-1:0);q<(mapPg<P-1?cnt:cnt-1);q++){
-    const p0=pos(q),p1=pos(q+1),ym=(p0.y+p1.y)/2*7,j=a+q,g=j>=0&&(info[j].st==='done'||info[j].st==='got');
-    seg+=`<path d="M${f1(p0.x*3.6)} ${f1(p0.y*7)}C${f1(p0.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(p1.y*7)}" fill="none" stroke="${g?'#7fd99a':'#b9c6ea'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/>`}
-  for(let q=0;q<cnt;q++){const j=a+q,n=nodes[j],i=info[j],p=pos(q);
-    html+=`<button class="mn ${n.k==='c'?'chest':''} ${i.st}" data-j="${j}" style="left:${f1(p.x)}%;top:${f1(p.y)}%;--sc:${sc}"><span class="mi">${i.inner}</span><em>${i.lab}</em></button>`}
-  mv.innerHTML=`<div class="mpg go" style="--mpy:${dir>=0?70:-70}px"><svg viewBox="0 0 360 700" preserveAspectRatio="none" aria-hidden="true">${seg}</svg>${html}</div>`;
-  $('mapDots').innerHTML=Array.from({length:P},(_,i)=>`<button class="mpd${i===mapPg?' on':''}" data-pg="${i}" aria-label="Trang ${i+1}"></button>`).join('');
-  document.querySelectorAll('#mapBody .mpb').forEach(b=>{const d=+b.dataset.mg;b.disabled=(d>0&&mapPg>=P-1)||(d<0&&mapPg<=0)});
+  for(let j=0;j<N-1;j++){
+    const p0=pos(j),p1=pos(j+1),ym=(p0.y+p1.y)/2,g=info[j].st==='done'||info[j].st==='got';
+    seg+=`<path d="M${f1(p0.x*3.6)} ${f1(p0.y)}C${f1(p0.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(p1.y)}" fill="none" stroke="${g?'#34c759':'#b9c6ea'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/>`;
+  }
+  const zones=[[0,'Chặng 1: Khởi đầu số học'],[10,'Chặng 2: Nhân chia & đo lường'],[20,'Chặng 3: Chinh phục đỉnh cao']];
+  zones.forEach(([idxZ,title])=>{if(idxZ<N){const pz=pos(idxZ);html+=`<div class="mapzone" style="top:${f1(pz.y+86)}px">${title}</div>`}});
+  for(let j=0;j<N;j++){
+    const n=nodes[j],i=info[j],p=pos(j);
+    html+=`<button class="mn ${n.k==='c'?'chest':''} ${i.st}" data-j="${j}" style="left:${f1(p.x)}%;top:${f1(p.y)}px"><span class="mi">${i.inner}</span><em>${i.lab}</em></button>`;
+  }
+  $('mapBody').innerHTML=`<div class="mapscroll" id="mapScroll"><div class="maptrack" style="height:${H}px"><svg viewBox="0 0 360 ${H}" preserveAspectRatio="none" aria-hidden="true">${seg}</svg>${html}</div></div>`;
+  const sc=$('mapScroll');
+  let drag=false,y0=0,st0=0;
+  sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag=true;mapMoved=false;y0=e.clientY;st0=sc.scrollTop;sc.classList.add('drag')}});
+  sc.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)mapMoved=true;sc.scrollTop=st0-dy});
+  const endDrag=()=>{if(drag){drag=false;sc.classList.remove('drag');setTimeout(()=>mapMoved=false,60)}};
+  sc.addEventListener('pointerup',endDrag);sc.addEventListener('pointercancel',endDrag);
+  requestAnimationFrame(()=>{
+    if(keep&&prevTop!=null){sc.scrollTop=prevTop;return}
+    let cur=info.findIndex(x=>x.st==='open'||x.st==='ready');
+    if(cur<0)cur=N-1;
+    const targetY=pos(cur).y-(sc.clientHeight||520)/2;
+    sc.scrollTop=Math.max(0,targetY);
+  });
 }
-function mapTo(n){n=Math.max(0,Math.min(mapPages()-1,n));if(n===mapPg)return;const d=n>mapPg?1:-1;mapPg=n;mapRender(d)}
-const mapGo=d=>mapTo(mapPg+d);
 $('mapBody').onclick=e=>{
-  const g=e.target.closest('[data-mg]');if(g){if(!g.disabled)mapGo(+g.dataset.mg);return}
-  const d=e.target.closest('[data-pg]');if(d){mapTo(+d.dataset.pg);return}
+  if(mapMoved)return;
   const b=e.target.closest('.mn');if(!b)return;const n=mapNodes[+b.dataset.j];
   if(n.k==='t'){if(b.classList.contains('lock'))return msg('Đúng ít nhất 6 câu ở bài trước để mở khoá');topic=n.t.id;S.topic=topic;save();buildLesson();show('lesson')}
-  else{if(b.classList.contains('got'))return msg('Bé đã nhận rương này rồi');if(b.classList.contains('lock'))return msg('Hoàn thành 4 bài trước rương để mở');claimChest(n.c)}};
-/* vuốt lên = đi tiếp, vuốt xuống = lùi lại (mỗi trang đúng 7 chặng) */
-(()=>{const mb=$('mapBody');let y0=null,x0=0;
-  mb.addEventListener('touchstart',e=>{const t=e.touches[0];y0=t.clientY;x0=t.clientX},{passive:true});
-  mb.addEventListener('touchend',e=>{if(y0==null)return;const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;if(Math.abs(dy)>44&&Math.abs(dy)>Math.abs(dx)*1.2)mapGo(dy<0?1:-1)},{passive:true});
-  mb.addEventListener('touchcancel',()=>{y0=null},{passive:true});
-  mb.addEventListener('wheel',e=>{e.preventDefault();if(mapLock||Math.abs(e.deltaY)<8)return;mapLock=1;setTimeout(()=>mapLock=0,450);mapGo(e.deltaY>0?1:-1)},{passive:false});
-  document.addEventListener('keydown',e=>{if(!$('mapScr').classList.contains('on'))return;if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();mapGo(1)}else if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();mapGo(-1)}});
-  addEventListener('resize',()=>{if($('mapScr').classList.contains('on'))mapRender(0)})})();
+  else{if(b.classList.contains('got'))return msg('Bé đã nhận rương này rồi');if(b.classList.contains('lock'))return msg('Hoàn thành 4 bài trước rương để mở');claimChest(n.c)}
+};
 function claimChest(c){
   S.chest[c]=1;const stars=15+c*5,id=randCapy();S.stars+=stars;gotStk(id);
   showModal(`<h3>Rương thưởng!</h3><div class="mchest">${capyArt(id)}</div><div class="mnote">Sticker mới: ${stkName(id)}</div><div class="mnote">${STARI} +${stars} sao</div><button class="big" id="mOk">Tuyệt quá</button>`);
   $('mOk').onclick=()=>{closeModal();buildMap(1)};confetti(null,40);sfx('win');
 }
-$('mapBtn').onclick=()=>{show('mapScr');buildMap()};
+$('mapBtn').onclick=()=>{show('mapScr');buildMap(0)};
 $('mapBack').onclick=()=>{buildHome();show('home')};
 
-/* ---------- Nhà của Capy (cửa hàng sao) ---------- */
+/* ---------- Nhà của Capy: 4 không gian, 12 style, 36 vật phẩm & Cho Capy ăn ---------- */
+const ROOM_ZONES=[
+  {id:'bed',n:'Phòng ngủ',say:'Phòng ngủ ấm áp quá, chạm vào Capy nhé!'},
+  {id:'play',n:'Góc chơi',say:'Cùng học toán và vui chơi với Capy nào!'},
+  {id:'cook',n:'Bếp bánh',say:'Trà sữa và bánh ngọt thơm lừng luôn!'},
+  {id:'garden',n:'Khu vườn',say:'Ngâm suối nước nóng cùng trái quýt thật thích!'}
+];
+const ROOM_STYLES={
+  bed:[
+    {n:'Nắng mai',sw:'#fbd9b0',wall:['#fff1de','#fbd9b0'],wain:['#f7d4a8','#eebf8a'],trim:'#fff6e8',floor:['#d59960','#e6b07a','#f1c28d'],grain:'#a96d3a',dot:'#ffffff',dotOp:.35,vig:'#6b3a12',amb:'sun'},
+    {n:'Đêm sao',sw:'#2f3c7e',wall:['#1b2350','#2e3b7a'],wain:['#232e63','#171f45'],trim:'#5668bd',floor:['#5c4338','#755648','#8c6958'],grain:'#3b2820',dot:'#ffeaa7',dotOp:.45,vig:'#0b0f26',amb:'moon'},
+    {n:'Anh đào',sw:'#ffd6e7',wall:['#fff0f6','#ffd6e7'],wain:['#ffc2dc','#f7a8ca'],trim:'#fff7fa',floor:['#dfab84','#ecc09e','#f5d1b5'],grain:'#b37b54',dot:'#ffffff',dotOp:.45,vig:'#7a3552',amb:'petal'}
+  ],
+  play:[
+    {n:'Trời xanh',sw:'#cde5ff',wall:['#e6f3ff','#cde5ff'],wain:['#b8d8ff','#9bc5fa'],trim:'#ffffff',floor:['#d59960','#e6b07a','#f1c28d'],grain:'#a96d3a',dot:'#ffffff',dotOp:.35,vig:'#2b4c7e',amb:'day'},
+    {n:'Rừng xanh',sw:'#c6efd9',wall:['#e6f9ef','#c6efd9'],wain:['#a3dfc0','#82cfa8'],trim:'#f4fff9',floor:['#c9965b','#dda96e','#ebbc84'],grain:'#946632',dot:'#ffffff',dotOp:.35,vig:'#1e5c3a',amb:'leaf'},
+    {n:'Kẹo ngọt',sw:'#e1d0ff',wall:['#f3ebff','#e1d0ff'],wain:['#cbb2ff','#b594fa'],trim:'#fbf8ff',floor:['#e3b48c','#efc6a2','#f7d6b8'],grain:'#ad7d54',dot:'#ffeaa7',dotOp:.4,vig:'#4a2c7a',amb:'spark'}
+  ],
+  cook:[
+    {n:'Bánh dâu',sw:'#ffdbe7',wall:['#fff0f5','#ffdbe7'],wain:['#ffc8da','#f7aec7'],trim:'#fff8fa',floor:['#d59960','#e6b07a','#f1c28d'],grain:'#a96d3a',dot:'#ffffff',dotOp:.35,vig:'#733249',amb:'warm'},
+    {n:'Matcha',sw:'#dceecc',wall:['#f2f9ec','#dceecc'],wain:['#c2dfa8','#a8cc89'],trim:'#fafdf7',floor:['#c79863','#d9ac77','#e8bf8e'],grain:'#8f6536',dot:'#ffffff',dotOp:.32,vig:'#3b5928',amb:'tea'},
+    {n:'Mật ong',sw:'#ffecb3',wall:['#fff8e1','#ffecb3'],wain:['#ffe082','#ffd54f'],trim:'#fffdf5',floor:['#cf9155','#e0a469','#eeb67e'],grain:'#99602b',dot:'#ffffff',dotOp:.4,vig:'#754c14',amb:'honey'}
+  ],
+  garden:[
+    {n:'Ban mai',sw:'#82ccff',sky:['#82ccff','#dff4ff'],hill:'#74d67a',grass:['#8ce488','#4eb85c'],sun:'#ffd95a',vig:'#235c2b',mode:'day'},
+    {n:'Hoàng hôn',sw:'#ff9a76',sky:['#ff9472','#ffd49b'],hill:'#67b565',grass:['#77cc6e','#429949'],sun:'#ff6347',vig:'#5c2818',mode:'sunset'},
+    {n:'Đêm trăng',sw:'#25356e',sky:['#141e46','#2c3e7a'],hill:'#285742',grass:['#2f6b4f','#1d4734'],sun:'#fff3b0',vig:'#0a1026',mode:'night'}
+  ]
+};
 const ROOM=[
- {id:'rug',n:'Thảm tròn',p:20},{id:'ball',n:'Quả bóng',p:20},{id:'plant',n:'Chậu cây',p:25},{id:'bowl',n:'Bát ăn',p:25},
- {id:'window',n:'Cửa sổ',p:30},{id:'frame',n:'Tranh treo tường',p:30},{id:'clock',n:'Đồng hồ',p:35},{id:'lamp',n:'Đèn cây',p:40},{id:'bed',n:'Ổ nằm êm',p:60}];
-function rmHeart(x,y,s,c){return `<path d="M${x} ${y+s*.9}C${x-s*1.8} ${y-s*.2} ${x-s*.9} ${y-s*1.3} ${x} ${y-s*.4}C${x+s*.9} ${y-s*1.3} ${x+s*1.8} ${y-s*.2} ${x} ${y+s*.9}Z" fill="${c}"/>`}
-function roomSVG(){
-  const o=S.room.items,m=mood(),st=m.id===SLEEP_ID?'sleep':S.daily.days[dkey()]?'joy':'idle';
+  /* 1. Phòng ngủ (9 món: hậu cảnh - trung cảnh - tiền cảnh) */
+  {id:'rug',z:'bed',l:'fg',n:'Thảm tròn hồng',p:15,say:'Thảm tròn êm ái dưới chân Capy!'},
+  {id:'bed_duck',z:'bed',l:'fg',n:'Vịt bông vàng',p:20,say:'Bạn vịt bông mềm mại ngủ cùng Capy!'},
+  {id:'bed_slippers',z:'bed',l:'fg',n:'Dép bông thỏ',p:20,say:'Đôi dép thỏ trắng ấm áp cho đôi chân nhỏ!'},
+  {id:'window',z:'bed',l:'bg',n:'Cửa sổ nắng mai',p:25,say:'Ánh nắng ban mai chiếu qua cửa sổ ấm quá!'},
+  {id:'frame',z:'bed',l:'bg',n:'Tranh treo tường',p:25,say:'Bức tranh núi đồi thật đẹp mắt!'},
+  {id:'bed_garland',z:'bed',l:'bg',n:'Dây đèn sao',p:30,say:'Dây đèn ngôi sao lung linh khắp phòng!'},
+  {id:'bed_shelf',z:'bed',l:'bg',n:'Kệ sách nhỏ',p:35,say:'Kệ sách truyện cổ tích gọn gàng xinh xắn!'},
+  {id:'lamp',z:'bed',l:'mid',n:'Đèn cây ấm áp',p:40,say:'Ánh đèn vàng dịu dàng cho giấc ngủ ngon!'},
+  {id:'bed',z:'bed',l:'mid',n:'Ổ nằm hoàng gia',p:55,say:'Chiếc ổ tím siêu êm cho Capy nghỉ ngơi!'},
+  /* 2. Góc chơi (9 món) */
+  {id:'ball',z:'play',l:'fg',n:'Quả bóng nảy',p:15,say:'Bóng nảy tưng tưng vui quá đi!'},
+  {id:'play_blocks',z:'play',l:'fg',n:'Tháp xếp hình',p:20,say:'Xếp tháp cầu vồng cao thật cao nào!'},
+  {id:'play_easel',z:'play',l:'mid',n:'Giá vẽ sắc màu',p:25,say:'Capy vẽ bức tranh hoa mặt trời tặng bé nè!'},
+  {id:'play_desk',z:'play',l:'mid',n:'Bàn học gỗ',p:30,say:'Bàn học gọn gàng để bé giải toán mỗi ngày!'},
+  {id:'play_globe',z:'play',l:'mid',n:'Quả địa cầu',p:30,say:'Cùng Capy khám phá khắp thế giới nhé!'},
+  {id:'clock',z:'play',l:'bg',n:'Đồng hồ treo tường',p:35,say:'Đồng hồ chạy đúng giờ từng phút từng giây!'},
+  {id:'play_toys',z:'play',l:'bg',n:'Kệ đồ chơi',p:35,say:'Kệ đồ chơi đầy ắp khối hình sắc màu!'},
+  {id:'play_rocket',z:'play',l:'mid',n:'Tên lửa vũ trụ',p:40,say:'Phóng tên lửa bay tới các vì sao nào!'},
+  {id:'play_tent',z:'play',l:'mid',n:'Lều vải khám phá',p:50,say:'Cắm trại ngay trong phòng cùng Capy nào!'},
+  /* 3. Bếp bánh (9 món) */
+  {id:'bowl',z:'cook',l:'fg',n:'Bát hạt thơm ngon',p:15,say:'Bát hạt giòn rụm món khoái khẩu của Capy!'},
+  {id:'cook_cake',z:'cook',l:'fg',n:'Đĩa bánh và cam',p:20,say:'Bánh kem dâu và cam ngọt mát lành!'},
+  {id:'cook_herb',z:'cook',l:'bg',n:'Chậu cây gia vị',p:20,say:'Cây xanh tươi mát cho căn bếp thêm xinh!'},
+  {id:'cook_kettle',z:'cook',l:'mid',n:'Ấm trà hoa cúc',p:25,say:'Tách trà hoa cúc thơm dịu ấm lòng!'},
+  {id:'cook_table',z:'cook',l:'mid',n:'Bàn ăn gỗ tròn',p:30,say:'Bàn ăn ấm cúng để thưởng thức tiệc ngọt!'},
+  {id:'cook_rack',z:'cook',l:'bg',n:'Giá dụng cụ bếp',p:30,say:'Khuôn bánh và phới đánh trứng sẵn sàng!'},
+  {id:'cook_oven',z:'cook',l:'mid',n:'Lò nướng bánh',p:40,say:'Mẻ bánh quy bơ vừa nướng thơm lừng!'},
+  {id:'cook_fridge',z:'cook',l:'bg',n:'Tủ lạnh mini',p:45,say:'Tủ lạnh chứa đầy đồ ăn ngon mát lạnh!'},
+  {id:'cook_boba',z:'cook',l:'mid',n:'Quầy trà sữa',p:55,say:'Trà sữa trân châu ngọt ngào mời bé nè!'},
+  /* 4. Khu vườn (9 món) */
+  {id:'gar_flowers',z:'garden',l:'fg',n:'Khóm hoa cúc',p:15,say:'Những bông hoa cúc nở rộ dưới nắng!'},
+  {id:'gar_duck',z:'garden',l:'fg',n:'Bạn vịt và bướm',p:20,say:'Bạn vịt con và bướm hồng dạo chơi quanh vườn!'},
+  {id:'plant',z:'garden',l:'mid',n:'Chậu cây xanh',p:25,say:'Lá xanh mơn mởn vươn mình đón nắng!'},
+  {id:'gar_lantern',z:'garden',l:'bg',n:'Đèn lồng đá',p:25,say:'Đèn lồng đá lung linh giữa khu vườn!'},
+  {id:'gar_fountain',z:'garden',l:'mid',n:'Đài phun nước',p:35,say:'Tiếng nước chảy róc rách thật vui tai!'},
+  {id:'gar_swing',z:'garden',l:'bg',n:'Xích đu gỗ',p:40,say:'Đung đưa trên chiếc xích đu thật thích!'},
+  {id:'gar_koi',z:'garden',l:'mid',n:'Hồ cá Koi mini',p:45,say:'Đàn cá Koi bơi lội tung tăng dưới hồ!'},
+  {id:'gar_arch',z:'garden',l:'bg',n:'Cổng vòm hoa hồng',p:50,say:'Cổng vòm hoa hồng rực rỡ đón chào bé!'},
+  {id:'gar_onsen',z:'garden',l:'mid',n:'Suối nước nóng',p:60,say:'Ngâm suối nước nóng với trái quýt thư giãn quá!'}
+];
+const FOODS=[
+  {id:'yuzu',n:'Trái quýt',p:0,f:18,say:'Măm măm! Capy mê nhất trái quýt vàng mọng nước!'},
+  {id:'berry',n:'Dâu tây',p:0,f:18,say:'Dâu tây đỏ mọng ngọt lịm luôn bé ơi!'},
+  {id:'cookie',n:'Bánh quy',p:0,f:20,say:'Bánh quy bơ giòn rụm thơm phức!'},
+  {id:'carrot',n:'Cà rốt',p:0,f:18,say:'Rốp rốp! Cà rốt tươi giòn ngọt quá!'},
+  {id:'cake',n:'Bánh kem',p:5,f:35,say:'Oa! Bánh kem dâu tuyệt hảo, Capy vui hết nấc!'},
+  {id:'boba',n:'Trà sữa',p:5,f:35,say:'Ưm~ Trà sữa trân châu béo ngậy đã quá đi!'}
+];
+/* Tủ phụ kiện: mỗi nhóm là một slot độc lập, có thể phối đồng thời. */
+const CAPY_ACCESSORIES=[
+  {id:'yuzu_hat',slot:'head',n:'Quả cam Yuzu',p:0,free:true,icon:'🍊'},
+  {id:'crown',slot:'head',n:'Vương miện vàng',p:30,icon:'👑'},
+  {id:'bunny_hat',slot:'head',n:'Mũ tai thỏ hồng',p:25,icon:'🐰'},
+  {id:'pinwheel',slot:'head',n:'Mũ chong chóng',p:25,icon:'🎠'},
+  {id:'round_glasses',slot:'eyes',n:'Kính tròn tri thức',p:20,icon:'🤓'},
+  {id:'sunglasses',slot:'eyes',n:'Kính râm ngầu lòi',p:25,icon:'😎'},
+  {id:'red_bow',slot:'neck',n:'Nơ đỏ xinh xắn',p:20,icon:'🎀'},
+  {id:'warm_scarf',slot:'neck',n:'Khăn choàng ấm áp',p:25,icon:'🧣'}
+];
+const ACCESSORY_SLOTS=[['head','Mũ đội đầu'],['eyes','Kính mắt'],['neck','Cổ áo']];
+function ensureCapyAccessories(){
+  if(!S.room)S.room={items:{}};
+  if(!S.room.accessoryOwned)S.room.accessoryOwned=['yuzu_hat'];
+  if(!S.room.accessories)S.room.accessories={head:'yuzu_hat',eyes:null,neck:null};
+  if(!S.room.accessoryOwned.includes('yuzu_hat'))S.room.accessoryOwned.push('yuzu_hat');
+  if(!S.room.accessories.head)S.room.accessories.head='yuzu_hat';
+  return S.room.accessories;
+}
+let curZone='bed',shopFilter='all',roomSay='',feedOpen=false;
+function foodIcon(id){
+  if(id==='yuzu')return `<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#ffa51e"/><circle cx="19" cy="22" r="4" fill="#ffd97d" opacity=".6"/><path d="M24 12c3-6 11-5 13 0-5 2-10 1-13 0z" fill="#38b858"/></svg>`;
+  if(id==='berry')return `<svg viewBox="0 0 48 48"><path d="M24 41C13 33 10 21 16 15c4-3 12-3 16 0 6 6 3 18-8 26z" fill="#ff4d6d"/><path d="M16 15l8 4 8-4-4-5-4 3-4-3z" fill="#38b858"/><circle cx="20" cy="24" r="1.4" fill="#ffeaa7"/><circle cx="28" cy="24" r="1.4" fill="#ffeaa7"/><circle cx="24" cy="31" r="1.4" fill="#ffeaa7"/></svg>`;
+  if(id==='cookie')return `<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="16" fill="#d9934c"/><circle cx="18" cy="20" r="2.4" fill="#5a3216"/><circle cx="29" cy="21" r="2.2" fill="#5a3216"/><circle cx="21" cy="30" r="2.5" fill="#5a3216"/><circle cx="30" cy="30" r="2" fill="#5a3216"/></svg>`;
+  if(id==='carrot')return `<svg viewBox="0 0 48 48"><path d="M14 36L29 14l7 7-22 15z" fill="#ff7a1a"/><path d="M31 15l5-7M33 17l8-3M29 13l1-7" stroke="#38b858" stroke-width="3" stroke-linecap="round"/></svg>`;
+  if(id==='cake')return `<svg viewBox="0 0 48 48"><polygon points="10,36 38,36 38,22 10,27" fill="#ffeaa7"/><polygon points="10,27 38,22 28,15" fill="#ff9eb8"/><circle cx="25" cy="14" r="4.5" fill="#ff3b5c"/></svg>`;
+  return `<svg viewBox="0 0 48 48"><path d="M16 16h16l-2 24H18z" fill="#e5b382"/><rect x="14" y="13" width="20" height="4" rx="2" fill="#fff"/><line x1="27" y1="6" x2="25" y2="13" stroke="#2d190f" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="34" r="2.2" fill="#2d190f"/><circle cx="27" cy="35" r="2.2" fill="#2d190f"/><circle cx="24" cy="30" r="2.2" fill="#2d190f"/></svg>`;
+}
+function getFed(){
+  if(!S.room)S.room={items:{}};
+  const today=dkey();
+  if(S.room.fedDay!==today){S.room.fedDay=today;S.room.fed=Math.max(45,(S.room.fed||60)-25)}
+  return Math.min(100,Math.max(0,S.room.fed||60));
+}
+function rmHeart(x,y,s,c){return `<path d="M${x} ${y+s*.9}C${x-s*1.8} ${y-s*.2} ${x-s*.9} ${y-s*.4+s*0-s*.9} ${x} ${y-s*.4}C${x+s*.9} ${y-s*1.3} ${x+s*1.8} ${y-s*.2} ${x} ${y+s*.9}Z" fill="${c}"/>`}
+
+/* Nhân vật Capy đối xứng tuyệt đối tại trục tâm (600, 625) */
+function capy3DSVG(cx,cy,sc,accessories={}){
+  return `<g transform="translate(${cx} ${cy}) scale(${sc})">`
+   +`<ellipse cx="0" cy="2" rx="106" ry="15" fill="url(#rmSh)"/>`
+   +`<g class="rm-hop"><g class="rm-body">`
+   +`<path d="M-88 -8C-106 -60 -88 -112 -42 -128H42C88 -112 106 -60 88 -8C52 8 -52 8 -88 -8Z" fill="url(#rmFur)"/>`
+   +`<ellipse cx="0" cy="-48" rx="52" ry="37" fill="url(#rmBel)"/>`
+   +`<ellipse cx="-42" cy="-9" rx="22" ry="13" fill="url(#rmFurD)"/><ellipse cx="42" cy="-9" rx="22" ry="13" fill="url(#rmFurD)"/>`
+   +`<path d="M-52 -3v-5M-42 -2v-6M-32 -3v-5M32 -3v-5M42 -2v-6M52 -3v-5" stroke="#8a4f2a" stroke-width="2" stroke-linecap="round"/>`
+   +`<ellipse cx="-42" cy="-14" rx="8" ry="3" fill="#fff" opacity=".24"/><ellipse cx="42" cy="-14" rx="8" ry="3" fill="#fff" opacity=".24"/>`
+   +`<ellipse cx="0" cy="-106" rx="62" ry="10" fill="#7a4420" opacity=".14"/>`
+   +`<g class="rm-head">`
+   +`<g class="rm-ear rm-el"><ellipse cx="-74" cy="-206" rx="14" ry="15" fill="url(#rmFurD)"/><ellipse cx="-73" cy="-204" rx="7.5" ry="9" fill="#8a4f2a" opacity=".6"/></g>`
+   +`<g class="rm-ear rm-er"><ellipse cx="74" cy="-206" rx="14" ry="15" fill="url(#rmFurD)"/><ellipse cx="73" cy="-204" rx="7.5" ry="9" fill="#8a4f2a" opacity=".6"/></g>`
+   +`<rect x="-86" y="-224" width="172" height="116" rx="50" fill="url(#rmFur)"/>`
+   +`<ellipse cx="0" cy="-211" rx="44" ry="9" fill="#fff" opacity=".25"/>`
+   +''
+   +`<ellipse cx="0" cy="-143" rx="53" ry="33" fill="url(#rmMuz)"/>`
+   +`<ellipse cx="0" cy="-160" rx="22" ry="13" fill="url(#rmNose)"/>`
+   +`<ellipse cx="0" cy="-165" rx="9" ry="3" fill="#fff" opacity=".48"/>`
+   +`<g class="rm-mouth"><path d="M0 -148V-138" fill="none" stroke="#6e3f22" stroke-width="3.2" stroke-linecap="round"/><path class="m-n" d="M0 -138Q-10 -128 -20 -135M0 -138Q10 -128 20 -135" fill="none" stroke="#6e3f22" stroke-width="3.2" stroke-linecap="round"/><g class="m-o"><path d="M-15 -137Q0 -111 15 -137Z" fill="#b5403f"/><path d="M-8 -123Q0 -129 8 -123" fill="#ef7a85"/></g></g>`
+   +`<ellipse cx="-61" cy="-157" rx="17" ry="10" fill="url(#rmBlush)"/><ellipse cx="61" cy="-157" rx="17" ry="10" fill="url(#rmBlush)"/>`
+   +`<g class="e-open">`+[[-39,'rm-eyel'],[39,'rm-eyer']].map(([x,cl])=>`<g class="rm-eye ${cl}"><ellipse cx="${x}" cy="-186" rx="8" ry="9.8" fill="#2a1810"/><circle cx="${x-2.6}" cy="-190" r="3.2" fill="#fff"/><circle cx="${x+2.6}" cy="-182" r="1.5" fill="#fff" opacity=".8"/></g>`).join('')+`</g>`
+   +`<path class="e-shut" d="M-49 -186Q-39 -176 -29 -186M29 -186Q39 -176 49 -186" fill="none" stroke="#3a2216" stroke-width="4" stroke-linecap="round"/>`
+   +`<path class="e-joy" d="M-49 -180Q-39 -195 -29 -180M29 -180Q39 -195 49 -180" fill="none" stroke="#3a2216" stroke-width="4" stroke-linecap="round"/>`
+   +`</g>`
+   +`<g class="capy-accessory capy-head">${accessories.head==='crown'?'<path d="M-43 -224L-51 -263L-25 -244L0 -275L25 -244L51 -263L43 -224Z" fill="#ffd43b" stroke="#b7791f" stroke-width="4"/><rect x="-44" y="-229" width="88" height="12" rx="5" fill="#f6b900"/><circle cx="0" cy="-260" r="6" fill="#ff6b9a"/>':accessories.head==='bunny_hat'?'<path d="M-36 -219Q-65 -286 -47 -299Q-21 -304 -20 -229Z" fill="#ffb6d2" stroke="#d96b9e" stroke-width="4"/><path d="M20 -229Q21 -304 47 -299Q65 -286 36 -219Z" fill="#ffb6d2" stroke="#d96b9e" stroke-width="4"/><ellipse cx="-38" cy="-270" rx="8" ry="22" fill="#ffe2ee"/><ellipse cx="38" cy="-270" rx="8" ry="22" fill="#ffe2ee"/>':accessories.head==='pinwheel'?'<path d="M0 -224V-281" stroke="#8b5cf6" stroke-width="5"/><path d="M0 -281Q-34 -303 -25 -270Q-12 -255 0 -281Q22 -313 31 -281Q30 -260 0 -281Q35 -260 13 -244Q-7 -240 0 -281Z" fill="#ff6b9a" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-281" r="6" fill="#ffd43b"/>': '<g transform="translate(0 -234)"><ellipse cx="0" cy="8" rx="18" ry="5" fill="#6e3f22" opacity=".28"/><circle cx="0" cy="-5" r="17" fill="url(#rmYuzu)"/><ellipse cx="-5" cy="-11" rx="5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-25 -5 -11)"/><path d="M0 -22C5 -30 17 -29 20 -22C12 -18 5 -19 0 -22Z" fill="url(#rmLeaf)"/><path d="M0 -22V-27" stroke="#5a3216" stroke-width="2.4" stroke-linecap="round"/></g>'}</g>`
+   +`<g class="capy-accessory capy-eyes">${accessories.eyes==='round_glasses'?'<g fill="none" stroke="#5b4636" stroke-width="5"><circle cx="-39" cy="-185" r="18"/><circle cx="39" cy="-185" r="18"/><path d="M-21 -185H21M-57 -187L-70 -193M57 -187L70 -193"/></g>':accessories.eyes==='sunglasses'?'<g fill="#26364a" stroke="#111827" stroke-width="4"><rect x="-62" y="-202" width="46" height="32" rx="12"/><rect x="16" y="-202" width="46" height="32" rx="12"/><path d="M-16 -188H16M-62 -192L-73 -199M62 -192L73 -199" fill="none"/></g>':''}</g>`
+   +`<g class="capy-accessory capy-neck">${accessories.neck==='red_bow'?'<path d="M-9 -112Q-46 -143 -49 -111Q-43 -91 -9 -106Z" fill="#ed3152" stroke="#a91f39" stroke-width="3"/><path d="M9 -112Q46 -143 49 -111Q43 -91 9 -106Z" fill="#ff536d" stroke="#a91f39" stroke-width="3"/><circle cx="0" cy="-110" r="9" fill="#ffd1dc" stroke="#b91c3b" stroke-width="3"/>':accessories.neck==='warm_scarf'?'<path d="M-56 -119Q0 -98 56 -119L48 -96Q0 -78 -48 -96Z" fill="#e85b42" stroke="#a83b2d" stroke-width="3"/><path d="M28 -101L45 -53L63 -57L51 -108Z" fill="#e85b42" stroke="#a83b2d" stroke-width="3"/><path d="M40 -58l8 3m5 -6l8 3" stroke="#ffe2b8" stroke-width="3"/>':''}</g>`
+   +`</g></g>`
+   +`<g class="zz"><text class="rm-z" x="92" y="-168" font-size="25">Z</text><text class="rm-z" x="110" y="-190" font-size="19" style="animation-delay:1.2s">Z</text><text class="rm-z" x="126" y="-208" font-size="14" style="animation-delay:2.4s">z</text></g>`
+   +`<g class="hearts">`+[[-105,-185,9,0],[108,-192,8,.9],[86,-242,7,1.8]].map(c=>`<g class="rm-h" style="animation-delay:${c[3]}s">${rmHeart(c[0],c[1],c[2],'#ff6f8f')}</g>`).join('')+`</g></g>`;
+}
+
+function syncRoomViewBox(){
+  const box=$('roomStage')||$('roomView');if(!box)return;
+  const sv=box.querySelector('svg.roomsvg');if(!sv)return;
+  const r=box.getBoundingClientRect(),w=r.width||box.clientWidth,h=r.height||box.clientHeight;
+  if(!w||!h)return;
+  const ar=w/h,baseAr=1200/760;
+  let vbW,vbH;
+  if(ar>=baseAr){vbW=1200;vbH=1200/ar}
+  else{vbH=760;vbW=760*ar;if(vbW<430){vbW=430;vbH=430/ar}}
+  const vbX=600-vbW/2,vbY=760-vbH;
+  sv.setAttribute('viewBox',`${vbX.toFixed(2)} ${vbY.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}`);
+}
+let roomRO=null;
+function bindRoomResize(){
+  const box=$('roomStage')||$('roomView');if(!box)return;
+  if(window.ResizeObserver){
+    if(roomRO)roomRO.disconnect();
+    roomRO=new ResizeObserver(()=>syncRoomViewBox());
+    roomRO.observe(box);
+  }
+  syncRoomViewBox();
+  requestAnimationFrame(syncRoomViewBox);
+}
+
+function roomSVG(zId){
+  const z=zId||curZone,o=S.room.items||{},m=mood(),accessories=ensureCapyAccessories();
+  const has=id=>o[id]===1;
+  const stIdx=(S.room.styles&&S.room.styles[z])||0;
+  const SList=ROOM_STYLES[z]||ROOM_STYLES.bed;
+  const sty=SList[stIdx%SList.length];
+  const st=z==='garden'?'sleep':z==='play'||z==='cook'?'joy':(m.id===SLEEP_ID?'sleep':S.daily.days[dkey()]?'joy':'idle');
   const d=new Date(),hA=(d.getHours()%12)*30+d.getMinutes()*.5,mA=d.getMinutes()*6,sA=d.getSeconds()*6;
   const lg=(id,x2,y2,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const rg=(id,cx,cy,r,stops)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(x=>`<stop offset="${x[0]}" stop-color="${x[1]}"${x[2]!=null?` stop-opacity="${x[2]}"`:''}/>`).join('')}</radialGradient>`;
-  let s=`<svg viewBox="0 0 360 300" class="roomsvg rm rm-${st}" role="img" aria-label="Nhà của Capy"><defs>`
-   +lg('rmWall',0,1,['#fff0dc','#fbd9b0'])+lg('rmWain',0,1,['#f7d4a8','#eebf8a'])+lg('rmFloor',0,1,['#d59960','#e6b07a','#f1c28d'])
-   +rg('rmVig',.5,.5,.75,[[.55,'#6b3a12',0],[1,'#6b3a12',.24]])
-   +rg('rmSh',.5,.5,.5,[[0,'#5a2e10',.45],[.6,'#5a2e10',.16],[1,'#5a2e10',0]])
+  let s=`<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" class="roomsvg rm rm-${st}" role="img" aria-label="Nhà của Capy"><defs>`
+   +rg('rmVig',.5,.5,.75,[[.62,sty.vig,0],[1,sty.vig,.24]])
+   +rg('rmSh',.5,.5,.5,[[0,'#4a240c',.4],[.65,'#4a240c',.14],[1,'#4a240c',0]])
    +rg('rmFur',.35,.25,.9,[[0,'#f6c995'],[.45,'#dfa468'],[1,'#b87640']])
    +rg('rmFurD',.35,.3,.9,[[0,'#d9a068'],[1,'#a8683a']])
    +rg('rmMuz',.4,.3,.85,[[0,'#f8dcb4'],[1,'#dba26a']])
@@ -2427,6 +2851,7 @@ function roomSVG(){
    +rg('rmBlush',.5,.5,.5,[[0,'#ff7f9d',.75],[1,'#ff7f9d',0]])
    +rg('rmRug',.5,.35,.8,[[0,'#ffa6c0'],[1,'#e8678f']])
    +rg('rmBall',.35,.3,.85,[[0,'#ff9a9a'],[.5,'#e03a3a'],[1,'#a81f2c']])
+   +rg('rmYuzu',.35,.3,.85,[[0,'#ffd24c'],[.55,'#ff9f14'],[1,'#d97300']])
    +lg('rmPot',1,0,['#f2a06a','#dc7a46','#b9582d'])+lg('rmPotR',1,0,['#f7b27e','#e58a54','#c4663a'])
    +lg('rmLeaf',1,1,['#86e695','#2f9e55'])+lg('rmSky',0,1,['#8fd3ff','#e3f5ff'])
    +lg('rmWood',1,1,['#e3a66c','#a8693a'])+lg('rmWoodL',0,1,['#fff3de','#e5c398'])
@@ -2434,50 +2859,115 @@ function roomSVG(){
    +lg('rmBedR',0,1,['#b48cff','#6d3fd4'])+rg('rmBedI',.5,.4,.7,[[0,'#e3d2ff'],[1,'#b18cff']])
    +lg('rmBowl',0,1,['#ff8fae','#d84a72'])+lg('rmBeam',0,1,['#fff8d0','#fff8d0'])
    +lg('rmClkR',1,1,['#78a0f7','#2c55c4'])+rg('rmClkF',.4,.35,.8,[[0,'#ffffff'],[1,'#e8eefc']])
-   +`<pattern id="rmDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.2" fill="#fff" opacity=".35"/></pattern></defs>`;
-  // tường, ốp tường, chân tường, sàn gỗ
-  s+=`<rect width="360" height="204" fill="url(#rmWall)"/><rect width="360" height="204" fill="url(#rmDots)"/><rect y="132" width="360" height="60" fill="url(#rmWain)"/><rect y="130" width="360" height="6" rx="3" fill="#fff6e8"/><rect y="136" width="360" height="3" fill="#c98f58" opacity=".3"/>`;
-  for(let x=12;x<360;x+=68)s+=`<rect x="${x}" y="147" width="56" height="38" rx="7" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><rect x="${x+1}" y="148" width="56" height="38" rx="7" fill="none" stroke="#b9814c" stroke-opacity=".18" stroke-width="1.5"/>`;
-  s+=`<rect y="190" width="360" height="12" fill="#fff1de"/><rect y="200" width="360" height="3" fill="#b9814c" opacity=".35"/><rect y="202" width="360" height="98" fill="url(#rmFloor)"/>`;
-  for(let i=-6;i<=14;i++){const x2=i*30,x1=180+(x2-180)*.6;s+=`<path d="M${x1} 202L${x2} 300" stroke="#a96d3a" stroke-opacity=".22" stroke-width="1.6"/><path d="M${x1+1.6} 202L${x2+1.6} 300" stroke="#fff" stroke-opacity=".12" stroke-width="1"/>`}
-  s+=`<ellipse cx="180" cy="266" rx="176" ry="30" fill="#fff" opacity=".1"/>`;
-  // đồ treo tường
-  if(o.window)s+=`<path class="rm-beam" d="M28 118L108 118L206 266L52 266Z" fill="url(#rmBeam)" opacity=".13"/>`
-   +`<rect x="10" y="17" width="112" height="5" rx="2.5" fill="#9a6a3c"/><circle cx="10" cy="19.5" r="4" fill="#7a4f2a"/><circle cx="122" cy="19.5" r="4" fill="#7a4f2a"/>`
-   +`<rect x="23" y="32" width="92" height="94" rx="9" fill="#000" opacity=".13"/><rect x="20" y="25" width="92" height="94" rx="9" fill="#fff8ee"/><rect x="20" y="25" width="92" height="94" rx="9" fill="none" stroke="#e5c398" stroke-width="2"/>`
-   +`<clipPath id="rmWc"><rect x="28" y="33" width="76" height="78" rx="4"/></clipPath><g clip-path="url(#rmWc)"><rect x="28" y="33" width="76" height="78" fill="url(#rmSky)"/><circle cx="90" cy="49" r="17" fill="#fff4a8" opacity=".4"/><circle cx="90" cy="49" r="10" fill="#fff4a8"/><g class="rm-cloud"><ellipse cx="52" cy="60" rx="16" ry="7" fill="#fff"/><ellipse cx="62" cy="55" rx="10" ry="7" fill="#fff"/><ellipse cx="42" cy="62" rx="8" ry="5" fill="#fff"/></g><path d="M28 111Q50 95 70 103T104 99V111Z" fill="#8fd98f"/><path d="M34 38L62 38L34 74Z" fill="#fff" opacity=".28"/></g>`
-   +`<path d="M66 33v78M28 72h76" stroke="#fff8ee" stroke-width="5"/><rect x="12" y="117" width="108" height="9" rx="4.5" fill="url(#rmWoodL)"/><rect x="14" y="126" width="104" height="5" rx="2.5" fill="#000" opacity=".08"/>`
-   +`<path d="M16 22Q34 62 18 116H34Q48 62 32 22Z" fill="#ff9eb8"/><path d="M116 22Q98 62 114 116H98Q84 62 100 22Z" fill="#ff9eb8"/><path d="M22 30Q30 60 24 100" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  if(o.frame)s+=`<rect x="249" y="38" width="66" height="56" rx="5" fill="#000" opacity=".14"/><path d="M261 36L279 24L297 36" stroke="#8a5a30" stroke-width="1.6" fill="none"/><circle cx="279" cy="24" r="2.4" fill="#7a4f2a"/><rect x="246" y="34" width="66" height="56" rx="5" fill="url(#rmWood)"/><rect x="252" y="40" width="54" height="44" rx="3" fill="#fff7e6"/><clipPath id="rmFc"><rect x="255" y="43" width="48" height="38" rx="2"/></clipPath><g clip-path="url(#rmFc)"><rect x="255" y="43" width="48" height="38" fill="#bfe6ff"/><circle cx="290" cy="54" r="6" fill="#ffc21a"/><path d="M255 81L270 62L281 73L291 60L303 81Z" fill="#6fcf86"/><path d="M280 81L294 68L303 76V81Z" fill="#45b86a"/></g><path d="M249 37H309" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
-  if(o.clock)s+=`<circle cx="183" cy="49" r="23" fill="#000" opacity=".14"/><circle cx="180" cy="44" r="23" fill="url(#rmClkR)"/><circle cx="180" cy="44" r="18.5" fill="url(#rmClkF)"/>`
-   +Array.from({length:12},(_,i)=>`<path d="M180 ${i%3?28.4:27.4}V${i%3?29.8:31.4}" stroke="#1f2b52" stroke-width="${i%3?1:1.8}" stroke-linecap="round" transform="rotate(${i*30} 180 44)"/>`).join('')
-   +`<path d="M180 44V34" stroke="#1f2b52" stroke-width="3.2" stroke-linecap="round" transform="rotate(${hA} 180 44)"/><path d="M180 44V29.5" stroke="#1f2b52" stroke-width="2.3" stroke-linecap="round" transform="rotate(${mA} 180 44)"/><g><line x1="180" y1="48" x2="180" y2="28.5" stroke="#ef4a6b" stroke-width="1.2" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="${sA} 180 44" to="${sA+360} 180 44" dur="60s" repeatCount="indefinite"/></g><circle cx="180" cy="44" r="2.4" fill="#ef4a6b"/><path d="M166 36a17 17 0 0 1 12-9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"/>`;
-  // đồ trên sàn (sau Capy)
-  if(o.rug)s+=`<ellipse cx="180" cy="259" rx="128" ry="25" fill="#7a2b4a" opacity=".25"/><ellipse cx="180" cy="255" rx="126" ry="24" fill="#c9507a"/><ellipse cx="180" cy="251" rx="126" ry="24" fill="url(#rmRug)"/><ellipse cx="180" cy="251" rx="104" ry="19" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/><ellipse cx="180" cy="248" rx="70" ry="11" fill="#fff" opacity=".13"/>`;
-  if(o.plant)s+=`<ellipse cx="46" cy="240" rx="28" ry="6" fill="#5a2e10" opacity=".28"/><g class="rm-sway"><path d="M44 208C28 198 22 178 30 160C42 170 48 190 44 208Z" fill="url(#rmLeaf)"/><path d="M46 208C48 190 54 172 70 164C74 184 62 200 46 208Z" fill="url(#rmLeaf)"/><path d="M45 210C40 188 44 168 52 154C62 172 56 194 45 210Z" fill="url(#rmLeaf)"/><path d="M42 210C30 206 18 198 14 186C28 186 38 194 42 210Z" fill="url(#rmLeaf)"/><path d="M48 210C60 204 72 198 78 186C64 184 52 192 48 210Z" fill="url(#rmLeaf)"/><path d="M45 208C47 190 49 176 52 162" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path d="M27 210H65L61 238Q46 244 31 238Z" fill="url(#rmPot)"/><rect x="22" y="203" width="46" height="10" rx="5" fill="url(#rmPotR)"/><path d="M33 217V232" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>`;
-  if(o.lamp)s+=`<ellipse cx="334" cy="150" rx="46" ry="40" fill="url(#rmLG)" class="rm-glow"/><ellipse cx="334" cy="232" rx="17" ry="5" fill="#5a2e10" opacity=".3"/><ellipse cx="334" cy="228" rx="16" ry="5" fill="url(#rmWood)"/><rect x="332" y="142" width="4" height="86" rx="2" fill="#b8946a"/><path d="M316 142L322 112H346L352 142Z" fill="url(#rmShade)"/><ellipse cx="334" cy="112" rx="12" ry="3.5" fill="#fff1b8"/><ellipse cx="334" cy="142" rx="18" ry="4" fill="#ffd45a" opacity=".6"/><path d="M326 118L323 138" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>`;
-  if(o.bed)s+=`<ellipse cx="284" cy="274" rx="56" ry="12" fill="url(#rmSh)"/><ellipse cx="282" cy="266" rx="50" ry="22" fill="#5a2fb8"/><ellipse cx="282" cy="261" rx="50" ry="22" fill="url(#rmBedR)"/><ellipse cx="282" cy="261" rx="36" ry="14" fill="url(#rmBedI)"/><path d="M242 252Q282 235 322 252" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="264" cy="258" rx="13" ry="7" fill="#fff" opacity=".88"/>`;
-  if(o.bowl)s+=`<ellipse cx="72" cy="279" rx="30" ry="7" fill="#5a2e10" opacity=".28"/><path d="M44 262Q46 282 70 284Q94 282 96 262Z" fill="url(#rmBowl)"/><ellipse cx="70" cy="262" rx="26" ry="8" fill="#ffa5bf"/><ellipse cx="70" cy="262" rx="21" ry="6" fill="#8a4a22"/>`+[[60,261],[68,259],[76,262],[82,260],[65,264],[74,265]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.4" fill="#c47a3a"/><circle cx="${c[0]-1}" cy="${c[1]-1}" r="1.1" fill="#fff" opacity=".6"/>`).join('')+`<path d="M52 269Q54 277 60 280" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  if(o.ball)s+=`<ellipse class="rm-bsh" cx="128" cy="282" rx="12" ry="3.5" fill="#5a2e10" opacity=".3"/><g class="rm-ball"><circle cx="128" cy="270" r="12" fill="url(#rmBall)"/><path d="M117 266Q128 275 139 266" stroke="#fff" stroke-width="2.6" fill="none" opacity=".9"/><ellipse cx="123.5" cy="264" rx="3.6" ry="2.2" fill="#fff" opacity=".8" transform="rotate(-30 123.5 264)"/></g>`;
-  // bụi sáng trong tia nắng
-  if(o.window)s+=[[84,236,0],[110,252,1.6],[140,228,3.1]].map(c=>`<circle class="rm-mote" cx="${c[0]}" cy="${c[1]}" r="1.8" fill="#fff" style="animation-delay:${c[2]}s"/>`).join('');
-  // Capy 3D
-  s+=`<ellipse cx="180" cy="254" rx="84" ry="12" fill="url(#rmSh)"/><g class="rm-hop"><g class="rm-body">`
-   +`<path d="M110 248C96 208 110 168 148 156H212C250 168 264 208 250 248C222 260 138 260 110 248Z" fill="url(#rmFur)"/><path d="M247 200C251 216 252 232 248 244" stroke="#ffe2b8" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/><ellipse cx="180" cy="218" rx="42" ry="30" fill="url(#rmBel)"/>`
-   +`<ellipse cx="148" cy="247" rx="18" ry="11" fill="url(#rmFurD)"/><ellipse cx="212" cy="247" rx="18" ry="11" fill="url(#rmFurD)"/><path d="M140 252v-4M148 253v-5M156 252v-4M204 252v-4M212 253v-5M220 252v-4" stroke="#8a4f2a" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="143" cy="243" rx="6" ry="2.6" fill="#fff" opacity=".25"/><ellipse cx="207" cy="243" rx="6" ry="2.6" fill="#fff" opacity=".25"/>`
-   +`<ellipse cx="180" cy="172" rx="50" ry="8" fill="#7a4420" opacity=".14"/>`
-   +`<g class="rm-head"><g class="rm-ear rm-el"><ellipse cx="123" cy="94" rx="11" ry="12" fill="url(#rmFurD)"/><ellipse cx="124" cy="96" rx="6" ry="7" fill="#8a4f2a" opacity=".6"/></g><g class="rm-ear rm-er"><ellipse cx="237" cy="94" rx="11" ry="12" fill="url(#rmFurD)"/><ellipse cx="236" cy="96" rx="6" ry="7" fill="#8a4f2a" opacity=".6"/></g>`
-   +`<rect x="112" y="82" width="136" height="92" rx="40" fill="url(#rmFur)"/><ellipse cx="146" cy="98" rx="22" ry="8" fill="#fff" opacity=".28" transform="rotate(-24 146 96)"/>`
-   +`<ellipse cx="180" cy="145" rx="42" ry="26" fill="url(#rmMuz)"/><ellipse cx="180" cy="132" rx="18" ry="10.5" fill="url(#rmNose)"/><ellipse cx="174" cy="128" rx="6" ry="2.6" fill="#fff" opacity=".55"/>`
-   +`<path d="M180 141V149" fill="none" stroke="#6e3f22" stroke-width="2.6" stroke-linecap="round"/><path class="m-n" d="M180 149Q172 157 164 151M180 149Q188 157 196 151" fill="none" stroke="#6e3f22" stroke-width="2.6" stroke-linecap="round"/><g class="m-o"><path d="M168 150Q180 171 192 150Z" fill="#b5403f"/><path d="M174 161Q180 156 186 161" fill="#ef7a85"/></g>`
-   +`<ellipse cx="132" cy="134" rx="14" ry="8" fill="url(#rmBlush)"/><ellipse cx="228" cy="134" rx="14" ry="8" fill="url(#rmBlush)"/>`
-   +`<g class="e-open">`+[150,210].map(x=>`<g class="rm-eye"><ellipse cx="${x}" cy="112" rx="6.4" ry="7.8" fill="#2a1810"/><circle cx="${x-2.2}" cy="109" r="2.6" fill="#fff"/><circle cx="${x+2.2}" cy="115.5" r="1.2" fill="#fff" opacity=".8"/></g>`).join('')+`</g>`
-   +`<path class="e-shut" d="M142 112Q150 120 158 112M202 112Q210 120 218 112" fill="none" stroke="#3a2216" stroke-width="3.4" stroke-linecap="round"/><path class="e-joy" d="M142 117Q150 105 158 117M202 117Q210 105 218 117" fill="none" stroke="#3a2216" stroke-width="3.4" stroke-linecap="round"/>`
-   +`</g></g></g>`
-   +`<g class="zz"><text class="rm-z" x="254" y="132" font-size="20">Z</text><text class="rm-z" x="268" y="114" font-size="15" style="animation-delay:1.2s">Z</text><text class="rm-z" x="281" y="99" font-size="11" style="animation-delay:2.4s">z</text></g>`
-   +`<g class="hearts">`+[[96,112,7,0],[268,104,6,.9],[250,64,5,1.8]].map(c=>`<g class="rm-h" style="animation-delay:${c[3]}s">${rmHeart(c[0],c[1],c[2],'#ff6f8f')}</g>`).join('')+`</g><g id="rmFx"></g>`
-   +`<rect width="360" height="300" fill="url(#rmVig)" pointer-events="none"/>`;
-  return s+'</svg>';
+   +lg('rmBlue',0,1,['#8ac6ff','#4b8df2'])+lg('rmSakura',0,1,['#ffc4dc','#ff8eb8']);
+
+  if(z!=='garden'){
+    s+=lg('rmWall',0,1,sty.wall)+lg('rmWain',0,1,sty.wain)+lg('rmFloor',0,1,sty.floor)
+      +`<pattern id="rmDots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.8" fill="${sty.dot}" opacity="${sty.dotOp}"/></pattern></defs>`;
+    /* Tường mở rộng lên y=-450 và ngang x=-300..1500 để mọi tỷ lệ màn hình không bao giờ hở viền */
+    s+=`<rect x="-300" y="-450" width="1800" height="980" fill="url(#rmWall)"/><rect x="-300" y="-450" width="1800" height="980" fill="url(#rmDots)"/>`
+      +`<rect x="-300" y="340" width="1800" height="175" fill="url(#rmWain)"/><rect x="-300" y="336" width="1800" height="9" rx="4" fill="${sty.trim}"/>`
+      +`<rect x="-300" y="512" width="1800" height="22" fill="${sty.trim}" opacity=".85"/><rect x="-300" y="532" width="1800" height="240" fill="url(#rmFloor)"/>`;
+    for(let i=-8;i<=32;i++){const x2=i*58,x1=600+(x2-600)*.62;s+=`<path d="M${x1} 532L${x2} 768" stroke="${sty.grain}" stroke-opacity=".22" stroke-width="2"/>`}
+    /* Ánh sáng riêng theo style */
+    if(sty.amb==='moon'){
+      s+=`<circle cx="960" cy="120" r="38" fill="#fff3b0" opacity=".9"/><circle cx="976" cy="112" r="32" fill="${sty.wall[0]}"/>`
+        +[[180,95],[420,75],[760,90],[1080,150],[280,190]].map(([sx,sy])=>`<circle cx="${sx}" cy="${sy}" r="3" fill="#ffeaa7" class="rm-glow"/>`).join('');
+    }else if(sty.amb==='petal'){
+      s+=[[220,140],[480,95],[740,130],[980,170],[860,260]].map(([px,py],i)=>`<ellipse cx="${px}" cy="${py}" rx="7" ry="4" fill="#ff9eb8" opacity=".65" transform="rotate(${i*35} ${px} ${py})" class="rm-mote"/>`).join('');
+    }else if(sty.amb==='spark'||sty.amb==='honey'){
+      s+=`<polygon points="480,0 720,0 860,532 340,532" fill="url(#rmBeam)" opacity=".14" class="rm-beam"/>`;
+    }
+  }else{
+    s+=lg('rmSkyGar',0,1,sty.sky)+lg('rmGrass',0,1,sty.grass)+`</defs>`;
+    s+=`<rect x="-300" y="-450" width="1800" height="965" fill="url(#rmSkyGar)"/>`
+      +`<path d="M-300 515Q120 445 450 500T1050 475T1500 510V540H-300Z" fill="${sty.hill}"/>`
+      +`<rect x="-300" y="515" width="1800" height="255" fill="url(#rmGrass)"/>`;
+    if(sty.mode==='night'){
+      s+=`<circle cx="940" cy="120" r="38" fill="${sty.sun}"/><circle cx="956" cy="110" r="32" fill="${sty.sky[0]}"/>`
+        +[[180,95],[380,70],[600,85],[790,115],[1090,90]].map(([sx,sy])=>`<circle cx="${sx}" cy="${sy}" r="3" fill="#fff" class="rm-glow"/>`).join('')
+        +[[250,460],[470,430],[740,445],[960,470]].map(([fx,fy],i)=>`<circle cx="${fx}" cy="${fy}" r="5" fill="#d4ff70" class="rm-mote" style="animation-delay:${i*.9}s"/>`).join('');
+    }else{
+      s+=`<circle cx="950" cy="120" r="44" fill="${sty.sun}"/><g class="rm-cloud"><ellipse cx="260" cy="120" rx="58" ry="20" fill="#fff" opacity=".9"/><ellipse cx="302" cy="112" rx="42" ry="17" fill="#fff" opacity=".9"/></g>`;
+    }
+  }
+
+  /* ===== LỚP 1: HẬU CẢNH (BACKGROUND) ===== */
+  if(z==='bed'){
+    if(has('bed_garland')){
+      let gl=`<g data-item="bed_garland"><path d="M120 62Q360 124 600 66Q840 124 1080 62" fill="none" stroke="#8a5a30" stroke-width="3.5"/>`;
+      const bcols=['#ffd23a','#ff7675','#74b9ff','#55efc4','#fd79a8'];
+      for(let i=0;i<=12;i++){const t=i/12,bx=120+960*t,by=64+Math.sin(t*Math.PI*2)*26;gl+=`<circle cx="${bx.toFixed(0)}" cy="${by.toFixed(0)}" r="7.5" fill="${bcols[i%5]}" class="rm-glow" style="animation-delay:${(i*.25).toFixed(2)}s"/>`}
+      s+=gl+`</g>`;
+    }
+    if(has('window'))s+=`<g data-item="window" transform="translate(170 105) scale(1.65)"><polygon points="34,116 132,116 174,260 8,260" fill="url(#rmBeam)" opacity=".24" class="rm-beam"/><rect x="34" y="34" width="98" height="86" rx="10" fill="#fff8ee" stroke="#e5c398" stroke-width="2"/><clipPath id="rmWinC"><rect x="41" y="41" width="84" height="72" rx="6"/></clipPath><g clip-path="url(#rmWinC)"><rect x="41" y="41" width="84" height="72" fill="url(#rmSky)"/><circle cx="106" cy="57" r="10" fill="#fff4a8"/><g class="rm-cloud"><ellipse cx="66" cy="65" rx="16" ry="7" fill="#fff"/><ellipse cx="77" cy="61" rx="11" ry="6" fill="#fff"/></g><path d="M41 113Q64 96 84 104T125 99V113Z" fill="#8fd98f"/></g><path d="M83 41v72M41 77h84" stroke="#fff8ee" stroke-width="3.6"/><rect x="27" y="117" width="112" height="8" rx="4" fill="url(#rmWoodL)"/><path d="M28 34Q45 76 32 117H46Q58 76 43 34Z" fill="#ff9eb8"/><path d="M138 34Q121 76 134 117H120Q108 76 123 34Z" fill="#ff9eb8"/><rect x="23" y="29" width="120" height="6" rx="3" fill="#9a6a3c"/></g>`;
+    if(has('frame'))s+=`<g data-item="frame" transform="translate(425 125) scale(1.55)"><path d="M26 24L44 10L62 24" stroke="#8a5a30" stroke-width="2" fill="none"/><circle cx="44" cy="10" r="2.6" fill="#7a4f2a"/><rect x="8" y="22" width="72" height="62" rx="6" fill="url(#rmWood)"/><rect x="15" y="29" width="58" height="48" rx="3" fill="#fff7e6"/><rect x="19" y="33" width="50" height="40" rx="2" fill="#bfe6ff"/><circle cx="57" cy="44" r="6.5" fill="#ffc21a"/><path d="M19 73L35 52L47 64L56 50L69 73Z" fill="#6fcf86"/></g>`;
+    if(has('bed_shelf'))s+=`<g data-item="bed_shelf" transform="translate(680 165)"><rect x="0" y="74" width="170" height="14" rx="6" fill="url(#rmWood)"/><rect x="18" y="88" width="12" height="18" rx="3" fill="#8a5a30"/><rect x="140" y="88" width="12" height="18" rx="3" fill="#8a5a30"/><rect x="18" y="22" width="16" height="52" rx="3" fill="#ff7675"/><rect x="36" y="14" width="18" height="60" rx="3" fill="#74b9ff"/><rect x="56" y="26" width="15" height="48" rx="3" fill="#ffd23a"/><rect x="74" y="20" width="16" height="54" rx="3" fill="#55efc4" transform="rotate(-8 82 74)"/><circle cx="132" cy="52" r="22" fill="#ffeaa7"/><circle cx="125" cy="47" r="2.5" fill="#2a1810"/><circle cx="139" cy="47" r="2.5" fill="#2a1810"/><path d="M127 56q5 5 10 0" stroke="#2a1810" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
+  }else if(z==='play'){
+    /* Bảng học cố định phía sau cao hơn đầu Capy */
+    s+=`<g transform="translate(475 118)"><rect width="250" height="122" rx="16" fill="#2d6a4f" stroke="url(#rmWood)" stroke-width="8"/><text x="125" y="56" text-anchor="middle" fill="#fff" font-size="26" font-weight="900">1 + 2 = 3 ★</text><text x="125" y="90" text-anchor="middle" fill="#ffeaa7" font-size="18" font-weight="800">Học vui cùng Capy</text></g>`;
+    if(has('clock'))s+=`<g data-item="clock" transform="translate(365 182)"><circle cx="0" cy="0" r="44" fill="url(#rmClkR)"/><circle cx="0" cy="0" r="35" fill="url(#rmClkF)"/><path d="M0 0V-21" stroke="#1f2b52" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hA})"/><path d="M0 0V-29" stroke="#1f2b52" stroke-width="3.2" stroke-linecap="round" transform="rotate(${mA})"/><path d="M0 6V-30" stroke="#ef4a6b" stroke-width="2" stroke-linecap="round" transform="rotate(${sA})"/><circle cx="0" cy="0" r="4" fill="#ef4a6b"/></g>`;
+    if(has('play_toys'))s+=`<g data-item="play_toys" transform="translate(825 235)"><rect width="136" height="295" rx="14" fill="url(#rmBlue)"/><rect x="14" y="20" width="108" height="74" rx="8" fill="#fff" opacity=".35"/><rect x="14" y="108" width="108" height="74" rx="8" fill="#fff" opacity=".35"/><rect x="14" y="196" width="108" height="74" rx="8" fill="#fff" opacity=".35"/><rect x="26" y="42" width="34" height="34" rx="6" fill="#ff7675"/><circle cx="92" cy="58" r="17" fill="#ffd23a"/><polygon points="44,124 24,166 64,166" fill="#55efc4"/><rect x="74" y="132" width="36" height="30" rx="6" fill="#a29bfe"/><circle cx="46" cy="234" r="18" fill="#ff9f43"/><rect x="76" y="216" width="32" height="36" rx="6" fill="#74b9ff"/></g>`;
+  }else if(z==='cook'){
+    s+=`<g class="rm-glow" transform="translate(600 0)"><line x1="0" y1="0" x2="0" y2="62" stroke="#8a5a30" stroke-width="4.5"/><path d="M-44 96Q0 48 44 96Z" fill="url(#rmShade)"/><circle cx="0" cy="98" r="11" fill="#fff1b8"/></g>`;
+    if(has('cook_fridge'))s+=`<g data-item="cook_fridge" transform="translate(135 265)"><ellipse cx="64" cy="272" rx="70" ry="14" fill="url(#rmSh)"/><rect width="128" height="268" rx="22" fill="url(#rmBlue)" stroke="#fff" stroke-width="4.5"/><line x1="0" y1="98" x2="128" y2="98" stroke="#fff" stroke-width="4.5"/><rect x="18" y="34" width="9" height="40" rx="4.5" fill="#fff"/><rect x="18" y="124" width="9" height="58" rx="4.5" fill="#fff"/></g>`;
+    if(has('cook_herb'))s+=`<g data-item="cook_herb" transform="translate(405 268)"><rect x="-54" y="0" width="108" height="13" rx="6" fill="url(#rmWood)"/><polygon points="-28,-42 28,-42 20,0 -20,0" fill="url(#rmPot)"/><circle cx="-12" cy="-54" r="17" fill="url(#rmLeaf)"/><circle cx="14" cy="-54" r="17" fill="url(#rmLeaf)"/></g>`;
+    if(has('cook_rack'))s+=`<g data-item="cook_rack" transform="translate(800 220)"><rect x="-72" y="0" width="144" height="10" rx="5" fill="#8a5a30"/><line x1="-45" y1="10" x2="-45" y2="48" stroke="#636e72" stroke-width="4"/><circle cx="-45" cy="58" r="16" fill="#ff7675"/><line x1="0" y1="10" x2="0" y2="54" stroke="#636e72" stroke-width="4"/><rect x="-11" y="54" width="22" height="26" rx="6" fill="#ffd23a"/><line x1="45" y1="10" x2="45" y2="46" stroke="#636e72" stroke-width="4"/><circle cx="45" cy="58" r="18" fill="#74b9ff"/></g>`;
+  }else{
+    if(has('gar_arch'))s+=`<g data-item="gar_arch" transform="translate(600 525)"><path d="M-155 0V-245A155 155 0 0 1 155 -245V0" fill="none" stroke="url(#rmLeaf)" stroke-width="26" stroke-linecap="round"/><path d="M-155 0V-245A155 155 0 0 1 155 -245V0" fill="none" stroke="#2f9e55" stroke-width="6" stroke-dasharray="10 14"/>`+[[-155,-120],[-130,-260],[-55,-375],[55,-375],[130,-260],[155,-120]].map(([rx,ry])=>`<circle cx="${rx}" cy="${ry}" r="14" fill="#ff6f8f"/><circle cx="${rx}" cy="${ry}" r="6" fill="#ffd23a"/>`).join('')+`</g>`;
+    if(has('gar_lantern'))s+=`<g data-item="gar_lantern" transform="translate(415 510)"><ellipse cx="0" cy="12" rx="28" ry="8" fill="url(#rmSh)"/><rect x="-20" y="-12" width="40" height="22" rx="5" fill="#95a5a6"/><rect x="-15" y="-44" width="30" height="32" fill="#ffeaa7" class="rm-glow"/><polygon points="-28,-44 0,-70 28,-44" fill="#7f8c8d"/></g>`;
+    if(has('gar_swing'))s+=`<g data-item="gar_swing" transform="translate(975 525)"><path d="M-68 0L-42-190H42L68 0" stroke="#8d5524" stroke-width="10" fill="none" stroke-linecap="round"/><g class="rm-sway"><line x1="-24" y1="-190" x2="-24" y2="-54" stroke="#636e72" stroke-width="3.5"/><line x1="24" y1="-190" x2="24" y2="-54" stroke="#636e72" stroke-width="3.5"/><rect x="-38" y="-58" width="76" height="13" rx="6" fill="#fdcb6e"/></g></g>`;
+  }
+
+  /* ===== LỚP 2: TRUNG CẢNH (MIDGROUND — BÊN TRÁI & PHẢI CAPY, KHÔNG ĐÈ LÊN CAPY) ===== */
+  if(z==='bed'){
+    if(has('bed'))s+=`<g data-item="bed" transform="translate(245 595)"><ellipse cx="0" cy="14" rx="112" ry="22" fill="url(#rmSh)"/><ellipse cx="0" cy="4" rx="104" ry="42" fill="#5a2fb8"/><ellipse cx="0" cy="-6" rx="104" ry="42" fill="url(#rmBedR)"/><ellipse cx="0" cy="-6" rx="76" ry="28" fill="url(#rmBedI)"/><path d="M-78 -22Q0 -54 78 -22" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-34" cy="-10" rx="26" ry="13" fill="#fff" opacity=".88"/></g>`;
+    if(has('lamp'))s+=`<g data-item="lamp" transform="translate(945 585)"><ellipse cx="0" cy="-165" rx="78" ry="66" fill="url(#rmLG)" class="rm-glow"/><ellipse cx="0" cy="12" rx="32" ry="9" fill="#5a2e10" opacity=".3"/><ellipse cx="0" cy="5" rx="30" ry="9" fill="url(#rmWood)"/><rect x="-4" y="-165" width="8" height="170" rx="4" fill="#b8946a"/><path d="M-34 -165L-22 -220H22L34 -165Z" fill="url(#rmShade)"/><ellipse cx="0" cy="-220" rx="22" ry="6" fill="#fff1b8"/><ellipse cx="0" cy="-165" rx="34" ry="7" fill="#ffd45a" opacity=".6"/></g>`;
+  }else if(z==='play'){
+    if(has('play_tent'))s+=`<g data-item="play_tent" transform="translate(200 595)"><ellipse cx="0" cy="10" rx="98" ry="20" fill="url(#rmSh)"/><polygon points="0,-220 -92,6 92,6" fill="#ff9f43"/><polygon points="0,-220 -38,6 38,6" fill="#ffeaa7"/><polygon points="0,-220 -14,6 14,6" fill="#a86432" opacity=".45"/><circle cx="0" cy="-225" r="8" fill="#ffd23a"/></g>`;
+    if(has('play_rocket'))s+=`<g data-item="play_rocket" transform="translate(390 590)"><ellipse cx="0" cy="10" rx="38" ry="10" fill="url(#rmSh)"/><path d="M-24 0L-38 14L-18 8Z" fill="#ef4a6b"/><path d="M24 0L38 14L18 8Z" fill="#ef4a6b"/><path d="M0 -135C-32 -95 -32 -35 -20 4H20C32 -35 32 -95 0 -135Z" fill="#fff"/><path d="M0 -135C-16 -112 -22 -92 -24 -78H24C22 -92 16 -112 0 -135Z" fill="#ef4a6b"/><circle cx="0" cy="-54" r="16" fill="#74b9ff" stroke="#2f6fe4" stroke-width="4"/></g>`;
+    if(has('play_easel'))s+=`<g data-item="play_easel" transform="translate(785 595)"><line x1="-34" y1="8" x2="-10" y2="-135" stroke="#9c5d30" stroke-width="7" stroke-linecap="round"/><line x1="34" y1="8" x2="10" y2="-135" stroke="#9c5d30" stroke-width="7" stroke-linecap="round"/><rect x="-42" y="-118" width="84" height="68" rx="6" fill="#fff" stroke="url(#rmWood)" stroke-width="5"/><circle cx="0" cy="-84" r="15" fill="#ffd23a"/><path d="M-28 -58Q0 -76 28 -58" stroke="#52c44a" stroke-width="6" fill="none"/></g>`;
+    if(has('play_desk'))s+=`<g data-item="play_desk" transform="translate(990 605)"><ellipse cx="0" cy="12" rx="112" ry="18" fill="url(#rmSh)"/><rect x="-88" y="-76" width="16" height="86" rx="5" fill="#9c5d30"/><rect x="72" y="-76" width="16" height="86" rx="5" fill="#9c5d30"/><rect x="-104" y="-92" width="208" height="20" rx="8" fill="url(#rmWood)"/><rect x="-76" y="-108" width="58" height="16" rx="4" fill="#fff"/><rect x="-70" y="-115" width="46" height="8" rx="3" fill="#74b9ff"/></g>`;
+    if(has('play_globe')){
+      const gx=has('play_desk')?1038:895,gy=has('play_desk')?513:605;
+      s+=`<g data-item="play_globe" transform="translate(${gx} ${gy})">${has('play_desk')?'':'<rect x="-24" y="-44" width="48" height="48" rx="8" fill="url(#rmWood)"/>'}<g transform="translate(0 ${has('play_desk')?0:-44})"><circle cx="0" cy="-36" r="26" fill="url(#rmBlue)"/><path d="M-14 -42q11-6 18 5t12 10" stroke="#52c44a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-18 0h36M0 -10v10" stroke="#8d5524" stroke-width="5.5" stroke-linecap="round"/></g></g>`;
+    }
+  }else if(z==='cook'){
+    if(has('cook_oven'))s+=`<g data-item="cook_oven" transform="translate(385 595)"><ellipse cx="0" cy="12" rx="68" ry="14" fill="url(#rmSh)"/><rect x="-58" y="-118" width="116" height="126" rx="16" fill="#ff9eb8" stroke="#fff" stroke-width="4"/><rect x="-40" y="-82" width="80" height="62" rx="10" fill="#2d190f"/><rect x="-34" y="-76" width="68" height="50" rx="7" fill="#ffeaa7" opacity=".88"/><circle cx="-32" cy="-100" r="6" fill="#fff"/><circle cx="0" cy="-100" r="6" fill="#fff"/><circle cx="32" cy="-100" r="6" fill="#fff"/></g>`;
+    if(has('cook_table'))s+=`<g data-item="cook_table" transform="translate(815 605)"><ellipse cx="0" cy="12" rx="76" ry="16" fill="url(#rmSh)"/><rect x="-14" y="-48" width="28" height="58" rx="6" fill="#9c5d30"/><ellipse cx="0" cy="-58" rx="96" ry="25" fill="url(#rmWood)"/></g>`;
+    if(has('cook_kettle')){
+      const kx=has('cook_table')?815:765,ky=has('cook_table')?542:600;
+      s+=`<g data-item="cook_kettle" transform="translate(${kx} ${ky})">${has('cook_table')?'':'<rect x="-26" y="-42" width="52" height="46" rx="8" fill="url(#rmWood)"/>'}<g transform="translate(0 ${has('cook_table')?0:-42})"><ellipse cx="0" cy="-16" rx="22" ry="17" fill="#fff" stroke="#ff9eb8" stroke-width="3"/><path d="M20 -18Q34 -24 30 -8" fill="none" stroke="#ff9eb8" stroke-width="4" stroke-linecap="round"/><path d="M-20 -16L-32 -26" stroke="#ff9eb8" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-35" r="5" fill="#ffd23a"/></g></g>`;
+    }
+    if(has('cook_boba'))s+=`<g data-item="cook_boba" transform="translate(1025 600)"><ellipse cx="0" cy="12" rx="92" ry="18" fill="url(#rmSh)"/><rect x="-78" y="-114" width="156" height="122" rx="16" fill="#ff9f43"/><rect x="-88" y="-128" width="176" height="20" rx="9" fill="#fff"/><rect x="-48" y="-178" width="40" height="50" rx="8" fill="#f8c291"/><line x1="-22" y1="-202" x2="-28" y2="-178" stroke="#2a1810" stroke-width="5.5" stroke-linecap="round"/><circle cx="34" cy="-148" r="20" fill="#ff7675"/></g>`;
+  }else{
+    if(has('gar_fountain'))s+=`<g data-item="gar_fountain" transform="translate(175 595)"><ellipse cx="0" cy="12" rx="64" ry="15" fill="url(#rmSh)"/><rect x="-18" y="-58" width="36" height="66" rx="8" fill="#b2bec3"/><ellipse cx="0" cy="-62" rx="62" ry="18" fill="#dfe6e9"/><ellipse cx="0" cy="-64" rx="50" ry="12" fill="url(#rmBlue)"/><path d="M0 -64Q-18 -98 -32 -76M0 -64Q18 -98 32 -76" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round"/></g>`;
+    if(has('plant'))s+=`<g data-item="plant" transform="translate(325 590)"><ellipse cx="0" cy="10" rx="44" ry="11" fill="#5a2e10" opacity=".28"/><g class="rm-sway"><path d="M-4 -42C-30 -58 -40 -90 -26 -118C-6 -102 4 -70 -4 -42Z" fill="url(#rmLeaf)"/><path d="M2 -42C6 -70 16 -98 42 -112C48 -80 28 -54 2 -42Z" fill="url(#rmLeaf)"/><path d="M0 -38C-8 -74 -2 -106 12 -128C28 -98 18 -64 0 -38Z" fill="url(#rmLeaf)"/></g><path d="M-30 -38H30L24 8Q0 16 -24 8Z" fill="url(#rmPot)"/><rect x="-38" y="-48" width="76" height="16" rx="8" fill="url(#rmPotR)"/></g>`;
+    if(has('gar_onsen'))s+=`<g data-item="gar_onsen" transform="translate(835 600)"><ellipse cx="0" cy="12" rx="132" ry="44" fill="#95a5a6"/><ellipse cx="0" cy="8" rx="114" ry="35" fill="url(#rmBlue)"/><circle cx="-68" cy="14" r="12" fill="url(#rmYuzu)"/><circle cx="72" cy="16" r="11" fill="url(#rmYuzu)"/><path d="M-40 -12Q-48 -32 -36 -48M10 -16Q2 -36 14 -52M54 -10Q46 -30 58 -46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55" class="rm-mote"/></g>`;
+    if(has('gar_koi'))s+=`<g data-item="gar_koi" transform="translate(1065 625)"><ellipse rx="84" ry="32" fill="url(#rmBlue)" stroke="#b2bec3" stroke-width="7"/><ellipse cx="-20" cy="-4" rx="18" ry="7.5" fill="#ff7675"/><ellipse cx="24" cy="8" rx="15" ry="6.5" fill="#ffeaa7"/></g>`;
+  }
+
+  /* ===== LỚP 3: NHÂN VẬT CHÍNH CAPY TẠI (600, 625) ===== */
+  s+=capy3DSVG(600,625,1.15,accessories);
+
+  /* ===== LỚP 4: TIỀN CẢNH (FOREGROUND — KHÔNG CHE KHUẤT CAPY) ===== */
+  if(z==='bed'){
+    if(has('rug'))s+=`<g data-item="rug"><ellipse cx="600" cy="642" rx="220" ry="34" fill="#c9507a"/><ellipse cx="600" cy="636" rx="220" ry="34" fill="url(#rmRug)"/><ellipse cx="600" cy="636" rx="180" ry="26" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/></g>`;
+    if(has('bed_duck'))s+=`<g data-item="bed_duck" class="rm-sway" transform="translate(445 660)"><ellipse cx="0" cy="28" rx="26" ry="8" fill="url(#rmSh)"/><ellipse cx="0" cy="10" rx="24" ry="18" fill="#ffd23a"/><circle cx="3" cy="-14" r="16" fill="#ffd23a"/><path d="M16 -14L29 -10L16 -6Z" fill="#ff8a1f"/><circle cx="8" cy="-17" r="2.6" fill="#2a1810"/><ellipse cx="-5" cy="10" rx="11" ry="7" fill="#ffe885"/></g>`;
+    if(has('bed_slippers'))s+=`<g data-item="bed_slippers" transform="translate(755 675)"><ellipse cx="-16" cy="10" rx="18" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="2.5"/><ellipse cx="-22" cy="-2" rx="4" ry="11" fill="#fff" stroke="#ff9eb8" stroke-width="2"/><ellipse cx="-12" cy="-2" rx="4" ry="11" fill="#fff" stroke="#ff9eb8" stroke-width="2"/><ellipse cx="18" cy="12" rx="18" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="2.5"/><ellipse cx="12" cy="0" rx="4" ry="11" fill="#fff" stroke="#ff9eb8" stroke-width="2"/><ellipse cx="22" cy="0" rx="4" ry="11" fill="#fff" stroke="#ff9eb8" stroke-width="2"/></g>`;
+  }else if(z==='play'){
+    if(has('ball'))s+=`<g data-item="ball" transform="translate(455 675)"><ellipse class="rm-bsh" cx="0" cy="18" rx="22" ry="6" fill="#5a2e10" opacity=".3"/><g class="rm-ball"><circle cx="0" cy="-4" r="22" fill="url(#rmBall)"/><path d="M-20 -10Q0 6 20 -10" stroke="#fff" stroke-width="4" fill="none" opacity=".92"/><ellipse cx="-8" cy="-13" rx="6" ry="3.6" fill="#fff" opacity=".8" transform="rotate(-30 -8 -13)"/></g></g>`;
+    if(has('play_blocks'))s+=`<g data-item="play_blocks" transform="translate(750 680)"><ellipse cx="0" cy="12" rx="36" ry="8" fill="url(#rmSh)"/><rect x="-32" y="-18" width="30" height="28" rx="5" fill="#ff7675"/><rect x="2" y="-18" width="30" height="28" rx="5" fill="#74b9ff"/><polygon points="0,-54 -22,-18 22,-18" fill="#ffd23a"/></g>`;
+  }else if(z==='cook'){
+    if(has('bowl'))s+=`<g data-item="bowl" transform="translate(455 680)"><ellipse cx="0" cy="14" rx="42" ry="10" fill="#5a2e10" opacity=".28"/><path d="M-38 -10Q-35 18 0 20Q35 18 38 -10Z" fill="url(#rmBowl)"/><ellipse cx="0" cy="-10" rx="36" ry="11" fill="#ffa5bf"/><ellipse cx="0" cy="-10" rx="29" ry="8" fill="#8a4a22"/>`+[[-14,-11],[-3,-14],[8,-10],[16,-13],[-7,-7],[5,-6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="4.6" fill="#c47a3a"/><circle cx="${c[0]-1.4}" cy="${c[1]-1.4}" r="1.5" fill="#fff" opacity=".6"/>`).join('')+`</g>`;
+    if(has('cook_cake'))s+=`<g data-item="cook_cake" transform="translate(750 680)"><ellipse cx="0" cy="12" rx="44" ry="11" fill="url(#rmSh)"/><ellipse cx="0" cy="4" rx="40" ry="11" fill="#fff"/><circle cx="-14" cy="-6" r="11" fill="url(#rmYuzu)"/><polygon points="4,2 26,-16 32,2" fill="#ff7675"/></g>`;
+  }else{
+    if(has('gar_flowers'))s+=`<g data-item="gar_flowers" transform="translate(445 680)">`+[[-24,4,'#ff7675'],[0,-6,'#ffd23a'],[24,6,'#ff9ff3']].map(([fx,fy,fc])=>`<line x1="${fx}" y1="${fy}" x2="${fx}" y2="20" stroke="#2f9e55" stroke-width="4"/><circle cx="${fx}" cy="${fy}" r="11" fill="${fc}"/><circle cx="${fx}" cy="${fy}" r="4.5" fill="#fff"/>`).join('')+`</g>`;
+    if(has('gar_duck'))s+=`<g data-item="gar_duck" class="rm-sway" transform="translate(755 680)"><ellipse cx="0" cy="12" rx="20" ry="15" fill="#ffeaa7"/><circle cx="3" cy="-8" r="13" fill="#ffeaa7"/><path d="M14 -8L26 -5L14 -1Z" fill="#ff8a1f"/><circle cx="7" cy="-11" r="2.2" fill="#2a1810"/><circle cx="32" cy="-34" r="6" fill="#ff9ff3"/><circle cx="40" cy="-34" r="6" fill="#f368e0"/></g>`;
+  }
+
+  s+=`<g id="rmFx"></g><rect x="-300" y="-450" width="1800" height="1220" fill="url(#rmVig)" pointer-events="none"/></svg>`;
+  return s;
 }
 
 function mood(){
@@ -2492,38 +2982,217 @@ function roomIcon(id){
   const g=(n,x2,y2,c)=>`<linearGradient id="ic${id}${n}" x1="0" y1="0" x2="${x2}" y2="${y2}">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`;
   const r=(n,c)=>`<radialGradient id="ic${id}${n}" cx=".4" cy=".32" r=".8">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</radialGradient>`;
   const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#5a2e10" opacity=".22"/>`;
-  const I={
-  rug:`<defs>${r('a',['#ffa6c0','#e8678f'])}</defs>${sh(32,42,28,12)}<ellipse cx="32" cy="38" rx="27" ry="13" fill="#c9507a"/><ellipse cx="32" cy="35" rx="27" ry="13" fill="url(#icruga)"/><ellipse cx="32" cy="35" rx="21" ry="9.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/><ellipse cx="32" cy="33" rx="13" ry="5" fill="#fff" opacity=".14"/>`,
-  ball:`<defs>${r('a',['#ff9a9a','#e03a3a','#a81f2c'])}</defs>${sh(32,54,15,4)}<circle cx="32" cy="32" r="20" fill="url(#icballa)"/><path d="M13 28Q32 44 51 28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".92"/><ellipse cx="24" cy="21" rx="6.5" ry="3.5" fill="#fff" opacity=".8" transform="rotate(-30 24 21)"/>`,
-  plant:`<defs>${g('a',1,1,['#86e695','#2f9e55'])}${g('b',1,0,['#f2a06a','#dc7a46','#b9582d'])}</defs>${sh(32,58,16,3.5)}<path d="M32 36C26 24 28 14 33 6C41 15 39 28 32 36Z" fill="url(#icplanta)"/><path d="M30 37C19 33 12 25 11 15C22 17 29 26 30 37Z" fill="url(#icplanta)"/><path d="M34 37C45 33 52 25 53 15C42 17 35 26 34 37Z" fill="url(#icplanta)"/><path d="M19 38H45L42 57Q32 61 22 57Z" fill="url(#icplantb)"/><rect x="15" y="33" width="34" height="8" rx="4" fill="url(#icplantb)"/><path d="M24 43V54" stroke="#fff" stroke-opacity=".3" stroke-width="2.4" stroke-linecap="round"/>`,
-  bowl:`<defs>${g('a',0,1,['#ff8fae','#d84a72'])}</defs>${sh(32,56,22,5)}<path d="M11 36Q13 54 32 55Q51 54 53 36Z" fill="url(#icbowla)"/><ellipse cx="32" cy="36" rx="21" ry="7.5" fill="#ffa5bf"/><ellipse cx="32" cy="36" rx="17" ry="5.5" fill="#8a4a22"/>${[[24,34],[31,32],[38,35],[44,33],[28,38],[36,38.5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.2" fill="#c47a3a"/><circle cx="${c[0]-1}" cy="${c[1]-1}" r="1" fill="#fff" opacity=".6"/>`).join('')}<path d="M17 42Q19 50 25 52" stroke="#fff" stroke-opacity=".45" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
-  window:`<defs>${g('a',0,1,['#8fd3ff','#e3f5ff'])}${g('b',0,1,['#fff3de','#e5c398'])}</defs><rect x="8" y="8" width="48" height="46" rx="6" fill="#fff8ee" stroke="#e5c398" stroke-width="1.5"/><clipPath id="icwindowc"><rect x="13" y="13" width="38" height="36" rx="3"/></clipPath><g clip-path="url(#icwindowc)"><rect x="13" y="13" width="38" height="36" fill="url(#icwindowa)"/><circle cx="43" cy="22" r="6" fill="#fff4a8"/><ellipse cx="24" cy="27" rx="9" ry="4" fill="#fff"/><ellipse cx="30" cy="24" rx="6" ry="4" fill="#fff"/><path d="M13 49Q24 40 34 45T51 42V49Z" fill="#8fd98f"/></g><path d="M32 13v36M13 31h38" stroke="#fff8ee" stroke-width="3"/><rect x="5" y="52" width="54" height="5" rx="2.5" fill="url(#icwindowb)"/><path d="M5 8Q15 30 8 52H16Q23 30 14 8Z" fill="#ff9eb8"/><path d="M59 8Q49 30 56 52H48Q41 30 50 8Z" fill="#ff9eb8"/><rect x="3" y="5" width="58" height="4" rx="2" fill="#9a6a3c"/>`,
-  frame:`<defs>${g('a',1,1,['#e3a66c','#a8693a'])}</defs>${sh(33,57,22,3)}<path d="M20 12L32 3L44 12" stroke="#8a5a30" stroke-width="1.6" fill="none"/><circle cx="32" cy="3.5" r="2" fill="#7a4f2a"/><rect x="8" y="11" width="48" height="43" rx="4" fill="url(#icframea)"/><rect x="13" y="16" width="38" height="33" rx="2.5" fill="#fff7e6"/><clipPath id="icframec"><rect x="16" y="19" width="32" height="27" rx="2"/></clipPath><g clip-path="url(#icframec)"><rect x="16" y="19" width="32" height="27" fill="#bfe6ff"/><circle cx="41" cy="26" r="4.5" fill="#ffc21a"/><path d="M16 46L27 32L35 40L41 31L48 46Z" fill="#6fcf86"/><path d="M34 46L43 37L48 42V46Z" fill="#45b86a"/></g>`,
-  clock:`<defs>${g('a',1,1,['#78a0f7','#2c55c4'])}${r('b',['#ffffff','#e8eefc'])}</defs>${sh(32,57,18,3.5)}<circle cx="32" cy="31" r="25" fill="url(#icclocka)"/><circle cx="32" cy="31" r="20" fill="url(#icclockb)"/>${Array.from({length:12},(_,i)=>`<path d="M32 ${i%3?12.6:11.6}V${i%3?14.2:16}" stroke="#1f2b52" stroke-width="${i%3?1.2:2}" stroke-linecap="round" transform="rotate(${i*30} 32 31)"/>`).join('')}<path d="M32 31V20" stroke="#1f2b52" stroke-width="3.4" stroke-linecap="round" transform="rotate(-60 32 31)"/><path d="M32 31V16.5" stroke="#1f2b52" stroke-width="2.4" stroke-linecap="round" transform="rotate(60 32 31)"/><circle cx="32" cy="31" r="2.6" fill="#ef4a6b"/><path d="M17 22a18 18 0 0 1 12-9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"/>`,
-  lamp:`<defs>${g('a',1,0,['#ffd76a','#ffeaa8','#ffc93f'])}${g('b',1,1,['#e3a66c','#a8693a'])}<radialGradient id="iclampc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe8a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe8a0" stop-opacity="0"/></radialGradient></defs><ellipse cx="32" cy="24" rx="28" ry="24" fill="url(#iclampc)"/>${sh(32,58,13,3)}<rect x="30" y="30" width="4" height="26" rx="2" fill="#b8946a"/><ellipse cx="32" cy="55" rx="12" ry="4" fill="url(#iclampb)"/><path d="M17 30L23 9H41L47 30Z" fill="url(#iclampa)"/><ellipse cx="32" cy="9" rx="9" ry="2.8" fill="#fff1b8"/><ellipse cx="32" cy="30" rx="15" ry="3.4" fill="#ffd45a" opacity=".6"/><path d="M26 14L23 27" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`,
-  bed:`<defs>${g('a',0,1,['#b48cff','#6d3fd4'])}${r('b',['#e3d2ff','#b18cff'])}</defs>${sh(32,52,29,7)}<ellipse cx="32" cy="43" rx="28" ry="14" fill="#5a2fb8"/><ellipse cx="32" cy="39" rx="28" ry="14" fill="url(#icbeda)"/><ellipse cx="32" cy="39" rx="20" ry="9" fill="url(#icbedb)"/><path d="M8 33Q32 20 56 33" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="37" rx="8.5" ry="4.5" fill="#fff" opacity=".9"/>`};
-  return `<svg viewBox="0 0 64 64" aria-hidden="true">${I[id]||''}</svg>`;
+  const IC={
+  rug:`<defs>${r('a',['#ffa6c0','#e8678f'])}</defs>${sh(32,42,28,12)}<ellipse cx="32" cy="38" rx="27" ry="13" fill="#c9507a"/><ellipse cx="32" cy="35" rx="27" ry="13" fill="url(#icruga)"/><ellipse cx="32" cy="35" rx="21" ry="9.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>`,
+  ball:`<defs>${r('a',['#ff9a9a','#e03a3a','#a81f2c'])}</defs>${sh(32,54,15,4)}<circle cx="32" cy="32" r="20" fill="url(#icballa)"/><path d="M13 28Q32 44 51 28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".92"/>`,
+  plant:`<defs>${g('a',1,1,['#86e695','#2f9e55'])}${g('b',1,0,['#f2a06a','#dc7a46','#b9582d'])}</defs>${sh(32,58,16,3.5)}<path d="M32 36C26 24 28 14 33 6C41 15 39 28 32 36Z" fill="url(#icplanta)"/><path d="M30 37C19 33 12 25 11 15C22 17 29 26 30 37Z" fill="url(#icplanta)"/><path d="M34 37C45 33 52 25 53 15C42 17 35 26 34 37Z" fill="url(#icplanta)"/><path d="M19 38H45L42 57Q32 61 22 57Z" fill="url(#icplantb)"/><rect x="15" y="33" width="34" height="8" rx="4" fill="url(#icplantb)"/>`,
+  bowl:`<defs>${g('a',0,1,['#ff8fae','#d84a72'])}</defs>${sh(32,56,22,5)}<path d="M11 36Q13 54 32 55Q51 54 53 36Z" fill="url(#icbowla)"/><ellipse cx="32" cy="36" rx="21" ry="7.5" fill="#ffa5bf"/><ellipse cx="32" cy="36" rx="17" ry="5.5" fill="#8a4a22"/>${[[24,34],[31,32],[38,35],[44,33],[28,38],[36,38.5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.2" fill="#c47a3a"/>`).join('')}`,
+  window:`<defs>${g('a',0,1,['#8fd3ff','#e3f5ff'])}${g('b',0,1,['#fff3de','#e5c398'])}</defs><rect x="8" y="8" width="48" height="46" rx="6" fill="#fff8ee" stroke="#e5c398" stroke-width="1.5"/><rect x="13" y="13" width="38" height="36" rx="3" fill="url(#icwindowa)"/><circle cx="43" cy="22" r="6" fill="#fff4a8"/><path d="M32 13v36M13 31h38" stroke="#fff8ee" stroke-width="3"/><rect x="5" y="52" width="54" height="5" rx="2.5" fill="url(#icwindowb)"/><path d="M5 8Q15 30 8 52H16Q23 30 14 8Z" fill="#ff9eb8"/><path d="M59 8Q49 30 56 52H48Q41 30 50 8Z" fill="#ff9eb8"/>`,
+  frame:`<defs>${g('a',1,1,['#e3a66c','#a8693a'])}</defs>${sh(33,57,22,3)}<rect x="8" y="11" width="48" height="43" rx="4" fill="url(#icframea)"/><rect x="13" y="16" width="38" height="33" rx="2.5" fill="#fff7e6"/><rect x="16" y="19" width="32" height="27" rx="2" fill="#bfe6ff"/><circle cx="41" cy="26" r="4.5" fill="#ffc21a"/><path d="M16 46L27 32L35 40L41 31L48 46Z" fill="#6fcf86"/>`,
+  clock:`<defs>${g('a',1,1,['#78a0f7','#2c55c4'])}${r('b',['#ffffff','#e8eefc'])}</defs>${sh(32,57,18,3.5)}<circle cx="32" cy="31" r="25" fill="url(#icclocka)"/><circle cx="32" cy="31" r="20" fill="url(#icclockb)"/><path d="M32 31V20" stroke="#1f2b52" stroke-width="3.4" stroke-linecap="round" transform="rotate(-60 32 31)"/><path d="M32 31V16.5" stroke="#1f2b52" stroke-width="2.4" stroke-linecap="round" transform="rotate(60 32 31)"/><circle cx="32" cy="31" r="2.6" fill="#ef4a6b"/>`,
+  lamp:`<defs>${g('a',1,0,['#ffd76a','#ffeaa8','#ffc93f'])}${g('b',1,1,['#e3a66c','#a8693a'])}</defs>${sh(32,58,13,3)}<rect x="30" y="30" width="4" height="26" rx="2" fill="#b8946a"/><ellipse cx="32" cy="55" rx="12" ry="4" fill="url(#iclampb)"/><path d="M17 30L23 9H41L47 30Z" fill="url(#iclampa)"/>`,
+  bed:`<defs>${g('a',0,1,['#b48cff','#6d3fd4'])}${r('b',['#e3d2ff','#b18cff'])}</defs>${sh(32,52,29,7)}<ellipse cx="32" cy="43" rx="28" ry="14" fill="#5a2fb8"/><ellipse cx="32" cy="39" rx="28" ry="14" fill="url(#icbeda)"/><ellipse cx="32" cy="39" rx="20" ry="9" fill="url(#icbedb)"/><ellipse cx="23" cy="37" rx="8.5" ry="4.5" fill="#fff" opacity=".9"/>`,
+  bed_duck:`${sh(32,56,18,5)}<ellipse cx="32" cy="42" rx="17" ry="13" fill="#ffd23a"/><circle cx="34" cy="24" r="11" fill="#ffd23a"/><path d="M43 24L53 27L43 30Z" fill="#ff8a1f"/><circle cx="38" cy="22" r="2" fill="#2a1810"/>`,
+  bed_slippers:`${sh(32,54,24,5)}<ellipse cx="21" cy="44" rx="11" ry="6" fill="#fff" stroke="#ff9eb8" stroke-width="2"/><ellipse cx="18" cy="34" rx="3" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="1.5"/><ellipse cx="24" cy="34" rx="3" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="1.5"/><ellipse cx="43" cy="46" rx="11" ry="6" fill="#fff" stroke="#ff9eb8" stroke-width="2"/><ellipse cx="40" cy="36" rx="3" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="1.5"/><ellipse cx="46" cy="36" rx="3" ry="8" fill="#fff" stroke="#ff9eb8" stroke-width="1.5"/>`,
+  bed_garland:`<path d="M8 24Q32 42 56 24" fill="none" stroke="#8a5a30" stroke-width="2.5"/><circle cx="14" cy="28" r="5" fill="#ffd23a"/><circle cx="26" cy="33" r="5" fill="#ff7675"/><circle cx="38" cy="33" r="5" fill="#74b9ff"/><circle cx="50" cy="28" r="5" fill="#55efc4"/>`,
+  bed_shelf:`${sh(32,56,24,4)}<rect x="10" y="42" width="44" height="7" rx="3" fill="#d9934c"/><rect x="15" y="20" width="7" height="22" rx="2" fill="#ff7675"/><rect x="24" y="16" width="8" height="26" rx="2" fill="#74b9ff"/><circle cx="43" cy="32" r="9" fill="#ffeaa7"/>`,
+  play_desk:`<defs>${g('a',1,1,['#e3a66c','#a8693a'])}</defs>${sh(32,56,24,4)}<rect x="10" y="28" width="44" height="7" rx="3" fill="url(#icplay_deska)"/><rect x="14" y="35" width="5" height="20" fill="#9c5d30"/><rect x="45" y="35" width="5" height="20" fill="#9c5d30"/><rect x="18" y="20" width="18" height="8" rx="2" fill="#fff"/>`,
+  play_globe:`${sh(32,56,14,4)}<circle cx="32" cy="28" r="15" fill="#4aa8ff"/><path d="M23 24q7-4 11 3t7 6" stroke="#52c44a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 50h24M32 43v7" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round"/>`,
+  play_toys:`${sh(32,57,20,4)}<rect x="14" y="12" width="36" height="44" rx="6" fill="#6aa2ff"/><rect x="19" y="18" width="26" height="14" rx="3" fill="#fff" opacity=".4"/><rect x="19" y="36" width="26" height="14" rx="3" fill="#fff" opacity=".4"/><rect x="21" y="21" width="9" height="9" rx="2" fill="#ff7675"/><circle cx="38" cy="25" r="4.5" fill="#ffd23a"/>`,
+  play_tent:`${sh(32,56,24,5)}<polygon points="32,10 10,54 54,54" fill="#ff9f43"/><polygon points="32,10 23,54 41,54" fill="#ffeaa7"/>`,
+  play_blocks:`${sh(32,56,22,4)}<rect x="14" y="36" width="16" height="16" rx="3" fill="#ff7675"/><rect x="34" y="36" width="16" height="16" rx="3" fill="#74b9ff"/><polygon points="32,16 20,36 44,36" fill="#ffd23a"/>`,
+  play_easel:`<line x1="20" y1="54" x2="28" y2="12" stroke="#9c5d30" stroke-width="3"/><line x1="44" y1="54" x2="36" y2="12" stroke="#9c5d30" stroke-width="3"/><rect x="17" y="18" width="30" height="24" rx="3" fill="#fff" stroke="#d9934c" stroke-width="2.5"/><circle cx="32" cy="30" r="6" fill="#ffd23a"/>`,
+  play_rocket:`${sh(32,56,16,4)}<path d="M22 48L14 54L24 50Z" fill="#ef4a6b"/><path d="M42 48L50 54L40 50Z" fill="#ef4a6b"/><path d="M32 8C20 22 20 40 24 50H40C44 40 44 22 32 8Z" fill="#fff"/><path d="M32 8C26 16 24 22 23 26H41C40 22 38 16 32 8Z" fill="#ef4a6b"/><circle cx="32" cy="34" r="6" fill="#74b9ff"/>`,
+  cook_cake:`${sh(32,54,22,5)}<ellipse cx="32" cy="48" rx="22" ry="6" fill="#fff"/><circle cx="24" cy="38" r="8" fill="#ff9f14"/><polygon points="33,44 48,30 52,44" fill="#ff7675"/>`,
+  cook_herb:`${sh(32,56,15,4)}<polygon points="20,36 44,36 40,54 24,54" fill="#e17055"/><circle cx="26" cy="27" r="9" fill="#55efc4"/><circle cx="38" cy="27" r="9" fill="#00b894"/>`,
+  cook_table:`<defs>${g('a',1,1,['#e3a66c','#a8693a'])}</defs>${sh(32,56,20,4)}<rect x="28" y="34" width="8" height="20" rx="3" fill="#9c5d30"/><ellipse cx="32" cy="30" rx="24" ry="9" fill="url(#iccook_tablea)"/>`,
+  cook_fridge:`${sh(32,58,18,4)}<rect x="17" y="10" width="30" height="46" rx="6" fill="#6aa2ff"/><line x1="17" y1="28" x2="47" y2="28" stroke="#fff" stroke-width="2.5"/><rect x="22" y="16" width="3" height="8" rx="1.5" fill="#fff"/><rect x="22" y="34" width="3" height="12" rx="1.5" fill="#fff"/>`,
+  cook_boba:`${sh(32,56,22,5)}<rect x="12" y="28" width="40" height="26" rx="5" fill="#ff9f43"/><rect x="10" y="24" width="44" height="6" rx="3" fill="#fff"/><rect x="20" y="10" width="12" height="14" rx="3" fill="#f8c291"/><line x1="28" y1="4" x2="26" y2="10" stroke="#2a1810" stroke-width="2.5"/><circle cx="40" cy="18" r="6" fill="#ff7675"/>`,
+  cook_kettle:`${sh(32,56,18,4)}<ellipse cx="32" cy="38" rx="15" ry="12" fill="#fff" stroke="#ff9eb8" stroke-width="2.5"/><path d="M46 36Q54 32 52 42" fill="none" stroke="#ff9eb8" stroke-width="3"/><circle cx="32" cy="24" r="4" fill="#ffd23a"/>`,
+  cook_rack:`<rect x="10" y="16" width="44" height="5" rx="2.5" fill="#8a5a30"/><circle cx="20" cy="38" r="7" fill="#ff7675"/><rect x="29" y="32" width="8" height="12" rx="2" fill="#ffd23a"/><circle cx="45" cy="38" r="7" fill="#74b9ff"/>`,
+  cook_oven:`${sh(32,56,22,4)}<rect x="12" y="14" width="40" height="40" rx="7" fill="#ff9eb8"/><rect x="18" y="26" width="28" height="20" rx="4" fill="#ffeaa7"/><circle cx="20" cy="20" r="2.5" fill="#fff"/><circle cx="32" cy="20" r="2.5" fill="#fff"/><circle cx="44" cy="20" r="2.5" fill="#fff"/>`,
+  gar_lantern:`${sh(32,56,16,4)}<rect x="22" y="44" width="20" height="10" rx="3" fill="#95a5a6"/><rect x="24" y="28" width="16" height="16" fill="#ffeaa7"/><polygon points="18,28 32,14 46,28" fill="#7f8c8d"/>`,
+  gar_duck:`${sh(32,56,18,5)}<ellipse cx="30" cy="44" rx="14" ry="10" fill="#ffeaa7"/><circle cx="32" cy="30" r="9" fill="#ffeaa7"/><path d="M40 30L48 32L40 35Z" fill="#ff8a1f"/><circle cx="48" cy="16" r="4" fill="#ff9ff3"/><circle cx="53" cy="16" r="4" fill="#f368e0"/>`,
+  gar_swing:`${sh(32,56,22,4)}<path d="M14 54L22 14H42L50 54" stroke="#8d5524" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="26" y1="14" x2="26" y2="40" stroke="#636e72" stroke-width="2"/><line x1="38" y1="14" x2="38" y2="40" stroke="#636e72" stroke-width="2"/><rect x="22" y="40" width="20" height="5" rx="2" fill="#fdcb6e"/>`,
+  gar_koi:`${sh(32,54,24,6)}<ellipse cx="32" cy="38" rx="24" ry="13" fill="#4aa8ff" stroke="#b2bec3" stroke-width="3"/><ellipse cx="26" cy="36" rx="7" ry="3.5" fill="#ff7675"/><ellipse cx="39" cy="41" rx="6" ry="3" fill="#ffeaa7"/>`,
+  gar_onsen:`${sh(32,54,25,6)}<ellipse cx="32" cy="38" rx="25" ry="14" fill="#95a5a6"/><ellipse cx="32" cy="37" rx="20" ry="10" fill="#74b9ff"/><circle cx="25" cy="36" r="3.5" fill="#ff9f14"/><circle cx="39" cy="38" r="3.5" fill="#ff9f14"/>`,
+  gar_flowers:`<line x1="20" y1="32" x2="20" y2="52" stroke="#2f9e55" stroke-width="3"/><circle cx="20" cy="32" r="7" fill="#ff7675"/><line x1="32" y1="24" x2="32" y2="52" stroke="#2f9e55" stroke-width="3"/><circle cx="32" cy="24" r="8" fill="#ffd23a"/><line x1="44" y1="34" x2="44" y2="52" stroke="#2f9e55" stroke-width="3"/><circle cx="44" cy="34" r="7" fill="#ff9ff3"/>`,
+  gar_fountain:`${sh(32,56,18,4)}<rect x="27" y="34" width="10" height="20" rx="3" fill="#b2bec3"/><ellipse cx="32" cy="32" rx="18" ry="6" fill="#74b9ff"/><path d="M32 32Q24 18 18 26M32 32Q40 18 46 26" fill="none" stroke="#8fd3ff" stroke-width="2.5"/>`,
+  gar_arch:`<path d="M14 54V28A18 18 0 0 1 50 28V54" fill="none" stroke="#2f9e55" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="26" r="5" fill="#ff6f8f"/><circle cx="32" cy="10" r="5" fill="#ff6f8f"/><circle cx="48" cy="26" r="5" fill="#ff6f8f"/>`
+  };
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${IC[id]||''}</svg>`;
 }
-function buildRoom(){
-  $('roomWal').innerHTML=STARI+'<span>'+wallet()+'</span>';
-  $('roomView').innerHTML=roomSVG();
+
+function buildShop(){
+  /* giữ vị trí cuộn: innerHTML bị thay hết nên scrollTop sẽ về 0 -> thanh trượt nhảy/rung */
+  const sc=$('roomShop'),top=sc?sc.scrollTop:0;
+  buildShopInner();
+  if(sc&&top)sc.scrollTop=top;
+}
+function buildShopInner(){
   const w=wallet();
-  $('roomShop').innerHTML=ROOM.map(it=>{const has=S.room.items[it.id],can=!has&&w>=it.p,rare=it.p>=ROOM_RARE;
-    return `<button class="shopt${rare?' rare':''} ${has?'own':can?'can':'no'}" data-b="${it.id}" ${has?'disabled':''} aria-label="${it.n}, ${has?'đã có':it.p+' sao'}">${rare?'<span class="shtag">Hiếm</span>':''}${has?'<span class="shok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}<span class="shn">${it.n}</span><span class="shi">${roomIcon(it.id)}</span><span class="shp">${has?'Đã có':STARI+'<b>'+it.p+'</b>'}</span></button>`}).join('');
+  if($('shopWal'))$('shopWal').innerHTML=STARI+'<span>'+w+'</span>';
+  ensureCapyAccessories();
+  const cats=[['all','Tất cả ('+ROOM.length+')']].concat(ROOM_ZONES.map(z=>[z.id,z.n]),[['accessories','Phụ kiện (8)']]);
+  $('shopCats').innerHTML=cats.map(c=>`<button class="pill ${shopFilter===c[0]?'sel':''}" data-sc="${c[0]}">${c[1]}</button>`).join('');
+  {const tabs=$('shopCats'),sel=tabs.querySelector('.sel');if(sel)tabs.scrollLeft=Math.max(0,sel.offsetLeft-(tabs.clientWidth-sel.offsetWidth)/2)}
+  if(shopFilter==='accessories'){
+    const owned=S.room.accessoryOwned||[],equipped=S.room.accessories||{};
+    $('roomShop').innerHTML=ACCESSORY_SLOTS.map(([slot,label])=>`<div class="accessory-group"><div class="accessory-group-title">${label}</div><div class="accessory-grid">${CAPY_ACCESSORIES.filter(it=>it.slot===slot).map(it=>{const has=owned.includes(it.id),on=equipped[slot]===it.id,can=!has&&w>=it.p;return `<button class="shopt accessory-card ${has?(on?'own':'hide'):(can?'can':'no')}" data-a="${it.id}"><span class="shn">${it.n}</span><span class="shi accessory-emoji">${it.icon}</span><span class="shp">${on?'Đang mặc':has?'Đã sở hữu':it.p===0?'Miễn phí':STARI+'<b>'+it.p+'</b>'}</span></button>`}).join('')}</div></div>`).join('');
+    return;
+  }
+  const list=shopFilter==='all'?ROOM:ROOM.filter(it=>it.z===shopFilter);
+  $('roomShop').innerHTML=list.map(it=>{
+    const st=(S.room.items&&S.room.items[it.id])||0,has=st>0,shown=st===1,can=!has&&w>=it.p,rare=it.p>=ROOM_RARE;
+    const cls=`shopt${rare?' rare':''} ${has?(shown?'own':'hide'):(can?'can':'no')}`;
+    const bdg=has?(shown?'<span class="shok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'<span class="shtag" style="left:auto;right:6px;background:#6a7aa8">Cất</span>'):'';
+    const foot=has?(shown?'Đang bày':'Cất gọn'):(STARI+'<b>'+it.p+'</b>');
+    return `<button class="${cls}" data-b="${it.id}" aria-label="${it.n}, ${has?(shown?'đang bày, bấm để cất gọn':'đang cất, bấm để bày ra'):it.p+' sao'}">${rare?'<span class="shtag">Hiếm</span>':''}${bdg}<span class="shn">${it.n}</span><span class="shi">${roomIcon(it.id)}</span><span class="shp">${foot}</span></button>`;
+  }).join('');
 }
-$('roomShop').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const it=ROOM.find(x=>x.id===b.dataset.b);
-  if(wallet()<it.p){b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');msg('Cần thêm '+(it.p-wallet())+' sao nữa nhé!');return}
-  S.spent=(S.spent||0)+it.p;S.room.items[it.id]=1;save();sfx('win');confetti(b,24);buildRoom()};
-$('roomBack').onclick=()=>{buildHome();show('home')};
-let rmT;
-$('roomView').onclick=()=>{
-  const sv=$('roomView').firstElementChild;if(!sv)return;
+
+function buildRoom(){
+  const w=wallet();
+  $('roomWal').innerHTML=STARI+'<span>'+w+'</span>';
+  if($('shopWal'))$('shopWal').innerHTML=STARI+'<span>'+w+'</span>';
+  const canBuy=ROOM.filter(it=>!((S.room.items&&S.room.items[it.id])>0)&&w>=it.p).length+CAPY_ACCESSORIES.filter(it=>!(S.room.accessoryOwned||['yuzu_hat']).includes(it.id)&&w>=it.p).length;
+  const bdg=$('shopBdg');
+  if(bdg){bdg.textContent=canBuy;bdg.style.display=canBuy?'flex':'none'}
+  if($('feedBtn'))$('feedBtn').classList.toggle('on',feedOpen);
+  $('roomTabs').innerHTML=ROOM_ZONES.map(z=>`<button class="rtab ${z.id===curZone?'sel':''}" data-z="${z.id}">${z.n}</button>`).join('');
+  const zObj=ROOM_ZONES.find(z=>z.id===curZone)||ROOM_ZONES[0];
+  const SList=ROOM_STYLES[curZone]||ROOM_STYLES.bed;
+  const curSt=((S.room.styles&&S.room.styles[curZone])||0)%SList.length;
+  const fed=getFed();
+  const styBar=`<div class="rstyle-bar"><div class="rstyles">${SList.map((st,i)=>`<button class="rstb ${i===curSt?'sel':''}" data-st="${i}"><i style="background:${st.sw}"></i>${st.n}</button>`).join('')}</div><div class="rfed-pill" title="Độ no của Capy"><span>No: ${fed}%</span><span class="rfed-bar"><i style="width:${fed}%"></i></span></div></div>`;
+  const foodBar=`<div class="feed-dock ${feedOpen?'on':''}" id="feedDock">${FOODS.map(fd=>`<button class="fbtn" data-fd="${fd.id}">${foodIcon(fd.id)}<span>${fd.n}</span><em class="${fd.p?'pr':''}">${fd.p?fd.p+' ★':'Miễn phí'}</em></button>`).join('')}</div>`;
+  $('roomView').innerHTML=`<div class="room-stage" id="roomStage">${roomSVG(curZone)}${styBar}<div class="rbub" id="roomBub">${esc(roomSay||zObj.say)}</div></div>`+foodBar;
+  bindRoomResize();
+}
+
+$('roomTabs').onclick=e=>{
+  const b=e.target.closest('[data-z]');if(!b)return;
+  curZone=b.dataset.z;roomSay='';buildRoom();
+};
+if($('feedBtn'))$('feedBtn').onclick=()=>{
+  feedOpen=!feedOpen;
+  if(feedOpen)roomSay='Chọn món ngon bên dưới để cho Capy ăn nhé!';
+  buildRoom();
+};
+$('openShopBtn').onclick=()=>{
+  shopFilter=curZone;$('shopModal').classList.add('on');buildShop();if($('roomShop').scrollTop)$('roomShop').scrollTop=0;
+};
+$('closeShopBtn').innerHTML=I.close;
+$('closeShopBtn').onclick=()=>$('shopModal').classList.remove('on');
+$('shopModal').onclick=e=>{if(e.target===$('shopModal'))$('shopModal').classList.remove('on')};
+$('shopCats').onclick=e=>{
+  const b=e.target.closest('[data-sc]');if(!b)return;
+  shopFilter=b.dataset.sc;buildShop();if($('roomShop').scrollTop)$('roomShop').scrollTop=0;
+};
+$('roomShop').onclick=e=>{
+  const ab=e.target.closest('[data-a]');
+  if(ab){
+    const it=CAPY_ACCESSORIES.find(x=>x.id===ab.dataset.a);if(!it)return;
+    ensureCapyAccessories();const owned=S.room.accessoryOwned,acc=S.room.accessories;
+    if(!owned.includes(it.id)){
+      if(wallet()<it.p){msg('Cần thêm '+(it.p-wallet())+' sao để mua phụ kiện này nhé!');return}
+      S.spent=(S.spent||0)+it.p;owned.push(it.id);
+    }
+    acc[it.slot]=acc[it.slot]===it.id?null:it.id;
+    save();roomSay=acc[it.slot]?'Capy đang mặc '+it.n+'!':'Đã tháo '+it.n+'!';
+    buildShop();buildRoom();sfx('ok');return;
+  }
+  const b=e.target.closest('[data-b]');if(!b)return;
+  const it=ROOM.find(x=>x.id===b.dataset.b);if(!it)return;
+  if(!S.room)S.room={items:{}};if(!S.room.items)S.room.items={};
+  const st=S.room.items[it.id]||0;
+  if(st>0){
+    /* Đã sở hữu: bấm để chuyển đổi giữa Bày ra (1) và Cất gọn (2) */
+    const next=st===1?2:1;
+    S.room.items[it.id]=next;save();
+    curZone=it.z;
+    roomSay=next===1?('Đã bày '+it.n+' ra phòng!'):('Đã cất gọn '+it.n+' vào kho!');
+    buildShop();buildRoom();sfx('ok');return;
+  }
+  if(wallet()<it.p){
+    b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');
+    msg('Cần thêm '+(it.p-wallet())+' sao nữa nhé!');return;
+  }
+  S.spent=(S.spent||0)+it.p;
+  S.room.items[it.id]=1;save();
+  curZone=it.z;roomSay=it.say||('Đã thêm '+it.n+' cho Capy!');
+  $('shopModal').classList.remove('on');
+  sfx('win');buildRoom();confetti($('roomView'),26);
+};
+$('roomBack').onclick=()=>{feedOpen=false;buildHome();show('home')};
+let rmT,eatT;
+function feedCapy(fd,btnEl){
+  if(fd.p>0){
+    if(wallet()<fd.p){msg('Cần '+fd.p+' sao để mời Capy món đặc biệt này nhé!');return}
+    S.spent=(S.spent||0)+fd.p;
+  }
+  const box=$('roomView');if(!box)return;
+  const sv=box.querySelector('svg.roomsvg');
+  if(btnEl){
+    const br=box.getBoundingClientRect(),fr=btnEl.getBoundingClientRect();
+    const fly=document.createElement('div');fly.className='fly-food';
+    fly.innerHTML=foodIcon(fd.id);
+    fly.style.left=(fr.left-br.left+fr.width/2-24)+'px';
+    fly.style.top=(fr.top-br.top)+'px';
+    box.appendChild(fly);
+    requestAnimationFrame(()=>{
+      const stg=$('roomStage')||box,sr=stg.getBoundingClientRect();
+      const tx=(sr.left-br.left+sr.width/2)-(fr.left-br.left+fr.width/2);
+      const ty=(sr.top-br.top+sr.height*0.56)-(fr.top-br.top);
+      fly.style.transform=`translate(${tx}px,${ty}px) scale(.45)`;
+      fly.style.opacity='0';
+    });
+    setTimeout(()=>fly.remove(),620);
+  }
+  const prevFed=getFed(),nextFed=Math.min(100,prevFed+fd.f);
+  S.room.fed=nextFed;save();
+  if($('roomWal'))$('roomWal').innerHTML=STARI+'<span>'+wallet()+'</span>';
+  const bar=box.querySelector('.rfed-bar i'),lbl=box.querySelector('.rfed-pill span');
+  if(bar)bar.style.width=nextFed+'%';
+  if(lbl)lbl.textContent='No: '+nextFed+'%';
+  if(sv){
+    sv.classList.remove('eat');void sv.getBoundingClientRect();sv.classList.add('eat');
+    clearTimeout(eatT);eatT=setTimeout(()=>sv.classList.remove('eat'),1900);
+    const fx=sv.querySelector('#rmFx');
+    if(fx)for(let i=0;i<6;i++){const g=document.createElementNS(NS,'g');g.setAttribute('class','rm-hb');g.style.setProperty('--dx',rnd(-70,70)+'px');g.style.animationDelay=(i*75)+'ms';g.innerHTML=rmHeart(rnd(520,680),420,rnd(7,11),'#ff6f8f');fx.appendChild(g);setTimeout(()=>g.remove(),1600)}
+  }
+  roomSay=nextFed===100&&prevFed<100?(fd.say+' Capy no căng bụng rồi!'):fd.say;
+  const bub=$('roomBub');if(bub)bub.textContent=roomSay;
+  confetti(box,nextFed===100&&prevFed<100?28:14);sfx('ok');
+}
+$('roomView').onclick=e=>{
+  const stBtn=e.target.closest('[data-st]');
+  if(stBtn){
+    if(!S.room)S.room={items:{}};if(!S.room.styles)S.room.styles={};
+    S.room.styles[curZone]=+stBtn.dataset.st;save();
+    const SList=ROOM_STYLES[curZone]||ROOM_STYLES.bed;
+    roomSay='Đã đổi sang phong cách '+SList[S.room.styles[curZone]].n+'!';
+    buildRoom();sfx('ok');return;
+  }
+  const fdBtn=e.target.closest('[data-fd]');
+  if(fdBtn){
+    const fd=FOODS.find(x=>x.id===fdBtn.dataset.fd);
+    if(fd)feedCapy(fd,fdBtn);
+    return;
+  }
+  if(e.target.closest('.rstyle-bar')||e.target.closest('.feed-dock'))return;
+  const sv=$('roomView').querySelector('svg.roomsvg');if(!sv)return;
+  const hit=e.target.closest('[data-item]');
+  const hitIt=hit&&ROOM.find(x=>x.id===hit.dataset.item);
   const asleep=sv.classList.contains('rm-sleep');
   sv.classList.remove('tap');void sv.getBoundingClientRect();sv.classList.add('tap');
   clearTimeout(rmT);rmT=setTimeout(()=>sv.classList.remove('tap'),asleep?2600:1100);
   const fx=sv.querySelector('#rmFx');
-  if(fx)for(let i=0;i<4;i++){const g=document.createElementNS(NS,'g');g.setAttribute('class','rm-hb');g.style.setProperty('--dx',rnd(-26,26)+'px');g.style.animationDelay=(i*90)+'ms';g.innerHTML=rmHeart(rnd(150,210),98,rnd(5,8),'#ff6f8f');fx.appendChild(g);setTimeout(()=>g.remove(),1600)}
-  confetti($('roomView'),16);sfx('ok');msg(asleep?'Capy tỉnh dậy rồi, chào bé!':'Capy thích lắm!')};
+  if(fx)for(let i=0;i<5;i++){const g=document.createElementNS(NS,'g');g.setAttribute('class','rm-hb');g.style.setProperty('--dx',rnd(-65,65)+'px');g.style.animationDelay=(i*80)+'ms';g.innerHTML=rmHeart(rnd(520,680),420,rnd(7,11),'#ff6f8f');fx.appendChild(g);setTimeout(()=>g.remove(),1600)}
+  const t=hitIt?hitIt.say:(asleep?'Capy tỉnh dậy rồi, chào bé!':'Capy thích căn phòng này lắm!');
+  roomSay=t;const bub=$('roomBub');if(bub)bub.textContent=t;
+  confetti($('roomView'),16);sfx('ok');
+};
 
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
@@ -2583,6 +3252,17 @@ applyTheme();
 
 setIcons();buildHome();checkUpdate(1);
 
+</script>
+<script>
+/* Chặn zoom: chụm nhiều ngón (iOS Safari bỏ qua user-scalable), bấm đúp, Ctrl+cuộn chuột */
+(function(){
+  var o={passive:false};
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},o)});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},o);
+  document.addEventListener('dblclick',function(e){e.preventDefault()},o);
+  document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},o);
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='0'))e.preventDefault()});
+})();
 </script>
 </body>
 </html>
