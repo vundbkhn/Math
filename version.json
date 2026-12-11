@@ -1,5 +1,5 @@
 {
-  "version": "3.10.1",
+  "version": "3.12.2",
   "app": "Bé Học Toán",
-  "notes": "Minigame công viên: mỗi câu đúng được +1 sao vào tổng, cộng thêm thưởng khi hoàn thành."
+  "notes": "Đua xe: bé chọn tay đua lái xe (Capy, Hải Cẩu, Chickey...), còn lại là xe bot; giảm sương mù phía xa."
 }
