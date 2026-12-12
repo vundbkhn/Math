@@ -1464,6 +1464,58 @@ html[data-theme=dark] .pg-card.rest{background:linear-gradient(160deg,#4a3826,#3
   .cook-stage{position:relative;min-height:140px}
   .cook-stage svg.kscene{position:absolute;inset:0;width:100%;height:100%;max-height:none}
 }
+
+/* ===== v3.14.0: tiêu đề có icon, thanh đồ ăn gọn, nhà ngang, nhà hàng cân đối ===== */
+#parkSetupTitle{display:inline-flex;align-items:center;gap:10px;justify-content:center}
+#parkSetupTitle .ptl-ic{display:inline-flex;width:56px;height:34px;flex:none}
+#parkSetupTitle .ptl-ic svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* thanh đồ ăn: chỉ hình + giá, vừa khung, không cuộn */
+.feed-dock .fbtn span{display:none}
+.feed-dock{display:none;max-width:100%;overflow:visible}
+#roomView .feed-dock.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));overflow:visible}
+#roomView .fd-side{display:contents}
+#roomView .feed-dock.on .fd-side.l,#roomView .feed-dock.on .fd-side.r{display:contents}
+#roomView .feed-dock.on{grid-template-columns:repeat(6,minmax(0,1fr))}
+#roomView .feed-dock .fbtn{min-width:0;padding:6px 2px 5px;gap:3px;border-radius:14px;flex:none}
+#roomView .feed-dock .fbtn svg{width:36px;height:36px}
+#roomView .feed-dock .fbtn em{font-size:10px;padding:1px 5px}
+
+/* nhà Capy khi xoay ngang: Capy ở giữa, đồ ăn chia 2 bên */
+@media (orientation:landscape) and (min-width:640px){
+  #roomView{display:flex!important;flex-direction:row;align-items:stretch;justify-content:center;gap:12px;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;cursor:default}
+  #roomView .room-stage{flex:0 1 auto;height:100%;aspect-ratio:1200/760;width:auto;max-width:68%;min-height:0;border-radius:24px;overflow:hidden;border:var(--gb);background:#fff0dc}
+  #roomView .feed-dock.on{display:contents}
+  #roomView .fd-side{display:none}
+  #roomView .feed-dock.on .fd-side{display:flex;flex-direction:column;justify-content:center;gap:8px;flex:0 0 auto;width:78px}
+  #roomView .feed-dock.on .fd-side.l{order:-1}
+  #roomView .feed-dock.on .fd-side.r{order:1}
+  #roomView .feed-dock .fbtn{width:100%;padding:8px 2px 6px;border-radius:16px}
+  #roomView .feed-dock .fbtn svg{width:40px;height:40px}
+  #roomView .feed-dock .fbtn em{font-size:10.5px}
+}
+
+/* nhà hàng (dọc): phần tường giãn ra, bếp nằm thấp hơn, không dồn lên trên */
+@media (orientation:portrait){
+  #restScr .rk-wall{flex:1 1 auto;display:flex;flex-direction:column}
+  #restScr .rk-appl{margin-top:auto}
+  #restScr .rk-cab{flex:0 0 auto}
+}
+
+/* sửa: nút đồ ăn không bị ép 84px; bố cục trái/phải khi ngang; bỏ khoảng trống khi ẩn khung tên */
+#roomView .feed-dock .fbtn{width:auto;min-width:0;max-width:none;min-height:0;flex:none;justify-content:center;box-sizing:border-box}
+#roomView .feed-dock .fbtn em{margin-top:0}
+@media (orientation:landscape) and (min-width:640px){
+  #roomView .feed-dock.on .fd-side.l,#roomView .feed-dock.on .fd-side.r{display:flex;flex-direction:column;justify-content:center;gap:8px;flex:0 0 auto;width:80px}
+  #roomView .feed-dock.on .fd-side.l{order:-1}
+  #roomView .feed-dock.on .fd-side.r{order:1}
+  #roomView .feed-dock .fbtn{width:100%}
+  #roomView .feed-dock .fbtn svg{width:42px;height:42px}
+}
+#parkSetupScr.nohero .panel>:nth-child(2){grid-row:1}
+#parkSetupScr.nohero .panel>:nth-child(3){grid-row:2}
+#parkSetupScr.nohero .panel>:nth-child(7){grid-row:3}
+#parkSetupScr.nohero .panel>:nth-child(8){grid-row:4}
 </style>
 </head>
 <body>
@@ -2015,6 +2067,10 @@ const TOPIC_ICONS={
   </svg>`
 };
 Object.assign(TOPIC_ICONS,{
+  addsub:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#eaf6ff"/><rect x="22" y="31" width="26" height="10" rx="5" fill="#34c48b"/><rect x="30" y="23" width="10" height="26" rx="5" fill="#34c48b"/><rect x="52" y="60" width="30" height="11" rx="5.5" fill="#ff6b6b"/><circle cx="76" cy="30" r="4" fill="#ffd23a"/><circle cx="24" cy="74" r="4.5" fill="#4aa8ff"/></svg>`,
+  muldiv:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#fff0dc"/><g transform="rotate(45 35 36)"><rect x="22" y="31" width="26" height="10" rx="5" fill="#ff9f43"/><rect x="30" y="23" width="10" height="26" rx="5" fill="#ff9f43"/></g><rect x="52" y="62" width="30" height="9" rx="4.5" fill="#1db9a4"/><circle cx="67" cy="52" r="5.5" fill="#1db9a4"/><circle cx="67" cy="81" r="5.5" fill="#1db9a4"/><circle cx="78" cy="28" r="4" fill="#ff789e"/><circle cx="22" cy="76" r="4.5" fill="#ffd23a"/></svg>`
+});
+Object.assign(TOPIC_ICONS,{
   mul:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="36" fill="#fff0dc"/><path d="M32 34L68 70M68 34L32 70" stroke="#ff8a1f" stroke-width="15" stroke-linecap="round"/><path d="M32 34L68 70M68 34L32 70" stroke="#ffc266" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="78" r="5" fill="#4aa8ff"/><circle cx="78" cy="24" r="4.5" fill="#ff789e"/></svg>`,
   div:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="36" fill="#e3f7f4"/><circle cx="50" cy="29" r="9" fill="#17b890"/><circle cx="50" cy="75" r="9" fill="#17b890"/><rect x="22" y="46" width="56" height="12" rx="6" fill="#17b890"/><rect x="28" y="49" width="40" height="3.5" rx="2" fill="#fff" opacity=".45"/></svg>`,
   frac:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="36" fill="#fff3d6"/><path d="M48 50L48 20A30 30 0 0 0 18 50Z" fill="#ff9f14" stroke="#fff" stroke-width="2"/><path d="M48 54L48 84A30 30 0 0 1 18 54Z" fill="#ff9f14" stroke="#fff" stroke-width="2"/><path d="M52 50L52 20A30 30 0 0 1 82 50Z" fill="#ff9f14" stroke="#fff" stroke-width="2"/><path d="M52 54L52 84A30 30 0 0 0 82 54Z" fill="#fff" stroke="#e0a030" stroke-width="2"/><circle cx="80" cy="80" r="14" fill="#3a63c8" stroke="#fff" stroke-width="2.5"/><text x="80" y="85" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">3/4</text></svg>`,
@@ -2035,16 +2091,14 @@ Object.assign(TOPIC_ICONS,{
 const TOPICS=[
   {id:'count',n:'Tập đếm',i:TOPIC_ICONS.count},
   {id:'cmp',n:'So sánh',i:TOPIC_ICONS.cmp},
-  {id:'add',n:'Phép cộng',i:TOPIC_ICONS.add},
-  {id:'sub',n:'Phép trừ',i:TOPIC_ICONS.sub},
+  {id:'addsub',n:'Cộng trừ',i:TOPIC_ICONS.addsub},
   {id:'bond',n:'Tách gộp',i:TOPIC_ICONS.bond},
   {id:'seq',n:'Liền trước - sau',i:TOPIC_ICONS.seq},
   {id:'evenodd',n:'Chẵn - lẻ',i:TOPIC_ICONS.evenodd},
   {id:'pattern',n:'Quy luật',i:TOPIC_ICONS.pattern},
   {id:'word',n:'Toán lời văn',i:TOPIC_ICONS.word},
-  {id:'mul',n:'Phép nhân',i:TOPIC_ICONS.mul},
+  {id:'muldiv',n:'Nhân chia',i:TOPIC_ICONS.muldiv},
   {id:'table',n:'Bảng cửu chương',i:TOPIC_ICONS.table},
-  {id:'div',n:'Phép chia',i:TOPIC_ICONS.div},
   {id:'clock',n:'Đồng hồ',i:TOPIC_ICONS.clock},
   {id:'money',n:'Tiền Việt',i:TOPIC_ICONS.money},
   {id:'measure',n:'Đo lường',i:TOPIC_ICONS.measure},
@@ -2061,6 +2115,7 @@ let S={stars:0,topic:'count',range:10,stats:{},game:null};
 try{const o=JSON.parse(localStorage.getItem(SAVE))||JSON.parse(localStorage.getItem('beHocToan.v1'));if(o)Object.assign(S,o);else{const old=+localStorage.getItem('mathStars');if(old)S.stars=old}}catch(e){}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 if(!TOPICS.some(t=>t.id===S.topic))S.topic='count';
+try{[['addsub',['add','sub']],['muldiv',['mul','div']]].forEach(([n,o])=>{if(S.stats&&!S.stats[n]){const f=o.find(k=>S.stats[k]);if(f)S.stats[n]=JSON.parse(JSON.stringify(S.stats[f]))}})}catch(e){}
 if(!S.sub)S.sub={};
 if(!S.stk)S.stk={};
 if(!Array.isArray(S.wrong))S.wrong=[];
@@ -2103,7 +2158,10 @@ function setIcons(){
   $('stkPill').innerHTML=I.cat+'<span><span id="stkN">0</span>/'+(STK_N-1)+'</span>';
 }
 
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));try{const e=document.getElementById(id);if(e)e.scrollTop=0;window.scrollTo(0,0)}catch(_){}}
+function resetScroll(){const e=document.querySelector('.screen.on');if(e)e.scrollTop=0;window.scrollTo(0,0)}
+window.addEventListener('orientationchange',()=>{setTimeout(resetScroll,120);setTimeout(resetScroll,450)});
+window.addEventListener('resize',()=>{clearTimeout(window.__rsT);window.__rsT=setTimeout(resetScroll,160)});
 const TC=[['#7ddf9a','#2fb766','#1e8d4c'],['#79c8ff','#2d8fe6','#1a63a8'],['#ffc56b','#ff8a1f','#c4600f'],['#ff9fc0','#ee5a8a','#b53560'],['#c5a2ff','#8b5cf2','#5c35b8'],['#6fe3d4','#1fb5a5','#118377']];
 function buildHome(){
   if(typeof buildMascot==='function')buildMascot();
@@ -2145,6 +2203,14 @@ function bondHTML(top,left,right){
   return `<div class="bond">${cell(top,'top')}<svg class="legs" viewBox="0 0 130 28"><path d="M52 2L28 26M78 2L102 26" stroke="#7c98e0" stroke-width="5" stroke-linecap="round"/></svg><div class="row">${cell(left,'bot')}${cell(right,'bot')}</div></div>`;
 }
 function makeQ(){
+  if(topic==='addsub'||topic==='muldiv'){
+    const real=topic;
+    topic=real==='addsub'?(Math.random()<.5?'add':'sub'):(Math.random()<.5?'mul':'div');
+    try{return makeQ0()}finally{topic=real}
+  }
+  return makeQ0();
+}
+function makeQ0(){
   if(topic==='count'){
     if(range<=20){const n=rnd(1,range),e=EMO[rnd(0,EMO.length-1)];return{s:'Đếm xem có bao nhiêu?',em:e.repeat(n),t:'',a:n,o:opts3(n,range+3),say:'Đếm xem có bao nhiêu'}}
     const n=rnd(0,range-1);return{s:'Số liền sau của',em:'',t:n+' là?',a:n+1,o:opts3(n+1,range),say:'Số liền sau của '+n+' là số nào?'}
@@ -2367,7 +2433,7 @@ const SUBS={
  divis:[['dau','Dấu hiệu chia hết'],['tim','Tìm số chia hết']],
  geo:[['goc','Nhận biết góc'],['hbh','Hình bình hành'],['thoi','Hình thoi']]
 };
-const NEWT=['mul','div','frac','divis','avg','geo','word','clock','money','measure','chart','evenodd','pattern','table'],LVL=['Dễ','Vừa','Khó','Thử thách'];
+const NEWT=['muldiv','mul','div','frac','divis','avg','geo','word','clock','money','measure','chart','evenodd','pattern','table'],LVL=['Dễ','Vừa','Khó','Thử thách'];
 const lv=()=>range<=10?0:range<=20?1:range<=100?2:3;
 const pick=a=>a[rnd(0,a.length-1)];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -4049,6 +4115,8 @@ function openRestChallenge(id) {
 function restSetupOverride() {
   $('parkSetupTitle').textContent = 'Kiếm sao';
   const hero = $('parkSetupHero');
+  hero.style.display = '';
+  $('parkSetupScr').classList.remove('nohero');
   hero.className = 'park-setup-hero cook';
   hero.innerHTML = `<div class="psh-art">${I.star}</div><div class="psh-info"><div class="psh-name">Kiếm sao mua nguyên liệu</div><div class="psh-sub">Mỗi câu đúng được 1 sao. Có sao là mua được nguyên liệu!</div></div>`;
   $('cookDishWrap').style.display = 'none';
@@ -4290,7 +4358,9 @@ function buildParkSetup() {
 
   const isIce = isIceGame();
   const isCook = parkGame === 'cook' || isIce;
-  $('parkSetupTitle').textContent = isIce ? 'Tiệm Kem Capy' : isCook ? 'Đầu Bếp Nhí Capy' : 'Capy Đua Xe';
+  const ttl = isIce ? 'Tiệm Kem Capy' : isCook ? 'Đầu Bếp Nhí Capy' : 'Capy Đua Xe';
+  const artSrc = document.querySelector(`.pg-card[data-pg="${parkGame === 'cook' ? 'rest' : parkGame}"] .pg-art svg`);
+  $('parkSetupTitle').innerHTML = `<span class="ptl-ic">${artSrc ? artSrc.outerHTML : ''}</span><span>${ttl}</span>`;
 
   const hero = $('parkSetupHero');
   hero.className = 'park-setup-hero' + (isIce ? ' ice' : isCook ? ' cook' : '');
@@ -4317,6 +4387,8 @@ function buildParkSetup() {
     </div>
   `;
 
+  hero.style.display = 'none';
+  $('parkSetupScr').classList.add('nohero');
   const dishWrap = $('cookDishWrap');
   if (isCook) {
     dishWrap.style.display = 'block';
@@ -5657,7 +5729,9 @@ function buildRoom(){
   const curSt=((S.room.styles&&S.room.styles[curZone])||0)%SList.length;
   const fed=getFed();
   const styBar=`<div class="rstyle-bar"><div class="rstyles">${SList.map((st,i)=>`<button class="rstb ${i===curSt?'sel':''}" data-st="${i}"><i style="background:${st.sw}"></i>${st.n}</button>`).join('')}</div><div class="rfed-pill" title="Độ no của Capy"><span>No: ${fed}%</span><span class="rfed-bar"><i style="width:${fed}%"></i></span></div></div>`;
-  const foodBar=`<div class="feed-dock ${feedOpen?'on':''}" id="feedDock">${FOODS.map(fd=>`<button class="fbtn" data-fd="${fd.id}">${foodIcon(fd.id)}<span>${fd.n}</span><em class="${fd.p?'pr':''}">${fd.p?fd.p+' ★':'Miễn phí'}</em></button>`).join('')}</div>`;
+  const fdBtn = fd => `<button class="fbtn" data-fd="${fd.id}" title="${fd.n}" aria-label="${fd.n}">${foodIcon(fd.id)}<em class="${fd.p ? 'pr' : ''}">${fd.p ? fd.p + ' ★' : 'Miễn phí'}</em></button>`;
+  const half = Math.ceil(FOODS.length / 2);
+  const foodBar=`<div class="feed-dock ${feedOpen?'on':''}" id="feedDock"><div class="fd-side l">${FOODS.slice(0, half).map(fdBtn).join('')}</div><div class="fd-side r">${FOODS.slice(half).map(fdBtn).join('')}</div></div>`;
   $('roomView').innerHTML=`<div class="room-stage" id="roomStage">${roomSVG(curZone)}${styBar}<div class="rbub" id="roomBub">${esc(roomSay||zObj.say)}</div></div>`+foodBar;
   bindRoomResize();
 }
