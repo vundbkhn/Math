@@ -1,5 +1,5 @@
 {
-  "version": "3.17.0",
+  "version": "3.17.1",
   "app": "Bé Học Toán",
-  "notes": "Đua xe: chọn số xe (1–99); cân đối lại màn thiết lập; đồng bộ số sao giữa Công viên, Nhà hàng và Nhà Capy; Công viên iPad lấp đầy màn hình."
+  "notes": "Đua xe: chọn số xe (1–99); cân đối lại màn thiết lập; đồng bộ số sao giữa Công viên, Nhà hàng và Nhà Capy; Công viên iPad lấp đầy màn hình. v3.17.1: ô tay đua rộng bằng ô xe; nút Bắt đầu thẳng hàng với phạm vi, không chạm nút khác; chữ mức độ (Thử thách…) co vừa khung."
 }

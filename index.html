@@ -1792,6 +1792,36 @@ html.ipad #parkScr .pg-desc{font-size:16px}
 html.ipad #parkScr .pg-go{font-size:18px;padding:10px 24px}
 @media (orientation:landscape){html.ipad #parkScr .pg-card .pg-art{height:min(190px,34dvh)}html.ipad #parkScr .pg-title{font-size:28px}}
 @media (orientation:portrait){html.ipad #parkScr .pg-card .pg-art{width:200px;height:min(140px,100%)}html.ipad #parkScr .pg-card{grid-template-columns:200px minmax(0,1fr)!important}}
+/* ===== v3.17.1: tay đua = xe cùng độ rộng ô; nút bắt đầu thẳng hàng với phạm vi; chữ mức độ vừa khung ===== */
+/* 1. Tay đua & xe: mọi ô cùng một độ rộng (7 ô tay đua + 6 ô xe chia chung 13 cột) */
+@media (min-width:640px) and (orientation:landscape){
+  #raceCharWrap .rcw{--g:8px;column-gap:var(--g);grid-template-columns:calc((100% - 12*var(--g))*7/13 + 6*var(--g)) calc((100% - 12*var(--g))*6/13 + 5*var(--g))}
+  #parkSetupScr #raceCharWrap .rcw-c{display:flex;flex-direction:column;min-width:0}
+  #parkSetupScr #raceCharWrap .rchars{display:grid;gap:var(--g);overflow:visible;flex:1 1 auto;grid-auto-rows:1fr;align-items:stretch}
+  #parkSetupScr #raceCharWrap #raceChars{grid-template-columns:repeat(7,minmax(0,1fr))}
+  #parkSetupScr #raceCharWrap #raceCars{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #parkSetupScr #raceCharWrap .rchar{width:auto;min-width:0;justify-content:center}
+}
+@media (min-width:700px) and (orientation:portrait){
+  #parkSetupScr #raceCharWrap .rchars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;overflow:visible;grid-auto-rows:1fr}
+  #parkSetupScr #raceCharWrap .rchar{width:auto;min-width:0;justify-content:center}
+}
+/* 2. Phạm vi + nút bắt đầu: cùng một hàng, cao bằng nhau, có khe hở rõ ràng */
+@media (orientation:landscape) and (min-width:640px){
+  #parkSetupScr .panel{column-gap:20px}
+  #parkSetupScr .panel>:nth-child(7){grid-column:1;grid-row:5;align-self:end}
+  #parkSetupScr .panel>:nth-child(8){grid-column:1;grid-row:6;align-self:stretch}
+  #parkSetupScr .panel>:nth-child(9){grid-column:2;grid-row:6;align-self:stretch;margin:0!important;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
+  #parkSetupScr .rgrid{gap:10px;align-items:stretch}
+  #parkSetupScr .rgrid .rc{justify-content:center;transform:none!important}
+}
+/* 3. Chữ mức độ (Dễ / Vừa / Khó / Thử thách): co theo bề rộng thẻ, không tràn */
+#lesson .rc:not(.auto),#parkSetupScr .rgrid .rc:not(.auto){container-type:inline-size}
+#lesson .rc:not(.auto) .rn.sm{font-size:clamp(13px,3.4vw,20px);font-size:min(var(--fs,22px),15cqw);line-height:1.2;white-space:nowrap;max-width:100%}
+@media (min-width:700px){#lesson .rc:not(.auto) .rn.sm{--fs:32px}}
+html.ipad #lesson .rc:not(.auto) .rn.sm{--fs:44px;font-size:clamp(24px,3.4vw,40px);font-size:min(var(--fs),14cqw)}
+#parkSetupScr .rgrid .rc:not(.auto) .rn.sm{font-size:min(var(--fs,13px),13cqw)!important;white-space:nowrap;line-height:1.25}
+html.ipad #parkSetupScr .rgrid .rc:not(.auto) .rn.sm{--fs:22px}
 </style>
 </head>
 <body>
@@ -2260,7 +2290,7 @@ html.ipad #parkScr .pg-go{font-size:18px;padding:10px 24px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.17.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.17.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
