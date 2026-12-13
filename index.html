@@ -2446,7 +2446,7 @@ html:not(.ipad) #settings .vnote{font-size:13px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.24.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.25.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -6557,17 +6557,24 @@ html.ipad #bossScr.on{height:100%!important;padding:6px 20px;overflow:hidden}
 <script>
 /* Tự thu nhỏ nội dung câu hỏi khi cao/rộng hơn khung */
 (function(){
+/* đổi trực tiếp cỡ chữ (chạy được trên Safari/iPad), không dựa vào zoom cho chữ */
 function fit(q){
  if(!q.clientHeight)return;
  if(!q.classList.contains('fit'))q.classList.add('fit');
- const kids=[...q.children];kids.forEach(k=>k.style.zoom='');
- const over=()=>q.scrollHeight>q.clientHeight+1||q.scrollWidth>q.clientWidth+1;
- /* co hình trước, giữ chữ câu hỏi dễ đọc; chỉ co chữ khi vẫn thiếu chỗ */
- const vis=kids.filter(k=>!k.matches('.s,.spk')),txt=kids.filter(k=>k.matches('.s'));
- for(let z=.94;z>.3&&over();z-=.06)vis.forEach(k=>k.style.zoom=z);
- for(let z=.94;z>.5&&over();z-=.06)txt.forEach(k=>k.style.zoom=z);
+ const kids=[...q.children].filter(k=>!k.classList.contains('spk'));
+ const t=q.querySelector('.t');if(t)t.classList.toggle('long',t.textContent.trim().length>24&&!t.querySelector('svg,div'));
+ kids.forEach(k=>{k.style.removeProperty('font-size');k.style.zoom=''});
+ const base=kids.map(k=>parseFloat(getComputedStyle(k).fontSize));
+ const over=()=>{const cs=getComputedStyle(q),shown=[...q.children].filter(k=>k.offsetHeight);
+  const need=shown.reduce((n,k)=>n+k.getBoundingClientRect().height,0)/(q.getBoundingClientRect().height/q.offsetHeight||1)+(shown.length-1)*(parseFloat(cs.rowGap)||0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  return need>q.clientHeight+1||kids.some(k=>k.scrollWidth>k.clientWidth+1)};
+ for(let f=.92;f>.3&&over();f-=.07){kids.forEach((k,i)=>{k.style.setProperty('font-size',Math.max(12,base[i]*f)+'px','important');if(k.classList.contains('em')&&k.querySelector('svg,div'))k.style.zoom=f})}
 }
-let raf=0;const all=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>document.querySelectorAll('.screen.on .q').forEach(fit))};
+function fitOpts(o){
+ [...o.children].forEach(b=>{b.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(b).fontSize);
+  while(f>13&&b.clientWidth&&b.scrollWidth>b.clientWidth+1){f-=2;b.style.setProperty('font-size',f+'px','important')}});
+}
+let raf=0;const all=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.querySelectorAll('.screen.on .q').forEach(fit);document.querySelectorAll('.screen.on .opts').forEach(fitOpts)})};
 new MutationObserver(all).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
 new ResizeObserver(all).observe(document.body);
 addEventListener('resize',all);addEventListener('orientationchange',()=>setTimeout(all,250));
@@ -6813,6 +6820,38 @@ confetti=function(el,n){const k={low:.3,std:.8,'2k':1,'4k':1.6}[level()];return 
 apply();
 /* đo tốc độ khung hình: máy chạy chậm thì hạ một cấp */
 setTimeout(()=>{if(document.hidden)return;let n=0,t0=0;const f=t=>{t0=t0||t;if(++n<90)return requestAnimationFrame(f);slow=(n-1)*1000/(t-t0)<40;apply()};requestAnimationFrame(f)},2500);
+})();
+</script>
+<style>
+.screen .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.screen .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.screen .opts .opt{min-width:0;overflow:hidden}
+.screen .q{min-height:0}
+.screen .q .t.long{font-size:clamp(18px,3.4dvh,34px)!important;line-height:1.35;white-space:normal}
+#raceScr .right,#cookScr .right{min-width:0;min-height:0}
+#raceScr .q,#cookScr .q{flex:1 1 0;overflow:hidden}
+#raceScr .opts,#cookScr .opts{flex:none}
+#raceScr .opt,#cookScr .opt{max-height:18dvh;min-height:52px}
+@media (orientation:portrait){#raceScr .q,#cookScr .q{flex:1 0 auto;height:auto!important;min-height:180px!important;overflow:visible}#raceScr .right,#cookScr .right{flex:1 0 auto;height:auto}#raceScr .q .t.long,#cookScr .q .t.long{font-size:clamp(17px,2.4dvh,34px)!important}}
+@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #cookScr .opt{padding:8px 4px;max-height:64px}html:not(.ipad) #cookScr .q{min-height:150px!important}}
+</style>
+<script>
+/* Thoát màn / quay lại: tắt ngay giọng đọc, bỏ các lượt đọc đang chờ */
+(function(){
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const baseShow=show;
+show=function(id){const cur=document.querySelector('.screen.on');if(!cur||cur.id!==id)hush();return baseShow(id)};
+const on=el=>{const n=document.getElementById(el);return !!n&&n.closest('.screen').classList.contains('on')};
+/* hẹn giờ còn sót sau khi thoát không được vẽ và đọc câu mới */
+const guard=(fn,el)=>function(...a){if(on(el))return fn.apply(this,a)};
+renderQ=guard(renderQ,'opts');
+renderRaceQ=guard(renderRaceQ,'ropts');
+renderCookQuestion=guard(renderCookQuestion,'copts');
+renderRestQuizQ=guard(renderRestQuizQ,'rqopts');
+finishRace=guard(finishRace,'ropts');
+finishCooking=guard(finishCooking,'copts');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+addEventListener('pagehide',hush);
 })();
 </script>
 </body>
