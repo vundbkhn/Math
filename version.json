@@ -1,5 +1,5 @@
 {
-  "version": "3.14.1",
+  "version": "3.15.0",
   "app": "Bé Học Toán",
-  "notes": "Gộp Cộng trừ và Nhân chia; bỏ khung tên game, tiêu đề có icon; thanh đồ ăn gọn; nhà Capy ngang cân đối; nhà hàng dọc căn lại."
+  "notes": "Tối ưu riêng cho iPad (dọc + ngang): nền cố định phủ kín, hết mờ dần ở đỉnh gần thanh trạng thái; thiết lập, đua xe, nấu ăn, nhà hàng, nhà Capy lấp đầy màn hình, cân đối hơn."
 }
