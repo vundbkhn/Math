@@ -1755,6 +1755,43 @@ html.ipad #lesson .rc.auto .rl{font-size:18px}
 html.ipad #lesson .rc.auto .rn.sm{font-size:28px}
 html.ipad #lesson .rc.auto .rb{font-size:15px}
 @media (orientation:portrait){html.ipad #lesson.on{justify-content:space-evenly}html.ipad #lesson #ranges{flex:0 1 auto;height:clamp(180px,24dvh,280px)}html.ipad #lesson #lsHead{zoom:1.5}html.ipad #lesson .big{padding:30px;font-size:34px}html.ipad #lesson .lm{padding:28px 4px;font-size:21px}}
+
+/* ===== v3.17.0: chọn số xe + cân đối cỡ UI thiết lập đua xe ===== */
+#raceCharWrap .rcw-n{grid-column:1/-1}
+.rnums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rnum{height:38px;border-radius:12px;border:var(--gb);background:var(--glass);font-family:inherit;font-weight:900;font-size:16px;color:var(--ink);cursor:pointer;padding:0}
+.rnum.sel{border-color:#f0605f;background:linear-gradient(160deg,rgba(255,226,224,.9),rgba(255,206,203,.65));color:#d42a3a}
+.rnum:active{transform:scale(.95)}
+@media (min-width:640px) and (orientation:landscape){.rnums{grid-template-columns:repeat(14,minmax(0,1fr))}#parkSetupScr .rnum{height:32px;font-size:14px;border-radius:10px}}
+@media (min-width:700px) and (orientation:portrait){.rnums{grid-template-columns:repeat(14,minmax(0,1fr))}}
+html.ipad #raceCharWrap .rcw-l{font-size:14px!important;margin:6px 2px 6px}
+html.ipad #parkSetupScr .rnum{height:50px;font-size:21px;border-radius:15px}
+html.ipad #parkSetupScr .rnums{gap:8px}
+html.ipad #parkSetupScr .rchar span{font-size:13px;letter-spacing:-.3px;overflow:visible;text-overflow:clip}
+@media (orientation:landscape) and (min-width:900px) and (min-height:561px){
+  html.ipad #parkSetupScr .rchar{padding:10px 2px 8px}
+  html.ipad #parkSetupScr .rchar svg{width:58px;height:66px}
+  html.ipad #parkSetupScr .rchar.rcar svg{max-width:96px;height:auto}
+  html.ipad #parkSetupScr #raceTopics .card{font-size:16px!important}
+  html.ipad #parkSetupScr #raceTopics .card .ic svg{height:min(58px,88%)!important}
+}
+@media (min-width:700px) and (orientation:portrait){
+  html.ipad #parkSetupScr .rchar{padding:10px 2px 8px}
+  html.ipad #parkSetupScr .rchar svg{width:52px;height:60px}
+  html.ipad #parkSetupScr .rchar.rcar svg{max-width:110px;height:auto}
+  html.ipad #raceCharWrap .rcw{row-gap:6px}
+}
+
+/* iPad: Công viên trò chơi lấp đầy khung */
+html.ipad #parkScr.on{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden}
+html.ipad #parkScr .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:18px 22px!important}
+html.ipad #parkScr .park-games{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);gap:16px}
+html.ipad #parkScr .pg-card{align-content:center}
+html.ipad #parkScr .pg-title{font-size:26px}
+html.ipad #parkScr .pg-desc{font-size:16px}
+html.ipad #parkScr .pg-go{font-size:18px;padding:10px 24px}
+@media (orientation:landscape){html.ipad #parkScr .pg-card .pg-art{height:min(190px,34dvh)}html.ipad #parkScr .pg-title{font-size:28px}}
+@media (orientation:portrait){html.ipad #parkScr .pg-card .pg-art{width:200px;height:min(140px,100%)}html.ipad #parkScr .pg-card{grid-template-columns:200px minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -1882,6 +1919,7 @@ html.ipad #lesson .rc.auto .rb{font-size:15px}
       <div class="rcw">
         <div class="rcw-c"><div class="rcw-l">Chọn tay đua lái xe</div><div class="rchars" id="raceChars"></div></div>
         <div class="rcw-c"><div class="rcw-l">Chọn xe</div><div class="rchars rcars" id="raceCars"></div></div>
+        <div class="rcw-c rcw-n"><div class="rcw-l">Chọn số xe</div><div class="rnums" id="raceNums"></div></div>
       </div>
     </div>
 
@@ -2222,7 +2260,7 @@ html.ipad #lesson .rc.auto .rb{font-size:15px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.16.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.17.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -2360,7 +2398,7 @@ try{[['addsub',['add','sub']],['muldiv',['mul','div']]].forEach(([n,o])=>{if(S.s
 if(!S.sub)S.sub={};
 if(!S.stk)S.stk={};
 if(!Array.isArray(S.wrong))S.wrong=[];
-if(!S.daily)S.daily={days:{}};if(!S.log)S.log={};if(!S.time)S.time={};if(!S.chest)S.chest={};if(!S.room)S.room={items:{}};if(!S.tbest)S.tbest={};if(!S.spent)S.spent=0;
+if(!S.daily)S.daily={days:{}};if(!S.log)S.log={};if(!S.time)S.time={};if(!S.chest)S.chest={};if(!S.room)S.room={items:{}};if(!S.tbest)S.tbest={};if(!S.spent)S.spent=0;const bal=()=>S.stars-(S.spent||0);
 if(!S.auto)S.auto={};if(!S.lev)S.lev={};if(!S.speed)S.speed={};
 S.set=Object.assign({music:1,mv:.5,sfx:1,sv:.5,voice:1},S.set||{});
 topic=S.topic;range=S.range;let res=[];
@@ -2406,7 +2444,7 @@ window.addEventListener('resize',()=>{clearTimeout(window.__rsT);window.__rsT=se
 const TC=[['#7ddf9a','#2fb766','#1e8d4c'],['#79c8ff','#2d8fe6','#1a63a8'],['#ffc56b','#ff8a1f','#c4600f'],['#ff9fc0','#ee5a8a','#b53560'],['#c5a2ff','#8b5cf2','#5c35b8'],['#6fe3d4','#1fb5a5','#118377']];
 function buildHome(){
   if(typeof buildMascot==='function')buildMascot();
-  document.querySelectorAll('.totalN').forEach(e=>e.textContent=S.stars);
+  document.querySelectorAll('.totalN').forEach(e=>e.textContent=bal());
   $('topics').innerHTML=TOPICS.map((t,ti)=>{const n=Object.keys(S.stats).filter(k=>k.startsWith(t.id+'-')).reduce((a,k)=>a+S.stats[k].plays,0);return `<button class="card tc" data-t="${t.id}" style="--c1:${TC[ti%6][0]};--c2:${TC[ti%6][1]};--sh:${TC[ti%6][2]}"><div class="ic">${t.i}</div>${t.n}<small>${n?n+' lượt chơi':'Chưa học'}</small></button>`}).join('');
   const g=S.game,rb=$('resume'),tp=g&&TOPICS.find(t=>t.id===g.topic),gn=g&&g.qs?g.qs.length:10;
   if(g&&tp&&g.idx<gn){rb.style.display='block';rb.textContent=g.rev?`Ôn tiếp câu sai (câu ${g.idx+1}/${gn})`:`Học tiếp: ${tp.n} · phạm vi ${g.range} (câu ${g.idx+1}/${gn})`}else rb.style.display='none';
@@ -4272,7 +4310,7 @@ function renderRest() {
   const o = rest.orders[rest.sel];
   const st = restStock();
   $('restServed').textContent = `Đã phục vụ: ${rest.served}/${REST_TOTAL}`;
-  $('restWal').innerHTML = `${I.star}<span>${S.stars}</span>`;
+  $('restWal').innerHTML = `${I.star}<span>${bal()}</span>`;
 
   $('restOrders').innerHTML = rest.orders.map((od, i) => {
     const d = restDish(od.dish), isReady = rest.phase === 'ready' && rest.cookIdx === i;
@@ -4328,7 +4366,7 @@ function restUseIng(id) {
   let bought = false;
   if ((st[id] || 0) > 0) st[id]--;
   else {
-    if (S.stars < REST_PRICE) { restNoStars(id); return; }
+    if (bal() < REST_PRICE) { restNoStars(id); return; }
     S.stars -= REST_PRICE; bought = true;
   }
   o.filled[idx] = true; save();
@@ -4339,7 +4377,7 @@ function restUseIng(id) {
 }
 function restBuyStock(id) {
   if (rest.phase !== 'idle') { toast('Chờ món xong đã nhé!'); return; }
-  if (S.stars < REST_PRICE) { restNoStars(id); return; }
+  if (bal() < REST_PRICE) { restNoStars(id); return; }
   const st = restStock(), ig = restIng(id);
   S.stars -= REST_PRICE; st[id] = (st[id] || 0) + 1; save();
   sfx('ok'); hap('ok');
@@ -4389,7 +4427,7 @@ function startRestQuiz() {
 }
 function renderRestQuizHero(bump) {
   $('rqTitle').textContent = 'Kiếm sao';
-  $('rqGot').innerHTML = `${I.star}<span>${S.stars}</span>`;
+  $('rqGot').innerHTML = `${I.star}<span>${bal()}</span>`;
   const ig = restIng(rq.ing);
   $('rqHero').innerHTML = `<div class="rq-ing ${bump ? 'bump' : ''}" id="rqIng">${I.star}</div>
     <div class="rq-info"><div class="rq-name">Kiếm sao</div><div class="rq-sub">Mỗi câu đúng +1 ⭐ để mua nguyên liệu (cần ${ig.n})</div><div class="rq-stock">Đã kiếm: <b>${rq.got}</b> ⭐</div></div>`;
@@ -4590,12 +4628,12 @@ function restHubArt() {
 function buildPark() {
   restHubArt();
   $('parkBack').innerHTML = I.back;
-  $('parkWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
+  $('parkWal').innerHTML = `${I.star}<span class="totalN">${bal()}</span>`;
 }
 
 function buildParkSetup() {
   $('parkSetupBack').innerHTML = I.back;
-  $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
+  $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${bal()}</span>`;
 
   const isIce = isIceGame();
   const isCook = parkGame === 'cook' || isIce;
@@ -4715,14 +4753,14 @@ const RACE_CHARS = [
 const RACE_CAPY = { k: 'capy', n: 'Capy', c1: '#ff5d63', c2: '#d42a3a' };
 const RACE_ALL = [RACE_CAPY, ...RACE_CHARS];
 let racePlayerChar = RACE_CAPY;
-const racePlayerName = () => racePlayerChar.k === 'capy' ? 'Capy MacQueen 95' : `${racePlayerChar.n} 95`;
+const racePlayerName = () => racePlayerChar.k === 'capy' ? `Capy MacQueen ${raceNum()}` : `${racePlayerChar.n} ${raceNum()}`;
 function renderRaceChars() {
   const wrap = $('raceCharWrap'); if (!wrap) return;
   wrap.style.display = parkGame === 'race' ? '' : 'none';
   if (parkGame !== 'race') return;
   const cur = S.raceChar || 'capy';
   $('raceChars').innerHTML = RACE_ALL.map(ch => `<button type="button" class="rchar ${ch.k === cur ? 'sel' : ''}" data-rc="${ch.k}"><svg viewBox="-15 -22 30 38">${raceHeadSVG(ch.k)}</svg><span>${ch.n.replace(/^Gà /, '')}</span></button>`).join('');
-  renderRaceCars();
+  renderRaceCars(); renderRaceNums();
 }
 $('raceChars').onclick = e => {
   const b = e.target.closest('[data-rc]'); if (!b) return;
@@ -4751,6 +4789,8 @@ const RACE_CARS = [
   { k: 'gold', n: 'Xe vàng', shape: 'classic', c1: '#ffd84a', c2: '#c98a00' },
   { k: 'candy', n: 'Xe kẹo', shape: 'sport', c1: '#ff8fd0', c2: '#d23fa0' }
 ];
+const RACE_NUMS = ['1','2','3','5','7','8','9','10','23','44','77','88','95','99'];
+const raceNum = () => RACE_NUMS.includes(S.raceNum) ? S.raceNum : '95';
 const raceCarModel = () => RACE_CARS.find(m => m.k === (S.raceCar || 'classic')) || RACE_CARS[0];
 function raceCarSVG(ch, num, model, uid) {
   const m = model || RACE_CARS[0], c1 = m.c1 || ch.c1, c2 = m.c2 || ch.c2, u = uid || '';
@@ -4781,8 +4821,16 @@ function raceCarSVG(ch, num, model, uid) {
 function renderRaceCars() {
   const el = $('raceCars'); if (!el) return;
   const ch = RACE_ALL.find(c => c.k === (S.raceChar || 'capy')) || RACE_CAPY, cur = raceCarModel().k;
-  el.innerHTML = RACE_CARS.map((m, i) => `<button type="button" class="rchar rcar ${m.k === cur ? 'sel' : ''}" data-rcar="${m.k}">${raceCarSVG(ch, '95', m, 'p' + i)}<span>${m.n}</span></button>`).join('');
+  el.innerHTML = RACE_CARS.map((m, i) => `<button type="button" class="rchar rcar ${m.k === cur ? 'sel' : ''}" data-rcar="${m.k}">${raceCarSVG(ch, raceNum(), m, 'p' + i)}<span>${m.n}</span></button>`).join('');
 }
+function renderRaceNums() {
+  const el = $('raceNums'); if (!el) return; const cur = raceNum();
+  el.innerHTML = RACE_NUMS.map(n => `<button type="button" class="rnum ${n === cur ? 'sel' : ''}" data-rnum="${n}">${n}</button>`).join('');
+}
+$('raceNums').onclick = e => {
+  const b = e.target.closest('[data-rnum]'); if (!b) return;
+  S.raceNum = b.dataset.rnum; save(); renderRaceNums(); renderRaceCars(); sfx('ok');
+};
 $('raceCars').onclick = e => {
   const b = e.target.closest('[data-rcar]'); if (!b) return;
   S.raceCar = b.dataset.rcar; save(); renderRaceCars(); sfx('ok');
@@ -4801,7 +4849,8 @@ function raceSceneInit() {
   const pool = RACE_ALL.filter(c => c.k !== racePlayerChar.k).sort(() => Math.random() - .5);
   raceBots = [pool[0], pool[1]];
   const mk = (ch0, lane, num, model) => { const ch = model && model.c1 ? { ...ch0, c1: model.c1, c2: model.c2 } : ch0; return { ch, lane, lf: lane, tl: lane, disp: 0, target: 0, vel: 0, wheel: 0, car: raceImg(raceCarSVG(ch0, num, model)), head: raceHeadImg(ch.k), puff: 0, sx: 0, sy: 0 }; };
-  RS.racers = [mk(racePlayerChar, 1, '95', raceCarModel()), mk(raceBots[0], 0, '1'), mk(raceBots[1], 2, '2')];
+  const pn = raceNum(), bn = ['1','2','3','4','5','6'].filter(n => n !== pn);
+  RS.racers = [mk(racePlayerChar, 1, pn, raceCarModel()), mk(raceBots[0], 0, bn[0]), mk(raceBots[1], 2, bn[1])];
   RS.obs = []; let x = 4 + Math.random() * 1.5, id = 0;
   while (x < RACE_TOTAL - 2.5) {
     const lane = Math.floor(Math.random() * 3), type = RS_OBS_TYPES[Math.floor(Math.random() * RS_OBS_TYPES.length)];
