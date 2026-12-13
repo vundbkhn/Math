@@ -1872,6 +1872,112 @@ html.ipad #settings #parBody .pgate .big{margin-top:6px}
 .pchart{max-height:min(170px,22dvh)}
 .prows{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
 @media (min-width:700px){.prows{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{margin:5px 0}}
+
+/* ===== v3.17.3: học / cài đặt / đua xe vừa khít iPhone + iPad ===== */
+/* A. Màn làm bài: cao đúng bằng vùng hiển thị, không cuộn trang */
+#play.on{display:flex;flex-direction:column;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden}
+html.ipad #play.on{height:100%!important;overflow:hidden}
+#play.on .game{flex:1 1 auto;height:auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+#play.on .left,#play.on .right{min-height:0}
+#play.on .q{min-height:0;overflow:hidden}
+@media(max-width:760px),(max-aspect-ratio:1/1){#play.on .game{grid-template-rows:minmax(150px,1fr) auto}#play.on .right{overflow-y:auto}}
+@media (orientation:landscape) and (max-height:560px){
+  #play.on{padding:6px 10px}
+  #play.on .game{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);gap:10px}
+  #play.on .right{padding:10px;gap:8px;border-radius:22px;justify-content:flex-start;overflow-y:auto}
+  #play.on .q{padding:6px 8px;gap:3px;border-radius:18px}
+  #play.on .q .s{font-size:15px}
+  #play.on .q .t{font-size:clamp(28px,10dvh,44px)}
+  #play.on .q .em{font-size:clamp(22px,7.5dvh,34px);line-height:1.15}
+  #play.on .spk{width:34px;height:34px;margin-top:0}
+  #play.on .opts{gap:8px}
+  #play.on .opt{padding:10px 4px;font-size:clamp(24px,8dvh,36px);border-radius:16px}
+  #play.on .opts.txt .opt{font-size:15px}
+  #play.on .tip{margin-top:0;font-size:13px;padding:6px 10px}
+}
+/* B. Cài đặt trên iPhone */
+html:not(.ipad) #settings.on{display:flex;flex-direction:column;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding:8px 12px}
+html:not(.ipad) #settings>*{flex:none}
+html:not(.ipad) #settings>.panel{flex:0 1 auto;min-height:0;overflow-y:auto;padding:4px 14px}
+html:not(.ipad) #settings .tabs{margin:8px 0;gap:5px}
+html:not(.ipad) #settings .tabs .pill{padding:7px 2px;font-size:14px;min-width:0;border-width:3px}
+html:not(.ipad) #settings .row{padding:7px 0;font-size:15px;min-height:0}
+html:not(.ipad) #settings .ri{width:30px;height:30px}
+html:not(.ipad) #settings .ri svg{width:18px;height:18px}
+html:not(.ipad) #settings .aprh{margin:6px 0 4px}
+html:not(.ipad) #settings .apr{padding:4px 0 6px}
+html:not(.ipad) #settings .aprs{max-width:52px}
+html:not(.ipad) #settings .vstat{padding:4px 0}
+html:not(.ipad) #settings #vChk{margin-top:8px;padding:10px;font-size:16px}
+html:not(.ipad) #settings .vnote{font-size:13px}
+@media (orientation:landscape) and (max-height:560px){
+  html:not(.ipad) #settings .top h2{font-size:18px}
+  html:not(.ipad) #settings #tab-snd:not([style*="none"]),html:not(.ipad) #settings #tab-voi:not([style*="none"]),html:not(.ipad) #settings #tab-ver:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-content:start}
+  html:not(.ipad) #settings #vNoteRow,html:not(.ipad) #settings .vst{grid-column:1/-1}
+  html:not(.ipad) #settings .aprs{max-width:40px}
+  html:not(.ipad) #settings #tab-ver>:nth-child(1){grid-column:1;grid-row:1}
+  html:not(.ipad) #settings #tab-ver>:nth-child(2){grid-column:1;grid-row:2}
+  html:not(.ipad) #settings #tab-ver>:nth-child(3){grid-column:2;grid-row:1}
+  html:not(.ipad) #settings #tab-ver>:nth-child(4){grid-column:2;grid-row:2}
+  html:not(.ipad) #settings #tab-ver>:nth-child(n+5){grid-column:1/-1}
+  html:not(.ipad) #settings #tab-ver>.row{padding:3px 0;font-size:13px}
+  /* giọng đọc: mỗi hàng một dòng gọn */
+  html:not(.ipad) #settings #tab-voi>.vst{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px}
+  html:not(.ipad) #settings .vst .rtx{flex:none;font-size:13px}
+  html:not(.ipad) #settings .vchips{display:flex;flex-wrap:nowrap;gap:5px;margin:0;width:auto;flex:none}
+  html:not(.ipad) #settings .vchips .pill{font-size:12px;padding:5px 9px}
+  html:not(.ipad) #settings .vtxt{flex:1 1 0;min-width:0;width:auto;margin:0;padding:5px 8px;font-size:13px}
+  html:not(.ipad) #settings #vNoteRow{padding:3px 0}
+  html:not(.ipad) #settings .vnote{font-size:11px}
+  html:not(.ipad) #settings #tab-voi>.row:last-child{grid-column:1/-1}
+  /* hệ thống */
+  html:not(.ipad) #settings #tab-ver{grid-auto-rows:max-content;grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:12px!important}
+  html:not(.ipad) #settings #tab-ver>:nth-child(1),html:not(.ipad) #settings #tab-ver>:nth-child(2){grid-column:1/4}
+  html:not(.ipad) #settings #tab-ver>:nth-child(3),html:not(.ipad) #settings #tab-ver>:nth-child(4){grid-column:4/-1}
+  html:not(.ipad) #settings #tab-ver>:nth-child(5){display:none}
+  html:not(.ipad) #settings #tab-ver>.row{grid-column:span 2;height:auto;flex-direction:column;line-height:1.25;gap:0;border:0;font-size:12px;text-align:center}
+  html:not(.ipad) #settings #tab-ver>.vstat{grid-column:1/-1;padding:0;font-size:12px}
+  html:not(.ipad) #settings .apr{gap:6px}
+  html:not(.ipad) #settings #vChk{margin-top:6px;padding:8px}
+}
+@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #parkSetupScr.on{min-height:0}}
+/* C. Đua xe / trò chơi trên iPhone: chọn bài học bằng popup */
+#topicPick{display:none}
+.tpop{position:fixed;inset:0;z-index:60;background:#0f173080;display:none;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.tpop.on{display:flex}
+.tpop-box{background:var(--card);border-radius:22px;padding:10px 12px 12px;width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px}
+.tpop-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px;color:var(--ink)}
+.tpop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow-y:auto;min-height:0;padding:2px}
+.tpop-grid .card{font-size:12px;padding:5px 3px;border-radius:14px;border-width:3px}
+.tpop-grid .card .ic{height:36px;margin-bottom:3px;padding:2px;border-radius:10px}
+.tpop-grid .card .ic svg{width:30px;height:30px}
+@media (orientation:landscape){.tpop-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-width:520px){
+  html:not(.ipad) #parkSetupScr #raceTopics,html:not(.ipad) #parkSetupScr .tl1{display:none!important}
+  html:not(.ipad) #topicPick{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;border-radius:14px;border:2px solid var(--blue);background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:15px;text-transform:none}
+  html:not(.ipad) #topicPick .tpi{width:30px;height:30px;flex:none}
+  html:not(.ipad) #topicPick .tpi svg{width:100%;height:100%}
+  html:not(.ipad) #topicPick b{flex:1;text-align:left}
+  html:not(.ipad) #topicPick em{font-style:normal;color:var(--blue);font-size:13px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  html:not(.ipad) #parkSetupScr.on{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding:4px 10px 6px}
+  html:not(.ipad) #parkSetupScr .panel{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:row;flex-wrap:wrap;align-content:space-evenly;column-gap:14px;row-gap:4px;overflow-y:auto;padding:6px 12px!important}
+  html:not(.ipad) #parkSetupScr .panel>*{flex:0 0 100%;margin:0!important}
+  html:not(.ipad) #parkSetupScr .panel>#raceRanges{flex:1.25 1 0;align-self:center}
+  html:not(.ipad) #parkSetupScr .panel>#startParkGameBtn{flex:1 1 0;align-self:stretch;padding:8px;font-size:17px}
+  html:not(.ipad) #parkSetupScr .top .pill{padding:5px 12px}
+  html:not(.ipad) #raceScr.on{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:4px 10px 6px;overflow:hidden}
+  html:not(.ipad) #raceScr .right{justify-content:flex-start;gap:8px;padding:8px;min-height:0}
+  html:not(.ipad) #raceScr .q{min-height:0!important;flex:1 1 auto;padding:4px 8px!important;gap:2px}
+  html:not(.ipad) #raceScr .q .s{font-size:15px}
+  html:not(.ipad) #raceScr .q .t{font-size:clamp(28px,10dvh,42px)}
+  html:not(.ipad) #raceScr .q .em{font-size:clamp(20px,7dvh,30px);line-height:1.15}
+  html:not(.ipad) #raceScr .spk{width:32px;height:32px;margin-top:0}
+  html:not(.ipad) #raceScr .opts{margin-top:0}
+  html:not(.ipad) #raceScr .opt{padding:8px 4px;font-size:clamp(22px,8dvh,34px)}
+  html:not(.ipad) #raceScr .opts.txt .opt{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -2008,7 +2114,7 @@ html.ipad #settings #parBody .pgate .big{margin-top:6px}
       <div class="dish-row" id="cookDishes"></div>
     </div>
 
-    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:6px 0 6px">1. Chọn loại bài học</div>
+    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:6px 0 6px"><span class="tl1">1. Chọn loại bài học</span><button type="button" id="topicPick" aria-haspopup="dialog"></button></div>
     <div class="grid g4" id="raceTopics" style="max-height:210px;overflow-y:auto;padding:2px"></div>
 
     <div id="raceSubWrap" style="display:none">
@@ -2340,7 +2446,7 @@ html.ipad #settings #parBody .pgate .big{margin-top:6px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.17.2'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.17.3'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -3814,7 +3920,11 @@ function normSpeech(t){
 }
 function speak(t,o){try{if(!S.set.voice||!('speechSynthesis'in window))return;if(!(o&&o.queue))speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(normSpeech(t)),v=pickVoice();
-  u.lang=v?v.lang:'vi-VN';if(v)u.voice=v;u.rate=S.set.vr||.9;u.pitch=S.set.vp||1.05;speechSynthesis.speak(u)}catch(e){}}
+  u.lang=v?v.lang:'vi-VN';if(v)u.voice=v;u.rate=S.set.vr||.9;u.pitch=S.set.vp||1.05;speak.last=u;speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}}
+/* đọc đúng/sai trong minigame */
+function sayAnswer(ok){const a=ok?OKT:BADT;speak(a[rnd(0,a.length-1)])}
+/* đọc tiếp sau lời khen, không cắt ngang */
+const afterTalk=()=>({queue:!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))});
 
 /* ---------- Cài đặt ---------- */
 $('setBtn').onclick=()=>{buildSet();show('settings')};
@@ -4520,7 +4630,7 @@ function renderRestQuizQ() {
   $('rqopts').className = 'opts' + (q.txt ? ' txt' : '') + (q.o.length === 2 ? ' two' : '');
   $('rqopts').innerHTML = q.o.map(v => `<button class="opt" data-v="${esc(v)}">${oh(v)}</button>`).join('');
   renderRestQuizHero(false);
-  speak(q.say, { queue: false });
+  speak(q.say, afterTalk());
 }
 $('rqopts').onclick = e => {
   const b = e.target.closest('.opt');
@@ -4529,13 +4639,13 @@ $('rqopts').onclick = e => {
   if (String(b.dataset.v) === String(q.a)) {
     rq.locked = true; b.classList.add('ok');
     S.stars++; rq.got++; save();
-    sfx('ok'); hap('ok'); confetti(b, 14);
+    sfx('ok'); hap('ok'); confetti(b, 14); sayAnswer(1);
     renderRestQuizHero(true);
     const ingEl = $('rqIng');
     if (ingEl) { const p = document.createElement('div'); p.className = 'rq-plus'; p.textContent = '+1 ⭐'; p.style.left = '50%'; p.style.top = '20%'; p.style.transform = 'translateX(-50%)'; $('rqHero').style.position = 'relative'; $('rqHero').appendChild(p); setTimeout(() => p.remove(), 950); }
     setTimeout(() => { rq.locked = false; renderRestQuizQ(); }, 800);
   } else {
-    b.classList.add('no'); sfx('bad'); hap('bad');
+    b.classList.add('no'); sfx('bad'); hap('bad'); sayAnswer(0);
     bankAdd(q);
   }
 };
@@ -4766,6 +4876,9 @@ function buildParkSetup() {
       <div class="ic" style="height:50px;margin-bottom:4px">${t.i}</div>${t.n}
     </button>`).join('');
 
+  const pt = TOPICS.find(t => t.id === raceTopic) || TOPICS[0];
+  $('topicPick').innerHTML = `<span class="tpi">${pt.i}</span><b>Bài học: ${pt.n}</b><em>Đổi bài ▾</em>`;
+
   const nw = NEWT.includes(raceTopic);
   $('raceRh').textContent = nw ? '2. Chọn mức độ' : '2. Chọn phạm vi';
   $('raceRanges').innerHTML = RANGES.map((r, i) => `
@@ -4817,6 +4930,20 @@ $('cookDishes').onclick = e => {
   if (b) { if (isIceGame()) selectedIceId = b.dataset.dish; else selectedDishId = b.dataset.dish; buildParkSetup(); }
 };
 $('raceTopics').onclick = e => { const b = e.target.closest('[data-rt]'); if (b) { raceTopic = b.dataset.rt; buildParkSetup(); } };
+/* popup chọn bài học (iPhone) */
+const topicPop = document.createElement('div');
+topicPop.className = 'tpop';
+topicPop.innerHTML = '<div class="tpop-box" role="dialog" aria-modal="true" aria-label="Chọn loại bài học"><div class="tpop-head"><span>Chọn loại bài học</span><button type="button" class="pill" data-close>Đóng</button></div><div class="tpop-grid"></div></div>';
+document.body.appendChild(topicPop);
+$('topicPick').onclick = () => {
+  topicPop.querySelector('.tpop-grid').innerHTML = TOPICS.map(t => `<button type="button" class="card ${t.id === raceTopic ? 'sel' : ''}" data-rt="${t.id}"><div class="ic">${t.i}</div>${t.n}</button>`).join('');
+  topicPop.classList.add('on');
+};
+topicPop.onclick = e => {
+  const b = e.target.closest('[data-rt]');
+  if (b) { raceTopic = b.dataset.rt; buildParkSetup(); sfx('ok'); }
+  if (b || e.target === topicPop || e.target.closest('[data-close]')) topicPop.classList.remove('on');
+};
 $('raceRanges').onclick = e => { const b = e.target.closest('[data-rr]'); if (b) { raceRange = +b.dataset.rr; buildParkSetup(); } };
 $('raceSubs').onclick = e => { const b = e.target.closest('[data-rs]'); if (b) { S.sub[raceTopic] = b.dataset.rs; save(); buildParkSetup(); } };
 
@@ -5233,7 +5360,7 @@ function renderRaceQ() {
   $('ropts').className = 'opts' + (q.txt ? ' txt' : '') + (q.o.length === 2 ? ' two' : '');
   $('ropts').innerHTML = q.o.map(v => `<button class="opt" data-v="${esc(v)}">${oh(v)}</button>`).join('');
   updateCarsUI();
-  speak(q.say, { queue: false });
+  speak(q.say, afterTalk());
 }
 
 function startRaceGame() {
@@ -5268,7 +5395,7 @@ $('ropts').onclick = e => {
     S.stars++; save(); // mỗi câu đúng +1 sao như bài học
     raceStreak++;
     raceFx('ok');
-    sfx('ok'); hap('ok'); confetti(b, 16);
+    sfx('ok'); hap('ok'); confetti(b, 16); sayAnswer(1);
 
     const botWinner = racePlayerPos >= RACE_TOTAL ? '' : advanceRaceBots(true);
     updateCarsUI();
@@ -5290,7 +5417,7 @@ $('ropts').onclick = e => {
     b.classList.add('no');
     raceStreak = 0;
     raceFx('bad');
-    sfx('bad'); hap('bad');
+    sfx('bad'); hap('bad'); sayAnswer(0);
     bankAdd(q);
     const botWinner = advanceRaceBots(false);
     updateCarsUI();
@@ -5334,7 +5461,7 @@ function finishRace(isWin, winnerName) {
     </div>
   `);
   if (isWin) setTimeout(() => confetti(null, 45), 450);
-  speak(isWin ? 'Chúc mừng bé đã chiến thắng đường đua!' : 'Cố gắng lên nhé, bé sắp thắng rồi!');
+  speak(isWin ? 'Chúc mừng bé đã chiến thắng đường đua!' : 'Cố gắng lên nhé, bé sắp thắng rồi!', afterTalk());
   $('raceParkBtn').onclick = () => { closeModal(); buildPark(); show('parkScr'); };
   $('raceAgainBtn').onclick = () => { closeModal(); startRaceGame(); };
 }
@@ -5617,7 +5744,7 @@ function renderCookQuestion() {
   $('copts').className = 'opts' + (q.txt ? ' txt' : '') + (q.o.length === 2 ? ' two' : '');
   $('copts').innerHTML = q.o.map(v => `<button class="opt" data-v="${esc(v)}">${oh(v)}</button>`).join('');
   renderCookUI(false);
-  speak(q.say, { queue: false });
+  speak(q.say, afterTalk());
 }
 
 function startCookGame() {
@@ -5660,7 +5787,7 @@ $('copts').onclick = e => {
     cookEarned++;
     cookQNum++;
     S.stars++; save(); // mỗi câu đúng +1 sao như bài học
-    sfx('ok'); hap('ok'); confetti(b, 16);
+    sfx('ok'); hap('ok'); confetti(b, 16); sayAnswer(1);
 
     const targetIng = cookIngs.find(x => x.cur < x.req);
     let completedIngName = '';
@@ -5688,7 +5815,7 @@ $('copts').onclick = e => {
     }, 620);
   } else {
     b.classList.add('no');
-    sfx('bad'); hap('bad');
+    sfx('bad'); hap('bad'); sayAnswer(0);
     bankAdd(q);
   }
 };
@@ -5699,7 +5826,7 @@ function finishCooking() {
   renderCookUI(true);
   const ice = !!cookDish.shape;
   toast(`${cookDish.emoji} ${ice ? 'Đang hoàn thiện' : 'Đang chế biến'} ${cookDish.name}...`);
-  speak(ice ? `Đủ nguyên liệu rồi! Cùng hoàn thiện món ${cookDish.name} nào!` : `Đủ nguyên liệu rồi! Cùng chế biến món ${cookDish.name} nào!`, { queue: false });
+  speak(ice ? `Đủ nguyên liệu rồi! Cùng hoàn thiện món ${cookDish.name} nào!` : `Đủ nguyên liệu rồi! Cùng chế biến món ${cookDish.name} nào!`, afterTalk());
 
   setTimeout(() => {
     $('cookStage').classList.remove('cooking-now');
