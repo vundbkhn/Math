@@ -1,5 +1,5 @@
 {
-  "version": "3.17.3",
+  "version": "3.24.0",
   "app": "Bé Học Toán",
-  "notes": "Màn làm bài vừa khít iPad/iPhone ngang; cài đặt vừa khít iPhone; đua xe iPhone ngang chọn bài học bằng popup; minigame đọc đúng/sai, không cắt lời khen."
+  "notes": "Đồ hoạ tự động theo thiết bị: 4K, 2K, Thường, Yếu; chỉnh được trong Cài đặt > Hệ thống."
 }
