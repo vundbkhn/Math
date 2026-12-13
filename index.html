@@ -1822,6 +1822,56 @@ html.ipad #parkScr .pg-go{font-size:18px;padding:10px 24px}
 html.ipad #lesson .rc:not(.auto) .rn.sm{--fs:44px;font-size:clamp(24px,3.4vw,40px);font-size:min(var(--fs),14cqw)}
 #parkSetupScr .rgrid .rc:not(.auto) .rn.sm{font-size:min(var(--fs,13px),13cqw)!important;white-space:nowrap;line-height:1.25}
 html.ipad #parkSetupScr .rgrid .rc:not(.auto) .rn.sm{--fs:22px}
+/* ===== v3.17.2: bài học / đua xe / cài đặt vừa khít màn hình iPad ===== */
+/* --- A. Chọn tay đua & xe: cùng cỡ hình, cùng cỡ chữ, không tràn --- */
+#parkSetupScr #raceCharWrap{--ih:34px}
+@media (min-width:640px) and (orientation:landscape){#parkSetupScr #raceCharWrap{--ih:30px}}
+@media (orientation:landscape) and (min-width:900px) and (min-height:561px){#parkSetupScr #raceCharWrap{--ih:44px}}
+@media (min-width:700px) and (orientation:portrait){#parkSetupScr #raceCharWrap{--ih:56px}}
+#parkSetupScr #raceCharWrap .rchar{container-type:inline-size;gap:3px;padding:6px 2px 5px;justify-content:center;align-items:center}
+#parkSetupScr #raceCharWrap .rchar svg{width:auto;max-width:100%;height:var(--ih);flex:none}
+#parkSetupScr #raceCharWrap .rchar span{font-size:min(13px,16.5cqw);letter-spacing:0;line-height:1.15;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+/* --- B. Chọn số xe: vài số mẫu + ô nhập --- */
+#parkSetupScr #raceCharWrap .rnums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#parkSetupScr #raceCharWrap .rnum-in{grid-column:1/-1;width:100%;box-sizing:border-box;text-align:center;outline:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;font-family:inherit}
+#parkSetupScr #raceCharWrap .rnum-in::placeholder{font-size:.72em;font-weight:800;color:#8a97bd}
+@media (min-width:640px) and (orientation:landscape),(min-width:700px) and (orientation:portrait){
+  #parkSetupScr #raceCharWrap .rnums{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,2.6fr);gap:8px}
+  #parkSetupScr #raceCharWrap .rnum-in{grid-column:auto}
+}
+/* --- C. Màn bài học (iPad): xếp theo cột, không đè nhau, vừa màn hình --- */
+html.ipad #lesson.on{display:flex;flex-direction:column;gap:12px;justify-content:flex-start;overflow-x:hidden}
+html.ipad #lesson.on>*{flex:none;margin-top:0;margin-bottom:0}
+html.ipad #lesson.on>#ranges{flex:1 1 0;min-height:130px;height:auto;margin:0}
+html.ipad #lesson.on>#rh{margin:0 4px}
+html.ipad #lesson.on>.big{margin:0}
+html.ipad #lesson.on>.lmodes{margin:0}
+html.ipad #lesson.on>#subWrap{margin:0}
+html.ipad #lesson.on>#subWrap h2{margin:0 4px 6px}
+@media (orientation:landscape){
+  html.ipad #lesson.on>#lsHead{zoom:1;margin-top:-62px;height:50px}
+  html.ipad #lesson #lsHead .lic{width:52px;height:52px}
+  html.ipad #lesson #lsHead h1{font-size:34px}
+  html.ipad #lesson .big{padding:20px;font-size:28px}
+  html.ipad #lesson .lm{padding:16px 4px}
+  html.ipad #lesson .rc:not(.auto) .rn:not(.sm){font-size:clamp(38px,min(7vw,9.5dvh),72px)}
+}
+@media (orientation:portrait){html.ipad #lesson.on{justify-content:space-evenly}}
+/* --- D. Cài đặt (iPad): mọi tab vừa khung --- */
+@media (orientation:landscape) and (min-width:900px){
+  html.ipad #settings #tab-ver:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-content:start;overflow-y:auto}
+  html.ipad #settings #tab-ver .aprs{max-width:84px}
+  html.ipad #settings #tab-ver>.row{min-height:46px;padding:8px 0;font-size:19px;flex:none}
+  html.ipad #settings .tabs .pill{padding:12px 8px}
+}
+html.ipad #settings #tab-par{display:flex}
+html.ipad #settings #tab-par[style*="none"]{display:none}
+html.ipad #settings #parBody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html.ipad #settings #parBody .pgate{margin:auto;width:min(420px,100%)}
+html.ipad #settings #parBody .pgate .big{margin-top:6px}
+.pchart{max-height:min(170px,22dvh)}
+.prows{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+@media (min-width:700px){.prows{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{margin:5px 0}}
 </style>
 </head>
 <body>
@@ -1949,7 +1999,7 @@ html.ipad #parkSetupScr .rgrid .rc:not(.auto) .rn.sm{--fs:22px}
       <div class="rcw">
         <div class="rcw-c"><div class="rcw-l">Chọn tay đua lái xe</div><div class="rchars" id="raceChars"></div></div>
         <div class="rcw-c"><div class="rcw-l">Chọn xe</div><div class="rchars rcars" id="raceCars"></div></div>
-        <div class="rcw-c rcw-n"><div class="rcw-l">Chọn số xe</div><div class="rnums" id="raceNums"></div></div>
+        <div class="rcw-c rcw-n"><div class="rcw-l">Chọn số xe (1–99)</div><div class="rnums" id="raceNums"></div></div>
       </div>
     </div>
 
@@ -2290,7 +2340,7 @@ html.ipad #parkSetupScr .rgrid .rc:not(.auto) .rn.sm{--fs:22px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.17.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.17.2'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -4819,8 +4869,8 @@ const RACE_CARS = [
   { k: 'gold', n: 'Xe vàng', shape: 'classic', c1: '#ffd84a', c2: '#c98a00' },
   { k: 'candy', n: 'Xe kẹo', shape: 'sport', c1: '#ff8fd0', c2: '#d23fa0' }
 ];
-const RACE_NUMS = ['1','2','3','5','7','8','9','10','23','44','77','88','95','99'];
-const raceNum = () => RACE_NUMS.includes(S.raceNum) ? S.raceNum : '95';
+const RACE_NUMS = ['1','7','23','44','77','99'];
+const raceNum = () => /^[1-9][0-9]?$/.test(String(S.raceNum)) ? String(S.raceNum) : '95';
 const raceCarModel = () => RACE_CARS.find(m => m.k === (S.raceCar || 'classic')) || RACE_CARS[0];
 function raceCarSVG(ch, num, model, uid) {
   const m = model || RACE_CARS[0], c1 = m.c1 || ch.c1, c2 = m.c2 || ch.c2, u = uid || '';
@@ -4854,13 +4904,30 @@ function renderRaceCars() {
   el.innerHTML = RACE_CARS.map((m, i) => `<button type="button" class="rchar rcar ${m.k === cur ? 'sel' : ''}" data-rcar="${m.k}">${raceCarSVG(ch, raceNum(), m, 'p' + i)}<span>${m.n}</span></button>`).join('');
 }
 function renderRaceNums() {
-  const el = $('raceNums'); if (!el) return; const cur = raceNum();
-  el.innerHTML = RACE_NUMS.map(n => `<button type="button" class="rnum ${n === cur ? 'sel' : ''}" data-rnum="${n}">${n}</button>`).join('');
+  const el = $('raceNums'); if (!el) return; const cur = raceNum(), custom = !RACE_NUMS.includes(cur);
+  el.innerHTML = RACE_NUMS.map(n => `<button type="button" class="rnum ${n === cur ? 'sel' : ''}" data-rnum="${n}">${n}</button>`).join('')
+    + `<input id="raceNumIn" class="rnum rnum-in ${custom ? 'sel' : ''}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" placeholder="Nhập số" aria-label="Nhập số xe từ 1 đến 99" value="${custom ? cur : ''}">`;
 }
 $('raceNums').onclick = e => {
   const b = e.target.closest('[data-rnum]'); if (!b) return;
   S.raceNum = b.dataset.rnum; save(); renderRaceNums(); renderRaceCars(); sfx('ok');
 };
+$('raceNums').addEventListener('input', e => {
+  const inp = e.target.closest('#raceNumIn'); if (!inp) return;
+  let v = inp.value.replace(/[^0-9]/g, '').slice(0, 2); if (v !== inp.value) inp.value = v;
+  const n = parseInt(v, 10);
+  if (!(n >= 1 && n <= 99)) return;
+  S.raceNum = String(n); save();
+  document.querySelectorAll('#raceNums .rnum[data-rnum]').forEach(b => b.classList.toggle('sel', b.dataset.rnum === S.raceNum));
+  inp.classList.toggle('sel', !RACE_NUMS.includes(S.raceNum));
+  renderRaceCars();
+});
+$('raceNums').addEventListener('focusin', e => { if (e.target.id === 'raceNumIn') { const t = e.target; setTimeout(() => { try { t.select(); t.setSelectionRange(0, 99); } catch (_) {} }, 0); } });
+$('raceNums').addEventListener('keydown', e => { if (e.target.id === 'raceNumIn' && e.key === 'Enter') e.target.blur(); });
+$('raceNums').addEventListener('focusout', e => {
+  if (e.target.id !== 'raceNumIn') return;
+  const cur = raceNum(); e.target.value = RACE_NUMS.includes(cur) ? '' : cur;
+});
 $('raceCars').onclick = e => {
   const b = e.target.closest('[data-rcar]'); if (!b) return;
   S.raceCar = b.dataset.rcar; save(); renderRaceCars(); sfx('ok');
@@ -6248,7 +6315,7 @@ function buildParent(){
   const weak=tn.filter(x=>x.p<60).slice(0,3).map(x=>x.t.n);
   b.innerHTML=`<div class="pcards"><div><b>${days[6].m}</b><span>phút hôm nay</span></div><div><b>${week}</b><span>phút 7 ngày</span></div><div><b>${streakInfo()}</b><span>ngày liên tiếp</span></div><div><b>${S.wrong.length}</b><span>câu cần ôn</span></div></div>
    <div class="ptit">Thời gian học 7 ngày (phút)</div><svg viewBox="0 0 330 136" class="pchart">${bars}</svg>
-   <div class="ptit">Kết quả theo bài</div>${tn.length?tn.map(x=>`<div class="prow"><span class="pn">${x.t.n}</span><div class="pbar"><i style="width:${x.p}%;background:${x.p>=85?'#34c759':x.p>=60?'#ff9f14':'#ef4a6b'}"></i></div><b>${x.p}%</b></div>`).join(''):'<div class="duetxt sm">Chưa đủ dữ liệu. Bé làm thêm vài câu nhé.</div>'}
+   <div class="ptit">Kết quả theo bài</div>${tn.length?'<div class="prows">'+tn.map(x=>`<div class="prow"><span class="pn">${x.t.n}</span><div class="pbar"><i style="width:${x.p}%;background:${x.p>=85?'#34c759':x.p>=60?'#ff9f14':'#ef4a6b'}"></i></div><b>${x.p}%</b></div>`).join('')+'</div>':'<div class="duetxt sm">Chưa đủ dữ liệu. Bé làm thêm vài câu nhé.</div>'}
    ${weak.length?`<div class="pweak">Cần luyện thêm: ${weak.join(', ')}</div>`:tn.length?'<div class="pweak ok">Bé đang làm tốt ở mọi bài đã học.</div>':''}`;
 }
 
