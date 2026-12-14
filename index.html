@@ -440,16 +440,10 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.28)}}
 .shake{animation:shk2 .4s}@keyframes shk2{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
 #play.nomg #scene{display:none}
-.boss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#bfe6ff,#eaf7ff 70%,#cdeec8);border-radius:inherit}
-.bname{font-weight:900;font-size:18px;color:#1f2b52}
-.bhp{width:70%;height:16px;border-radius:99px;background:#fff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow:hidden}
-.bhp i{display:block;height:100%;width:100%;background:linear-gradient(#7be07b,#2fb766);border-radius:99px;transition:width .45s}.bhp i.low{background:linear-gradient(#ff8fa3,#ef4a6b)}
-.bchar{width:min(210px,52%)}.bchar svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
-.bchar{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
-.bchar.hurt{animation:hurt .5s}@keyframes hurt{20%{transform:translateX(-14px) rotate(-6deg);filter:brightness(1.8)}50%{transform:translateX(12px) rotate(5deg)}}
-.bchar.taunt{animation:taunt .5s}@keyframes taunt{40%{transform:scale(1.12) rotate(3deg)}}
-.bchar.dead{animation:dead .9s forwards}@keyframes dead{to{transform:scale(0) rotate(540deg);opacity:0}}
-.bfx{position:absolute;inset:0;pointer-events:none}.bfx b{position:absolute;top:44%;font-size:32px;color:#ef4a6b;font-weight:900;animation:dmg .9s forwards;text-shadow:0 2px 0 #fff}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes hurt{20%{transform:translateX(-14px) rotate(-6deg);filter:brightness(1.8)}50%{transform:translateX(12px) rotate(5deg)}}
+@keyframes taunt{40%{transform:scale(1.12) rotate(3deg)}}
+@keyframes dead{to{transform:scale(0) rotate(540deg);opacity:0}}
 @keyframes dmg{to{transform:translateY(-70px);opacity:0}}
 .mascot{display:flex;align-items:center;gap:12px;margin:10px 0 8px;background:var(--glass);border:var(--gb);box-shadow:var(--gs);border-radius:24px;padding:8px 16px 8px 10px;cursor:pointer;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .mimg{width:62px;flex:none}.mimg svg,.mimg img{width:100%;height:auto;display:block}
@@ -1859,9 +1853,6 @@ html.ipad #lesson.on>#subWrap h2{margin:0 4px 6px}
 @media (orientation:portrait){html.ipad #lesson.on{justify-content:space-evenly}}
 /* --- D. Cài đặt (iPad): mọi tab vừa khung --- */
 @media (orientation:landscape) and (min-width:900px){
-  html.ipad #settings #tab-ver:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-content:start;overflow-y:auto}
-  html.ipad #settings #tab-ver .aprs{max-width:84px}
-  html.ipad #settings #tab-ver>.row{min-height:46px;padding:8px 0;font-size:19px;flex:none}
   html.ipad #settings .tabs .pill{padding:12px 8px}
 }
 html.ipad #settings #tab-par{display:flex}
@@ -1912,15 +1903,9 @@ html:not(.ipad) #settings #vChk{margin-top:8px;padding:10px;font-size:16px}
 html:not(.ipad) #settings .vnote{font-size:13px}
 @media (orientation:landscape) and (max-height:560px){
   html:not(.ipad) #settings .top h2{font-size:18px}
-  html:not(.ipad) #settings #tab-snd:not([style*="none"]),html:not(.ipad) #settings #tab-voi:not([style*="none"]),html:not(.ipad) #settings #tab-ver:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-content:start}
+  html:not(.ipad) #settings #tab-snd:not([style*="none"]),html:not(.ipad) #settings #tab-voi:not([style*="none"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-content:start}
   html:not(.ipad) #settings #vNoteRow,html:not(.ipad) #settings .vst{grid-column:1/-1}
   html:not(.ipad) #settings .aprs{max-width:40px}
-  html:not(.ipad) #settings #tab-ver>:nth-child(1){grid-column:1;grid-row:1}
-  html:not(.ipad) #settings #tab-ver>:nth-child(2){grid-column:1;grid-row:2}
-  html:not(.ipad) #settings #tab-ver>:nth-child(3){grid-column:2;grid-row:1}
-  html:not(.ipad) #settings #tab-ver>:nth-child(4){grid-column:2;grid-row:2}
-  html:not(.ipad) #settings #tab-ver>:nth-child(n+5){grid-column:1/-1}
-  html:not(.ipad) #settings #tab-ver>.row{padding:3px 0;font-size:13px}
   /* giọng đọc: mỗi hàng một dòng gọn */
   html:not(.ipad) #settings #tab-voi>.vst{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px}
   html:not(.ipad) #settings .vst .rtx{flex:none;font-size:13px}
@@ -1931,12 +1916,6 @@ html:not(.ipad) #settings .vnote{font-size:13px}
   html:not(.ipad) #settings .vnote{font-size:11px}
   html:not(.ipad) #settings #tab-voi>.row:last-child{grid-column:1/-1}
   /* hệ thống */
-  html:not(.ipad) #settings #tab-ver{grid-auto-rows:max-content;grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:12px!important}
-  html:not(.ipad) #settings #tab-ver>:nth-child(1),html:not(.ipad) #settings #tab-ver>:nth-child(2){grid-column:1/4}
-  html:not(.ipad) #settings #tab-ver>:nth-child(3),html:not(.ipad) #settings #tab-ver>:nth-child(4){grid-column:4/-1}
-  html:not(.ipad) #settings #tab-ver>:nth-child(5){display:none}
-  html:not(.ipad) #settings #tab-ver>.row{grid-column:span 2;height:auto;flex-direction:column;line-height:1.25;gap:0;border:0;font-size:12px;text-align:center}
-  html:not(.ipad) #settings #tab-ver>.vstat{grid-column:1/-1;padding:0;font-size:12px}
   html:not(.ipad) #settings .apr{gap:6px}
   html:not(.ipad) #settings #vChk{margin-top:6px;padding:8px}
 }
@@ -1978,6 +1957,232 @@ html:not(.ipad) #settings .vnote{font-size:13px}
   html:not(.ipad) #raceScr .opt{padding:8px 4px;font-size:clamp(22px,8dvh,34px)}
   html:not(.ipad) #raceScr .opts.txt .opt{font-size:14px}
 }
+/* ===== v3.18.0: minigame Đấu Boss ===== */
+.park-games{grid-auto-flow:row}
+@media (orientation:landscape) and (min-width:640px){#parkScr .park-games{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #parkScr .pg-card{padding:8px 10px}html:not(.ipad) #parkScr .pg-desc{display:none}}
+.tpop-grid .card:not(.sel),#raceTopics.multi .card:not(.sel){opacity:.65}
+#raceTopics.multi .card.sel::after,.tpop-grid.multi .card.sel::after{content:"✓";font-weight:900;color:var(--blue);line-height:1}
+#bossScr.on{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:10px;padding:10px;max-width:1200px;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden}
+html.ipad #bossScr.on{height:100%!important;padding:6px 20px;overflow:hidden}
+@media (orientation:landscape){#bossScr.on{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}}
+.ba{position:relative;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;padding:8px 10px;gap:4px;background:radial-gradient(70% 45% at 50% 88%,var(--glow),transparent 70%),linear-gradient(#111943,#2b2b78 60%,#4b3a93);color:#fff;font-weight:900}
+.ba-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ba-hp{height:14px;border-radius:99px;background:#0006;border:2px solid #fff6;overflow:hidden;flex:none}
+.ba-hp i{display:block;height:100%;background:linear-gradient(#ff9a7a,#e8264a);transition:width .5s}
+.ba-info{display:flex;justify-content:space-between;font-size:13px}
+.ba-stage{flex:1;min-height:0;position:relative}
+.ba-stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bz-idle{animation:bzIdle 2.6s ease-in-out infinite;transform-origin:120px 190px}
+@keyframes bzIdle{50%{transform:translateY(-8px) scale(1.02,.98)}}
+.hit .bz-body{animation:bzHit .55s;transform-origin:120px 130px}
+@keyframes bzHit{15%{transform:translateX(16px) rotate(7deg) scale(.93);filter:brightness(2.2)}35%{transform:translateX(-12px) rotate(-5deg)}55%{transform:translateX(7px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}}
+.atk .bz-body{animation:bzAtk .6s;transform-origin:120px 190px}
+@keyframes bzAtk{45%{transform:translateY(18px) scale(1.16)}}
+.dead .bz-body{animation:bzDie 1.4s forwards;transform-origin:120px 130px}
+@keyframes bzDie{40%{transform:rotate(-12deg) scale(1.1);filter:brightness(2.5)}100%{transform:translateY(90px) rotate(60deg) scale(.15);opacity:0}}
+.bfx{position:absolute;pointer-events:none;left:50%;top:45%;z-index:3}
+.borb{width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(#fff,#ffe14d 45%,#ff8a1f);box-shadow:0 0 22px 8px #ffb21f;animation:borb .28s ease-in forwards}
+@keyframes borb{from{transform:translate(-90px,160px) scale(.5)}}
+.bnum{font-size:38px;color:#ffe14d;-webkit-text-stroke:2px #a32600;white-space:nowrap;transform:translate(-50%,-50%);animation:bnum .9s forwards}
+@keyframes bnum{20%{transform:translate(-50%,-90%) scale(1.35)}100%{transform:translate(-50%,-220%);opacity:0}}
+.bspk{width:11px;height:11px;border-radius:3px;background:#ffe14d;animation:bspk .6s ease-out forwards}
+@keyframes bspk{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(0)}}
+#bossScr .right{min-height:0;margin:0;padding:10px;gap:8px;overflow-y:auto;justify-content:flex-start}
+#bossScr .q{min-height:0;padding:6px 8px;gap:4px}
+#bossScr .q .s{font-size:clamp(14px,2.6dvh,26px)}
+#bossScr .q .t{font-size:clamp(28px,7dvh,72px)}
+#bossScr .q .em{font-size:clamp(20px,4.5dvh,48px);line-height:1.15}
+#bossScr .opts{margin:0;gap:8px;flex:none}
+#bossScr .opt{padding:clamp(8px,2.6dvh,30px) 4px;font-size:clamp(24px,5.5dvh,56px)}
+#bossScr .opts.txt .opt{font-size:clamp(14px,2.6dvh,24px)}
+.bend{position:absolute;inset:0;z-index:4;background:#0b1030dd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.bend b{font-size:26px}.bend .big{width:auto;margin:4px;padding:10px 24px;font-size:17px}
+.e1,.e2,.mw,.dz{display:none}
+.bzcapy .e-shut,.bzcapy .e-joy,.bzcapy .m-o,.bzcapy .zz,.bzcapy .hearts{display:none}
+.bzcapy .rm-eye,.bzcapy .rm-mouth{transform-box:fill-box;transform-origin:50% 50%}
+.bzcapy .rm-eye{animation:blink 3.4s infinite}
+.bzcapy .rm-mouth{animation:talk 1.8s ease-in-out infinite}
+.hit .bzcapy .e-open,.hit .bzcapy .rm-mouth,.dead .bzcapy .e-open,.dead .bzcapy .rm-mouth{display:none}
+.ba-stage>svg{filter:drop-shadow(0 10px 12px #0008)}
+.e0,.mo{transform-box:fill-box;transform-origin:50% 50%}
+.e0{animation:blink 3.4s infinite}
+.mo{animation:talk 1.8s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.45)}50%{transform:scaleY(1.12)}70%{transform:scaleY(.6)}}
+.hit .e0,.hit .mo,.dead .e0,.dead .mo{display:none}
+.hit .e1,.hit .mw,.dead .mw,.dead .e2{display:inline}
+.dead .dz{display:inline;animation:spin 1.2s linear infinite;transform-origin:120px 40px}
+.dead .bz-body{animation:bzDizzy 3s forwards;transform-origin:120px 190px}
+@keyframes bzDizzy{12%,36%,60%{transform:rotate(-13deg)}24%,48%{transform:rotate(13deg)}72%{transform:rotate(8deg);opacity:1}100%{transform:translateY(60px) rotate(75deg) scale(.5);opacity:0}}
+.screen .q.fit{justify-content:safe center}
+.q.fit>*{flex-shrink:0;max-width:100%}
+.q .em,.q .t,.q .s{overflow-wrap:anywhere}
+#bossScr .q{flex:1 1 0;min-height:110px}
+@media (orientation:landscape) and (max-height:560px){.screen .q.fit{padding-top:4px;padding-bottom:4px;gap:2px}.screen .q.fit .spk{width:30px;height:30px;margin-top:0}}
+@media (orientation:portrait){#bossScr.on{grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}}
+/* ===== PC / màn hình lớn 16:9: phóng cả giao diện bằng zoom (chữ và SVG được vẽ lại, không kéo giãn) ===== */
+html.pc .screen.on{zoom:var(--z);width:100%;max-width:1220px;margin-inline:auto;box-sizing:border-box}
+html.pc #home.on{zoom:calc(var(--z) * .84)}
+html.pc #settings.on{height:auto!important;justify-content:flex-start;padding-top:24px}
+html.pc #settings.on>.panel{overflow:visible;max-height:none;flex:none}
+html.pc #play.on,html.pc #bossScr.on,html.pc #raceScr.on,html.pc #cookScr.on{height:var(--pch)!important;min-height:0!important}
+html.pc #parkSetupScr.on{height:var(--pch)!important;min-height:0!important;overflow-y:auto}
+html.pc #lesson.on,html.pc #parkScr.on,html.pc #settings.on{display:flex;flex-direction:column;justify-content:safe center;min-height:var(--pch)!important}
+html.pc #lesson.on>*,html.pc #parkScr.on>*,html.pc #settings.on>*{flex-shrink:0}
+html.pc #parkScr .pg-card{min-height:380px;justify-content:center}
+html.pc #parkScr .pg-art svg{width:150px;height:130px}
+html.pc #parkSetupScr #raceTopics{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:1fr}
+html.pc .mbox,html.pc .tpop-box{zoom:var(--z)}
+html.pc .ba-stage>svg{filter:none}
+html.pc body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+/* ===== Cấp đồ hoạ: yếu / thường / 2K / 4K ===== */
+html.g-low *,html.g-low *::before,html.g-low *::after,html.g-std *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.g-low .ba-stage>svg,html.g-std .ba-stage>svg{filter:none}
+html.g-low .bz-idle,html.g-low .e0,html.g-low .mo,html.g-low .rm-eye,html.g-low .rm-mouth,html.g-low #play .left svg *,html.g-low .dead .dz{animation:none!important}
+html.g-low .bspk{display:none}
+html.g-2k svg,html.g-4k svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+html.g-4k .ba-hp i{box-shadow:0 0 14px #ff6b81}
+html.g-4k .borb{box-shadow:0 0 36px 16px #ffb21f}
+html.g-4k .bnum{text-shadow:0 0 18px #ffb21f}
+html.g-4k .bspk{box-shadow:0 0 10px 3px #ffd23a}
+.screen .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.screen .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.screen .opts .opt{min-width:0;overflow:hidden}
+.screen .q{min-height:0}
+.screen .q .t.long{font-size:clamp(18px,3.4dvh,34px)!important;line-height:1.35;white-space:normal}
+#raceScr .right,#cookScr .right{min-width:0;min-height:0}
+#raceScr .q,#cookScr .q{flex:1 1 0;overflow:hidden}
+#raceScr .opts,#cookScr .opts{flex:none}
+#raceScr .opt,#cookScr .opt{max-height:18dvh;min-height:52px}
+@media (orientation:portrait){#raceScr .q,#cookScr .q{flex:1 0 auto;height:auto!important;min-height:180px!important;overflow:visible}#raceScr .right,#cookScr .right{flex:1 0 auto;height:auto}#raceScr .q .t.long,#cookScr .q .t.long{font-size:clamp(17px,2.4dvh,34px)!important}}
+@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #cookScr .opt{padding:8px 4px;max-height:64px}html:not(.ipad) #cookScr .q{min-height:150px!important}}
+/* ===== 3.26: cài đặt hệ thống gọn, ưu tiên hình ===== */
+#settings#settings #vChk{margin-top:8px;padding:9px;font-size:15px;max-width:360px;margin-inline:auto}
+
+/* ===== Công viên, màn ngang: chỉ hình, tên, nút; thẳng hàng ===== */
+@media (orientation:landscape){
+#parkScr#parkScr .panel>div:first-child,#parkScr#parkScr .pg-desc,#parkScr#parkScr .pg-tag{display:none!important}
+#parkScr#parkScr .pg-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:14px 8px!important;min-height:0}
+#parkScr#parkScr .pg-art{height:clamp(96px,34dvh,190px)!important;width:100%!important;display:flex;align-items:center;justify-content:center;flex:none;margin:0}
+#parkScr#parkScr .pg-art svg{width:100%!important;height:100%!important;max-width:190px}
+#parkScr#parkScr .pg-title{height:2.5em;display:flex;align-items:center;justify-content:center;margin:0;font-size:17px;line-height:1.2;text-align:center}
+#parkScr#parkScr .pg-go{margin:0!important}
+}
+
+/* ===== Chọn phạm vi ===== */
+#lesson#lesson .rc.auto,#lesson#lesson .rc.custom{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px;gap:2px;min-height:64px}
+#lesson .rc.custom .rn{font-size:20px}#lesson .rc.custom .rl{font-size:12px}
+#lesson .rc.auto .rn.sm{justify-self:center}
+/* điện thoại dọc: 2 nút một hàng, to và cân */
+@media (orientation:portrait) and (max-width:520px){
+html:not(.ipad) #lesson.on{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow-y:auto;padding-bottom:10px}
+html:not(.ipad) #lesson.on>*{flex:none}
+html:not(.ipad) #lesson#lesson .rgrid{flex:1 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(118px,1fr);gap:10px}
+html:not(.ipad) #lesson#lesson .rc.auto,html:not(.ipad) #lesson#lesson .rc.custom{grid-column:span 1}
+html:not(.ipad) #lesson .rc .rn{font-size:40px}
+html:not(.ipad) #lesson .rc .rn.sm,html:not(.ipad) #lesson .rc.custom .rn{font-size:20px}
+html:not(.ipad) #lesson#lesson .big{padding:18px;font-size:23px}
+html:not(.ipad) #lesson .lmodes{gap:10px;margin-top:10px}
+html:not(.ipad) #lesson#lesson .lm{min-height:92px;font-size:15px}
+html:not(.ipad) #lesson#lesson .lm svg{width:32px;height:32px}
+}
+/* iPad dọc: nút phạm vi ngắn lại, các nút khác to hơn */
+@media (orientation:portrait){
+html.ipad #lesson#lesson.on{display:flex;flex-direction:column;justify-content:center;gap:16px}
+html.ipad #lesson.on>*{flex:none!important;margin-top:0!important;margin-bottom:0!important}
+html.ipad #lesson#lesson .rgrid{flex:none!important;height:auto!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:14px}
+html.ipad #lesson#lesson .rc{height:auto!important;min-height:0}
+html.ipad #lesson#lesson .rc:not(.auto):not(.custom){aspect-ratio:1/1.05}
+html.ipad #lesson#lesson .rc.auto,html.ipad #lesson#lesson .rc.custom{min-height:130px}
+html.ipad #lesson .rc.auto .rl,html.ipad #lesson .rc.custom .rl{font-size:18px}
+html.ipad #lesson .rc.auto .rn.sm,html.ipad #lesson .rc.custom .rn{font-size:30px}
+html.ipad #lesson .rc.auto .rb{font-size:14px}
+html.ipad #lesson#lesson .big{padding:34px;font-size:32px}
+html.ipad #lesson#lesson .lm{min-height:170px;font-size:22px}
+html.ipad #lesson#lesson .lm svg{width:52px;height:52px}
+}
+#lesson#lesson .rc.custom .rl{display:block!important}
+#lesson#lesson .rc{justify-content:center}
+@media (orientation:landscape) and (max-height:560px){
+#lesson#lesson .rc.auto,#lesson#lesson .rc.custom{min-height:0;padding:3px 8px}
+#lesson#lesson .rc.auto .rb{display:none}
+#lesson#lesson .big{padding:9px}
+#lesson#lesson .lm{padding:5px;min-height:0;flex-direction:row;justify-content:center}
+}
+.crin{width:100%;box-sizing:border-box;font:900 40px inherit;font-family:inherit;text-align:center;padding:8px;border-radius:16px;border:3px solid var(--blue);background:var(--card);color:var(--ink)}
+.crq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+/* ===== Cài đặt > Hệ thống: thẻ kính mờ kiểu iOS ===== */
+#settings#settings>#tab-ver{background:none;border:0;box-shadow:none;padding:0;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none}
+#settings#settings>#tab-ver:not([style*="none"]){display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+.sg{min-width:0}
+.sg h4{margin:0 0 5px 14px;font-size:12px;font-weight:800;opacity:.55;text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.sc{background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(120,140,200,.18),0 6px 18px rgba(40,60,120,.07);padding:8px;overflow:hidden}
+#themeChips.apr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0;border:0}
+#themeChips .aprt{gap:4px}#themeChips .aprs{max-width:44px;border-radius:10px}#themeChips .aprl{font-size:13px}
+#themeChips .aprc{display:none}
+.seg#sizeChips,.seg#gfxBox{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;margin:0;border:0;background:rgba(118,128,160,.14);border-radius:16px}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:7px 2px;border:0;border-radius:13px;background:none;color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;width:auto}
+.seg svg{width:24px;height:24px;flex:none}
+.seg#sizeChips button{flex-direction:row;gap:8px;font-size:14px}
+.seg button.sel{background:var(--card);box-shadow:0 2px 8px rgba(30,42,82,.18);color:var(--blue)}
+.seg#gfxBox b,.seg#gfxBox small{display:none}
+#tab-ver .sc.list{padding:0 12px}
+#tab-ver .sc.list .row{display:flex;align-items:center;gap:10px;padding:8px 0;min-height:0;font-size:14px;border-bottom:1px solid rgba(100,120,170,.14)}
+#tab-ver .sc.list .row span:not(.si){flex:1;text-align:left}
+#tab-ver .sc.list .row b{font-size:13px;opacity:.6;text-align:right;min-width:0}
+.si{width:28px;height:28px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff}
+.si svg{width:18px;height:18px}
+#tab-ver .vstat{padding:6px 0;font-size:12px;text-align:center}
+#settings#settings #vChk{flex:none;margin:10px auto 0;padding:11px;font-size:16px;width:100%;max-width:520px;border-radius:99px}
+@media (orientation:landscape) and (max-height:560px){
+#settings#settings>#tab-ver:not([style*="none"]){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+#themeChips .aprs{max-width:26px}#themeChips .aprc{display:none}
+#settings#settings .tabs{margin:2px 0}#settings#settings #vChk{margin-top:0;padding:5px}#settings#settings.on{padding-top:3px;padding-bottom:3px}#tab-ver .vstat:empty{display:none}
+.sg h4{margin-bottom:2px;font-size:10px}.sc{padding:4px;border-radius:16px}
+.seg button{padding:3px 2px}.seg svg{width:20px;height:20px}
+#tab-ver .sc.list .row{padding:3px 0;font-size:12px}.si{width:22px;height:22px;border-radius:6px}.si svg{width:14px;height:14px}
+#tab-ver .vstat{padding:2px 0;font-size:11px}
+#settings#settings #vChk{margin-top:6px;padding:7px;font-size:14px}
+}
+html.ipad #settings#settings>#tab-ver{gap:18px}
+html.ipad .sg h4{font-size:15px}html.ipad .seg button{font-size:16px;padding:14px 4px}html.ipad .seg svg{width:32px;height:32px}
+html.ipad #themeChips .aprs{max-width:76px}html.ipad #themeChips .aprl{font-size:17px}
+html.ipad #tab-ver .sc.list .row{padding:14px 0;font-size:17px}html.ipad #tab-ver .sc.list .row b{font-size:16px}
+/* ===== Khung công viên ở trang chủ ===== */
+#parkBtn.pbanner{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;text-align:left}
+#parkBtn.pbanner svg{width:88px;height:58px;flex:none;stroke-linecap:round}
+#parkBtn.pbanner b{font-size:clamp(17px,4.6vw,24px);font-weight:900;color:var(--ink)}
+/* ===== Công viên, màn dọc: chỉ hình, tên, nút chọn chơi ===== */
+@media (orientation:portrait){
+#parkScr#parkScr .panel>div:first-child,#parkScr#parkScr .pg-desc,#parkScr#parkScr .pg-tag{display:none!important}
+#parkScr#parkScr .pg-card{display:grid!important;grid-template-columns:42% minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-content:center;align-items:center;justify-items:center;column-gap:8px!important;row-gap:10px!important;padding:12px!important;min-height:clamp(124px,17dvh,220px)!important}
+#parkScr#parkScr .pg-art{grid-column:1;grid-row:1/3;width:100%!important;height:clamp(84px,12dvh,170px)!important;display:flex;align-items:center;justify-content:center;margin:0}
+#parkScr#parkScr .pg-art svg{width:100%!important;height:100%!important}
+#parkScr#parkScr .pg-title{grid-column:2;grid-row:1;align-self:end;margin:0;text-align:center;font-size:clamp(18px,5vw,30px);line-height:1.2}
+#parkScr#parkScr .pg-go{grid-column:2;grid-row:2;align-self:start;margin:0!important}
+html.ipad #parkScr#parkScr .pg-title{font-size:32px}
+html.ipad #parkScr#parkScr .pg-go{font-size:22px;padding:12px 28px}
+}
+/* ===== Công viên: 4 hình trò chơi cùng nhịp hoạt ảnh ===== */
+#parkScr .pg-art svg{overflow:visible}
+.an-bob{animation:anBob 2.6s ease-in-out infinite}
+.an-wheel,.an-star,.an-cherry,.an-wave{transform-box:fill-box;transform-origin:50% 50%}
+.an-wheel{animation:spin .9s linear infinite}
+.an-star{animation:anStar 1.3s ease-in-out infinite}
+.an-cherry{animation:anCherry 1.3s ease-in-out infinite}
+#parkScr .an-wave.bot-arm{transform-origin:50% 15%;animation:anWave 1.3s ease-in-out infinite}
+.an-line{stroke-dasharray:10 8;animation:anLine .5s linear infinite}
+@keyframes anBob{50%{transform:translateY(-4px)}}
+@keyframes anStar{50%{transform:scale(1.35) rotate(18deg);opacity:.75}}
+@keyframes anCherry{50%{transform:translateY(-4px) rotate(10deg)}}
+@keyframes anWave{50%{transform:rotate(16deg)}}
+@keyframes anLine{to{stroke-dashoffset:-18}}
+html.g-low #parkScr .pg-art *{animation:none!important}
+/* Chọn bài học: khoảng cách trên và dưới nút Bắt đầu bằng nhau */
+#lesson#lesson .rgrid{margin-bottom:0}
+html:not(.ipad) #lesson#lesson #start{margin:12px 0 0}
+html:not(.ipad) #lesson#lesson .lmodes{margin-top:12px}
+@media (orientation:landscape) and (max-height:560px){html:not(.ipad) #lesson#lesson #start{margin-top:8px}html:not(.ipad) #lesson#lesson .lmodes{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -1991,7 +2196,7 @@ html:not(.ipad) #settings .vnote{font-size:13px}
     
   </div>
   <div class="mascot" id="mascot"><div class="mimg" id="mimg"></div><div class="mbub" id="mbub"></div></div>
-  <div class="qrow"><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
+  <div class="qrow"><button class="qb pbanner" id="parkBtn" aria-label="Công viên trò chơi"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M4 72h112" stroke="#9fd6b4" stroke-width="5" stroke-linecap="round"/><g stroke="#8b5cf2" stroke-width="3" fill="none"><circle cx="40" cy="34" r="27"/><path d="M40 7v54M13 34h54M21 15l38 38M59 15L21 53"/></g><path d="M40 34L26 72M40 34l14 38" stroke="#5c35b8" stroke-width="4" stroke-linecap="round"/><g stroke="#fff" stroke-width="2"><circle cx="40" cy="7" r="6" fill="#ff6f8f"/><circle cx="67" cy="34" r="6" fill="#ffc21a"/><circle cx="40" cy="61" r="6" fill="#4a9bff"/><circle cx="13" cy="34" r="6" fill="#35c77f"/><circle cx="40" cy="34" r="6" fill="#ff8a3d"/></g><path d="M70 72V46l20-16 20 16v26z" fill="#ff7a6b"/><path d="M66 48l24-20 24 20" stroke="#d94a4a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 72V60a8 8 0 0 1 16 0v12z" fill="#fff3d6"/><path d="M90 28V10l16 6-16 6" fill="#ffc21a" stroke="#c98600" stroke-width="2" stroke-linejoin="round"/></svg><b>CÔNG VIÊN TRÒ CHƠI</b></button></div>
   <button class="big alt" id="dueBtn" style="display:none"></button>
   <h2>Chọn bài học</h2>
   <div class="grid g4" id="topics"></div>
@@ -2368,15 +2573,7 @@ html:not(.ipad) #settings .vnote{font-size:13px}
     <div class="row"><span class="rtx">Nghe thử giọng</span><button class="pill" id="vTest">Nghe thử</button></div>
   </div>
   <div class="panel" id="tab-par" style="display:none"><div id="parBody"></div></div>
-  <div class="panel" id="tab-ver" style="display:none">
-    <div class="aprh">Giao diện</div><div class="apr" id="themeChips"></div>
-    <div class="aprh">Cỡ chữ</div><div class="apr two" id="sizeChips"></div>
-    <div class="aprh">Ứng dụng</div>
-    <div class="row"><span>Phiên bản</span><b id="vCur"></b></div>
-    <div class="row"><span>Chạy ngoại tuyến</span><b id="vOff"></b></div>
-    <div class="row"><span>Kiểm tra lần cuối</span><b id="vLast">—</b></div>
-    <div class="vstat" id="vStat"></div>
-  </div>
+  <div class="" id="tab-ver" style="display:none"><div class="sg"><h4>Giao diện</h4><div class="sc "><div class="apr" id="themeChips"></div></div></div><div class="sg"><h4>Cỡ chữ</h4><div class="sc "><div class="seg" id="sizeChips"></div></div></div><div class="sg"><h4>Đồ hoạ</h4><div class="sc "><div id="gfxBox" class="seg"></div></div></div><div class="sg"><h4>Ứng dụng</h4><div class="sc list"><div class="row"><span class="si" style="background:#8b6cf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"></path></svg></span><span>Phiên bản</span><b id="vCur"></b></div><div class="row"><span class="si" style="background:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a14 14 0 0 1 18 0M6.5 13a9 9 0 0 1 11 0M10 16.500a3.500 3.500 0 0 1 4 0M12 20h.01"></path></svg></span><span>Chạy ngoại tuyến</span><b id="vOff"></b></div><div class="row"><span class="si" style="background:#ff9a2e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"></circle><path d="M12 7v5l3.500 2"></path></svg></span><span>Kiểm tra lần cuối</span><b id="vLast">—</b></div><div class="vstat" id="vStat"></div></div></div></div>
   <button class="big" id="vChk" style="display:none">Kiểm tra cập nhật</button>
 </section>
 
@@ -2446,7 +2643,7 @@ html:not(.ipad) #settings .vnote{font-size:13px}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.25.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.30.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -3430,7 +3627,7 @@ function gHit(ok,q){
   if(!ok){const c=$('canIn');c.classList.remove('wob');void c.getBoundingClientRect();c.classList.add('wob');rbMood('sad',900);return}
   const can=$('can');can.style.transform='translate(-73px,-4px) rotate(-30deg)';
   setTimeout(()=>dropsAt(204,282,8),330);
-  setTimeout(()=>{$('soilWet').style.opacity=.6;gardenPlant(n,1);sparks(215,372-HT[n],7,48,['#fff6a0','#ffffff','#9be8ff']);rbMood(n>=qs.length?'joy':'happy',1400);checkStreak()},720);
+  setTimeout(()=>{if(!$('soilWet'))return;$('soilWet').style.opacity=.6;gardenPlant(n,1);sparks(215,372-HT[n],7,48,['#fff6a0','#ffffff','#9be8ff']);rbMood(n>=qs.length?'joy':'happy',1400);checkStreak()},720);
   setTimeout(()=>{can.style.transform='none'},950);
   setTimeout(()=>{const w=$('soilWet');if(w)w.style.opacity=0},2200);
 }
@@ -3576,7 +3773,7 @@ ${robotG(6,374,.95)}
 function appleHit(ok,q,i){
   if(!ok){if(!q)rbMood('sad',900);return}
   const nd=$('apNode'+i),bx=296+(score%5)*16,by=422-Math.floor((score-1)/5)*10;
-  const addB=()=>$('basketApples').insertAdjacentHTML('beforeend',`<circle class="pop2" cx="${22+(score%5)*16}" cy="${8-Math.floor((score-1)/5)*9}" r="11" fill="url(#gTom)"/>`);
+  const addB=()=>$('basketApples')&&$('basketApples').insertAdjacentHTML('beforeend',`<circle class="pop2" cx="${22+(score%5)*16}" cy="${8-Math.floor((score-1)/5)*9}" r="11" fill="url(#gTom)"/>`);
   if(q){if(nd)nd.remove();addB();return}
   if(nd){nd.style.transform=`translate(${bx}px,${by}px) scale(.7)`;setTimeout(()=>{nd.remove();addB();sparks(bx,by,7,38,['#fff6a0','#ff8f7c','#ffffff']);rbMood(score>=qs.length?'joy':'happy',1200);checkStreak()},650)}
 }
@@ -3701,7 +3898,7 @@ function shootHit(ok,q,i){
   if(!ok){if(!q){const sh=$('shooter');sh.classList.remove('wob');void sh.getBoundingClientRect();sh.classList.add('wob');rbMood('sad',900)}return}
   if(q){if(art)art.innerHTML=shootTargetSVG(T.mode,i,true);if(T.mode!=='hoop'&&nd)nd.style.opacity=0;return}
   const proj=`<g id="proj" transform="translate(235 426)" style="transition:transform .42s ease-out"><circle r="10" fill="#ffd43b" stroke="#fff" stroke-width="3"/></g>`;
-  const fx=$('fx');fx.insertAdjacentHTML('beforeend',proj);
+  const fx=$('fx');if(!fx)return;fx.insertAdjacentHTML('beforeend',proj);
   const pr=$('proj');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pr)pr.style.transform=`translate(${p[0]}px,${p[1]}px)`}));
   setTimeout(()=>{
@@ -3741,13 +3938,12 @@ function begin(){
   idx=0;score=0;res=[];locked=false;duoSc=[0,0];S.game=null;S.last=Date.now();
   $('play').classList.toggle('nomg',mode==='time');
   show('play');
-  if(mode==='boss')bossSetup(100);else if(mode!=='time')setup();
+  if(mode!=='time')setup();
   renderQ();
 }
 function start(){mode='normal';rev=0;tStart=Date.now();autoRange();qs=genQs(10);begin()}
 function startDaily(){mode='daily';rev=0;qs=genMixed(5);begin()}
 function startTime(){mode='time';rev=0;autoRange();qs=genQs(1);tmEnd=Date.now()+60000;begin();stopTimer();tmTimer=setInterval(tmTick,100);tmTick()}
-function startBoss(){mode='boss';rev=0;autoRange();bossK=rnd(0,BOSS.length-1);qs=genQs(10);begin()}
 function startDuo(){mode='duo';rev=0;autoRange();qs=genQs(10);begin()}
 function startReview(list,m){revMode=m||'practice';
   const items=shuffle(list.slice()).slice(0,10);if(!items.length)return;
@@ -3758,8 +3954,7 @@ function resume(){
   const g=S.game;if(!g)return start();
   topic=g.topic;range=g.range;qs=g.qs;idx=g.idx;score=g.score;res=g.res||[];rev=g.rev||0;revMode=g.revMode||'practice';mode=g.mode||'normal';duoSc=g.duoSc||[0,0];bossK=g.bossK||0;locked=false;
   $('play').classList.remove('nomg');show('play');
-  if(mode==='boss')bossSetup(100-score*12.5);
-  else{setup(g.th);let s=0;for(let i=0;i<idx;i++){if(res[i])s++;score=s;hit(res[i],1,i)}score=g.score}
+  {setup(g.th);let s=0;for(let i=0;i<idx;i++){if(res[i])s++;score=s;hit(res[i],1,i)}score=g.score}
   renderQ();
 }
 function tmTick(){
@@ -3771,7 +3966,7 @@ function renderQ(){
   const q=qs[idx],N=NQ();
   if(mode!=='time'){
     $('pg').style.width=(idx/N*100)+'%';
-    const pre=mode==='duo'?`Lượt ${duoN[idx%2]} · `:mode==='daily'?'Thử thách · ':mode==='boss'?'Đấu boss · ':rev?'Ôn lại · ':'';
+    const pre=mode==='duo'?`Lượt ${duoN[idx%2]} · `:mode==='daily'?'Thử thách · ':rev?'Ôn lại · ':'';
     $('qs').textContent=`${pre}Câu ${idx+1}/${N} · ${q.s}`;
     $('qs').style.color=mode==='duo'?(idx%2?'#ee5a8a':'#2f6fe4'):'';
   }
@@ -3811,7 +4006,6 @@ $('opts').onclick=e=>{
       $('sc').textContent=score;bump();showTip(q,0);if(rev&&revMode==='due')bankPass(q);
       feedback(1,OKT[rnd(0,OKT.length-1)]);confetti(b);
       if(mode==='time'){setTimeout(nextQ,350);return}
-      if(mode==='boss'){bossHit(1);if(bossHp<=0){setTimeout(()=>{S.game=null;finish()},WAIT);return}setTimeout(nextQ,WAIT);return}
       hit(1);
       if(T.ms)tapStep(target(idx),nextQ,T.ms);else setTimeout(nextQ,WAIT);
     }else{
@@ -3822,7 +4016,7 @@ $('opts').onclick=e=>{
     b.classList.add('no');shakeQ();
     if(mode==='time'){if(first){res[idx]=false;logAns(q,0);bankAdd(q)}locked=true;feedback(0,'Sai rồi!');setTimeout(nextQ,450);return}
     feedback(0,BADT[rnd(0,BADT.length-1)]);
-    if(first){res[idx]=false;logAns(q,0);showTip(q,1);bankAdd(q,rev&&revMode==='practice');if(mode==='boss')bossHit(0);else hit(0);saveGame()}
+    if(first){res[idx]=false;logAns(q,0);showTip(q,1);bankAdd(q,rev&&revMode==='practice');hit(0);saveGame()}
   }
 };
 function streakInfo(){const d=new Date(),days=S.daily.days;if(!days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -3831,7 +4025,7 @@ function finish(){
   const N=mode==='time'?Math.max(1,res.length):NQ(),today=dkey();
   $('pg').style.width='100%';S.last=Date.now();
   let bonus=0,title,rsT,note=[],giveStk=!rev,st;const r=score/N;st=r>=.9?3:r>=.6?2:1;
-  if(!rev&&(mode==='normal'||mode==='boss'||mode==='duo'||mode==='time')){
+  if(!rev&&(mode==='normal'||mode==='duo'||mode==='time')){
     const k=topic+'-'+range,o=S.stats[k]||{best:0,plays:0};S.stats[k]={best:Math.max(o.best,mode==='time'?Math.min(10,score):score),plays:o.plays+1}}
   if(mode==='normal'&&!rev){
     if(S.auto[topic]){const cur=Math.min(3,S.lev[topic]||0);let nx=cur;if(score>=9)nx=Math.min(3,cur+1);else if(score<=5)nx=Math.max(0,cur-1);S.lev[topic]=nx;
@@ -3844,7 +4038,6 @@ function finish(){
   if(mode==='daily'){S.daily.days[today]={s:score,n:N};const sk=streakInfo();bonus=5+Math.min(sk,7);title='Hoàn thành thử thách!';note.push(`Chuỗi ${sk} ngày liên tiếp`)}
   else if(mode==='time'){const key=topic+'-'+range,best=S.tbest[key]||0;st=score>=12?3:score>=7?2:1;title='Hết giờ!';rsT=`Bé trả lời đúng ${score} câu trong 60 giây`;
     if(score>best){S.tbest[key]=score;note.push(best?`Kỷ lục mới! Trước đó ${best} câu`:'Kỷ lục đầu tiên!')}else note.push(`Kỷ lục của bé: ${best} câu`);giveStk=score>=7}
-  else if(mode==='boss'){const win=bossHp<=0;st=win?3:bossHp<=50?2:1;title=win?'Đã hạ gục '+BOSS[bossK].n+'!':'Boss còn mạnh quá!';rsT=win?`Bé đúng ${score} câu và đánh bại boss`:`Boss còn ${Math.round(bossHp)}% máu, thử lại nhé`;if(win){bonus=10;note.push('Thưởng 10 sao')}giveStk=win}
   else if(mode==='duo'){const a=duoSc[0],b=duoSc[1];st=3;title=a===b?'Hoà nhau!':(a>b?duoN[0]:duoN[1])+' thắng!';rsT=`${duoN[0]} ${a} – ${b} ${duoN[1]}`}
   S.stars+=score+bonus;S.game=null;save();
   const wrQ=qs.filter((q,i)=>res[i]===false);lastWrong=new Set(wrQ.map(qKey));
@@ -3898,7 +4091,10 @@ function sfx(k){
   else if(k==='win')[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>tone(f,.22,.09,0,'triangle'),i*120));
 }
 const MEL=[523,587,659,523,659,784,659,587,523,587,659,523,587,392];let mi=0;
-function startMusic(){clearInterval(mtimer);mtimer=setInterval(()=>{tone(MEL[mi++%MEL.length],.22,.025,1)},420)}
+function startMusic(){clearInterval(mtimer);mtimer=0;if(!S.set.music||document.hidden)return;mtimer=setInterval(()=>{tone(MEL[mi++%MEL.length],.22,.025,1)},420)}
+/* ẩn app: dừng nhạc và ngủ bộ âm thanh để đỡ tốn pin */
+let musicWas=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){musicWas=!!mtimer;clearInterval(mtimer);mtimer=0;if(AC&&AC.state==='running')AC.suspend()}else{if(AC)AC.resume();if(musicWas)startMusic()}});
 $('musicBtn').onclick=()=>{S.set.music=S.set.music?0:1;save();setIcons();ac();startMusic()};
 /* ---- Giọng đọc tiếng Việt: chọn đúng giọng vi-VN, chuẩn hoá chữ trước khi đọc ---- */
 let VOICES=[];
@@ -4002,7 +4198,7 @@ $('start').onclick=()=>{ac();startMusic();start()};
 $('resume').onclick=()=>{ac();startMusic();resume()};
 $('spk').onclick=()=>speak(qs[idx].say);
 $('quit').onclick=()=>{stopTimer();mode='normal';S.game=null;save();buildHome();show('home')};
-$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='boss')startBoss();else if(mode==='duo')startDuo();else if(mode==='daily'){buildHome();show('home')}else start()};
+$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='duo')startDuo();else if(mode==='daily'){buildHome();show('home')}else start()};
 $('home2').onclick=()=>{buildHome();show('home')};
 /* ================= v3.0: minigame, cơ chế chơi, đồ hoạ ================= */
 const CHECK='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4032,28 +4228,6 @@ $('home2').addEventListener('click',()=>{
   requestAnimationFrame(()=>{c.style.transform='translate(-'+(r.left-20)+'px,-'+(r.top-30)+'px) scale(.08)';c.style.opacity='.2'});
   setTimeout(()=>c.remove(),900);
 });
-
-/* ---------- Boss ---------- */
-const BOSS=[{n:'Slime Bự',c:'#6fd16f',d:'#3da83d'},{n:'Mây Đen',c:'#9db0d3',d:'#5d7099'},{n:'Robot Gỉ',c:'#ff9a7a',d:'#d65a3c'}];
-function bossSVG(k){
-  const B=BOSS[k],face=`<circle cx="76" cy="92" r="15" fill="#fff" stroke="#2b2b3a" stroke-width="3"/><circle cx="124" cy="92" r="15" fill="#fff" stroke="#2b2b3a" stroke-width="3"/><circle cx="79" cy="95" r="6" fill="#2b2b3a"/><circle cx="121" cy="95" r="6" fill="#2b2b3a"/><path d="M58 72l32 10M142 72l-32 10" stroke="#2b2b3a" stroke-width="6" stroke-linecap="round"/>`;
-  if(k===0)return `<svg viewBox="0 0 200 180"><path d="M30 150Q18 90 60 60Q100 30 140 60Q184 90 170 150Q100 168 30 150Z" fill="${B.c}" stroke="${B.d}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="70" cy="64" rx="22" ry="10" fill="#fff" opacity=".4"/>${face}<path d="M72 130q28-22 56 0" fill="#7a1f1f" stroke="#2b2b3a" stroke-width="4" stroke-linejoin="round"/></svg>`;
-  if(k===1)return `<svg viewBox="0 0 200 180"><g fill="${B.c}" stroke="${B.d}" stroke-width="6"><circle cx="60" cy="100" r="36"/><circle cx="104" cy="70" r="44"/><circle cx="146" cy="104" r="34"/><rect x="40" y="100" width="124" height="40" rx="20"/></g><g fill="${B.c}"><circle cx="60" cy="100" r="32"/><circle cx="104" cy="70" r="40"/><circle cx="146" cy="104" r="30"/><rect x="44" y="104" width="116" height="32" rx="16"/></g>${face}<path d="M96 138l-10 22 14-4-6 20 22-28-14 4 8-14z" fill="#ffd23a" stroke="#e0a100" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
-  return `<svg viewBox="0 0 200 180"><path d="M100 20v18" stroke="#6b3a28" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="18" r="8" fill="#ffd23a" stroke="#6b3a28" stroke-width="3"/><rect x="38" y="38" width="124" height="116" rx="26" fill="${B.c}" stroke="${B.d}" stroke-width="6"/><rect x="52" y="52" width="96" height="30" rx="12" fill="#fff" opacity=".25"/>${face}<rect x="68" y="124" width="64" height="20" rx="6" fill="#3a2a2a"/><path d="M82 124v20M100 124v20M118 124v20" stroke="${B.c}" stroke-width="3"/><circle cx="50" cy="110" r="5" fill="${B.d}"/><circle cx="150" cy="110" r="5" fill="${B.d}"/></svg>`;
-}
-function bossSetup(hp){
-  bossHp=hp;const B=BOSS[bossK];
-  $('scene').innerHTML=`<div class="boss"><div class="bname">${B.n}</div><div class="bhp"><i id="bhpf"></i></div><div class="bchar" id="bchar">${bossSVG(bossK)}</div><div class="bfx" id="bfx"></div></div>`;
-  bossBar();
-}
-function bossBar(){const f=$('bhpf');if(f){f.style.width=Math.max(0,bossHp)+'%';f.className=bossHp<=30?'low':''}}
-function bossHit(ok){
-  const c=$('bchar');if(!c)return;
-  if(ok){bossHp-=12.5;bossBar();c.classList.remove('hurt','taunt');void c.offsetWidth;c.classList.add('hurt');
-    const d=document.createElement('b');d.textContent='-12';d.style.left=(30+Math.random()*40)+'%';$('bfx').appendChild(d);setTimeout(()=>d.remove(),900);
-    if(bossHp<=0){c.classList.add('dead');setTimeout(()=>confetti(c,36),200)}}
-  else{c.classList.remove('hurt','taunt');void c.offsetWidth;c.classList.add('taunt')}
-}
 
 /* ---------- Thử thách hằng ngày ---------- */
 
@@ -5113,6 +5287,7 @@ function raceLaneAt(G, lf) {
 function raceLoop(ts) {
   const scr = $('raceScr');
   if (!scr || !scr.classList.contains('on')) { RS.raf = 0; return; }
+  if (RS.last && ts - RS.last < 15.5) { RS.raf = requestAnimationFrame(raceLoop); return; } /* tối đa 60 hình/giây */
   const dt = Math.min(.05, (ts - (RS.last || ts)) / 1000); RS.last = ts; RS.t += dt;
   raceResize(); raceStep(dt); raceDraw();
   RS.raf = requestAnimationFrame(raceLoop);
@@ -6417,8 +6592,7 @@ $('roomView').onclick=e=>{
 };
 
 /* ---------- Capy đồng hành trên trang chủ ---------- */
-function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
-  $('parkSub').textContent='Capy Đua Xe 95'}
+function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;}
 $('mascot').onclick=()=>{buildRoom();show('roomScr')};
 
 /* ---------- Chế độ trong màn bài học ---------- */
@@ -6465,7 +6639,7 @@ function aprShot(k){
 function showUi(){
   const t=S.set.theme||'light',big=!!S.set.big;
   $('themeChips').innerHTML=APR.map(([k,n])=>`<button class="aprt ${t===k?'sel':''}" data-th="${k}" aria-label="${n}" aria-pressed="${t===k}"><span class="aprs">${aprShot(k)}</span><span class="aprl">${n}</span><span class="aprc"></span></button>`).join('');
-  $('sizeChips').innerHTML=[[0,'Vừa',24,5],[1,'Chữ to',36,7]].map(([v,n,fs,bh])=>`<button class="aprt ${(big?1:0)===v?'sel':''}" data-sz="${v}" aria-label="${n}" aria-pressed="${(big?1:0)===v}"><span class="aprs fs"><b style="font-size:${fs}px">Aa</b><i style="height:${bh}px"></i><i style="height:${bh}px;width:50%"></i></span><span class="aprl">${n}</span><span class="aprc"></span></button>`).join('');
+  $('sizeChips').innerHTML=[[0,'Vừa',.82],[1,'Chữ to',1.12]].map(([v,n,k])=>`<button class="aprt ${(big?1:0)===v?'sel':''}" data-sz="${v}" aria-pressed="${(big?1:0)===v}"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(${k}) translate(-12 -12)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L9 5l6 14M5.2 14h7.6"/><path d="M21 12v7M21 14.5a3 3 0 1 0 0 2"/></g></svg><span class="aprl">${n}</span></button>`).join('');
 }
 $('themeChips').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.set.theme=b.dataset.th;save();applyTheme();showUi()};
 $('sizeChips').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;S.set.big=b.dataset.sz==='1';save();applyTheme();showUi()};
@@ -6485,75 +6659,6 @@ setIcons();buildHome();checkUpdate(1);
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='0'))e.preventDefault()});
 })();
 </script>
-<style>
-/* ===== v3.18.0: minigame Đấu Boss ===== */
-.park-games{grid-auto-flow:row}
-@media (orientation:landscape) and (min-width:640px){#parkScr .park-games{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #parkScr .pg-card{padding:8px 10px}html:not(.ipad) #parkScr .pg-desc{display:none}}
-.tpop-grid .card:not(.sel),#raceTopics.multi .card:not(.sel){opacity:.65}
-#raceTopics.multi .card.sel::after,.tpop-grid.multi .card.sel::after{content:"✓";font-weight:900;color:var(--blue);line-height:1}
-#bossScr.on{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:10px;padding:10px;max-width:1200px;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden}
-html.ipad #bossScr.on{height:100%!important;padding:6px 20px;overflow:hidden}
-@media (orientation:landscape){#bossScr.on{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}}
-.ba{position:relative;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;padding:8px 10px;gap:4px;background:radial-gradient(70% 45% at 50% 88%,var(--glow),transparent 70%),linear-gradient(#111943,#2b2b78 60%,#4b3a93);color:#fff;font-weight:900}
-.ba-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ba-hp{height:14px;border-radius:99px;background:#0006;border:2px solid #fff6;overflow:hidden;flex:none}
-.ba-hp i{display:block;height:100%;background:linear-gradient(#ff9a7a,#e8264a);transition:width .5s}
-.ba-info{display:flex;justify-content:space-between;font-size:13px}
-.ba-stage{flex:1;min-height:0;position:relative}
-.ba-stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bz-idle{animation:bzIdle 2.6s ease-in-out infinite;transform-origin:120px 190px}
-@keyframes bzIdle{50%{transform:translateY(-8px) scale(1.02,.98)}}
-.hit .bz-body{animation:bzHit .55s;transform-origin:120px 130px}
-@keyframes bzHit{15%{transform:translateX(16px) rotate(7deg) scale(.93);filter:brightness(2.2)}35%{transform:translateX(-12px) rotate(-5deg)}55%{transform:translateX(7px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}}
-.atk .bz-body{animation:bzAtk .6s;transform-origin:120px 190px}
-@keyframes bzAtk{45%{transform:translateY(18px) scale(1.16)}}
-.dead .bz-body{animation:bzDie 1.4s forwards;transform-origin:120px 130px}
-@keyframes bzDie{40%{transform:rotate(-12deg) scale(1.1);filter:brightness(2.5)}100%{transform:translateY(90px) rotate(60deg) scale(.15);opacity:0}}
-.bfx{position:absolute;pointer-events:none;left:50%;top:45%;z-index:3}
-.borb{width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(#fff,#ffe14d 45%,#ff8a1f);box-shadow:0 0 22px 8px #ffb21f;animation:borb .28s ease-in forwards}
-@keyframes borb{from{transform:translate(-90px,160px) scale(.5)}}
-.bnum{font-size:38px;color:#ffe14d;-webkit-text-stroke:2px #a32600;white-space:nowrap;transform:translate(-50%,-50%);animation:bnum .9s forwards}
-@keyframes bnum{20%{transform:translate(-50%,-90%) scale(1.35)}100%{transform:translate(-50%,-220%);opacity:0}}
-.bspk{width:11px;height:11px;border-radius:3px;background:#ffe14d;animation:bspk .6s ease-out forwards}
-@keyframes bspk{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(0)}}
-#bossScr .right{min-height:0;margin:0;padding:10px;gap:8px;overflow-y:auto;justify-content:flex-start}
-#bossScr .q{min-height:0;padding:6px 8px;gap:4px}
-#bossScr .q .s{font-size:clamp(14px,2.6dvh,26px)}
-#bossScr .q .t{font-size:clamp(28px,7dvh,72px)}
-#bossScr .q .em{font-size:clamp(20px,4.5dvh,48px);line-height:1.15}
-#bossScr .opts{margin:0;gap:8px;flex:none}
-#bossScr .opt{padding:clamp(8px,2.6dvh,30px) 4px;font-size:clamp(24px,5.5dvh,56px)}
-#bossScr .opts.txt .opt{font-size:clamp(14px,2.6dvh,24px)}
-.bend{position:absolute;inset:0;z-index:4;background:#0b1030dd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
-.bend b{font-size:26px}.bend .big{width:auto;margin:4px;padding:10px 24px;font-size:17px}
-</style>
-<style>
-.e1,.e2,.mw,.dz{display:none}
-.bzcapy .e-shut,.bzcapy .e-joy,.bzcapy .m-o,.bzcapy .zz,.bzcapy .hearts{display:none}
-.bzcapy .rm-eye,.bzcapy .rm-mouth{transform-box:fill-box;transform-origin:50% 50%}
-.bzcapy .rm-eye{animation:blink 3.4s infinite}
-.bzcapy .rm-mouth{animation:talk 1.8s ease-in-out infinite}
-.hit .bzcapy .e-open,.hit .bzcapy .rm-mouth,.dead .bzcapy .e-open,.dead .bzcapy .rm-mouth{display:none}
-.ba-stage>svg{filter:drop-shadow(0 10px 12px #0008)}
-.e0,.mo{transform-box:fill-box;transform-origin:50% 50%}
-.e0{animation:blink 3.4s infinite}
-.mo{animation:talk 1.8s ease-in-out infinite}
-@keyframes talk{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.45)}50%{transform:scaleY(1.12)}70%{transform:scaleY(.6)}}
-.hit .e0,.hit .mo,.dead .e0,.dead .mo{display:none}
-.hit .e1,.hit .mw,.dead .mw,.dead .e2{display:inline}
-.dead .dz{display:inline;animation:spin 1.2s linear infinite;transform-origin:120px 40px}
-.dead .bz-body{animation:bzDizzy 3s forwards;transform-origin:120px 190px}
-@keyframes bzDizzy{12%,36%,60%{transform:rotate(-13deg)}24%,48%{transform:rotate(13deg)}72%{transform:rotate(8deg);opacity:1}100%{transform:translateY(60px) rotate(75deg) scale(.5);opacity:0}}
-</style>
-<style>
-.screen .q.fit{justify-content:safe center}
-.q.fit>*{flex-shrink:0;max-width:100%}
-.q .em,.q .t,.q .s{overflow-wrap:anywhere}
-#bossScr .q{flex:1 1 0;min-height:110px}
-@media (orientation:landscape) and (max-height:560px){.screen .q.fit{padding-top:4px;padding-bottom:4px;gap:2px}.screen .q.fit .spk{width:30px;height:30px;margin-top:0}}
-@media (orientation:portrait){#bossScr.on{grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}}
-</style>
 <script>
 /* Tự thu nhỏ nội dung câu hỏi khi cao/rộng hơn khung */
 (function(){
@@ -6575,7 +6680,14 @@ function fitOpts(o){
   while(f>13&&b.clientWidth&&b.scrollWidth>b.clientWidth+1){f-=2;b.style.setProperty('font-size',f+'px','important')}});
 }
 let raf=0;const all=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.querySelectorAll('.screen.on .q').forEach(fit);document.querySelectorAll('.screen.on .opts').forEach(fitOpts)})};
-new MutationObserver(all).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
+/* chỉ theo dõi khung câu hỏi, đáp án và việc đổi màn (không chạy lại vì pháo giấy, hiệu ứng) */
+const mo=new MutationObserver(all), so=new MutationObserver(all);
+const watch=()=>{document.querySelectorAll('.screen .q,.screen .opts').forEach(e=>{if(!e.dataset.fw){e.dataset.fw=1;mo.observe(e,{subtree:true,childList:true,characterData:true})}})};
+document.querySelectorAll('.screen').forEach(e=>so.observe(e,{attributes:true,attributeFilter:['class']}));
+watch();
+const boss=document.getElementById('bossScr');
+new MutationObserver(()=>setTimeout(()=>{watch();all()},0)).observe(document.body,{childList:true});
+document.addEventListener('click',()=>setTimeout(()=>{watch();all()},0),true);
 new ResizeObserver(all).observe(document.body);
 addEventListener('resize',all);addEventListener('orientationchange',()=>setTimeout(all,250));
 })();
@@ -6743,23 +6855,6 @@ let bag=[];window.mixNext=()=>{if(!bag.length)bag=shuffle([...picked()]);return 
 if(S.game&&S.game.mode==='boss'){S.game=null;save();buildHome()}
 })();
 </script>
-<style>
-/* ===== PC / màn hình lớn 16:9: phóng cả giao diện bằng zoom (chữ và SVG được vẽ lại, không kéo giãn) ===== */
-html.pc .screen.on{zoom:var(--z);width:100%;max-width:1220px;margin-inline:auto;box-sizing:border-box}
-html.pc #home.on{zoom:calc(var(--z) * .84)}
-html.pc #settings.on{height:auto!important;justify-content:flex-start;padding-top:24px}
-html.pc #settings.on>.panel{overflow:visible;max-height:none;flex:none}
-html.pc #play.on,html.pc #bossScr.on,html.pc #raceScr.on,html.pc #cookScr.on{height:var(--pch)!important;min-height:0!important}
-html.pc #parkSetupScr.on{height:var(--pch)!important;min-height:0!important;overflow-y:auto}
-html.pc #lesson.on,html.pc #parkScr.on,html.pc #settings.on{display:flex;flex-direction:column;justify-content:safe center;min-height:var(--pch)!important}
-html.pc #lesson.on>*,html.pc #parkScr.on>*,html.pc #settings.on>*{flex-shrink:0}
-html.pc #parkScr .pg-card{min-height:380px;justify-content:center}
-html.pc #parkScr .pg-art svg{width:150px;height:130px}
-html.pc #parkSetupScr #raceTopics{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:1fr}
-html.pc .mbox,html.pc .tpop-box{zoom:var(--z)}
-html.pc .ba-stage>svg{filter:none}
-html.pc body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-</style>
 <script>
 (function(){
 const root=document.documentElement;
@@ -6774,24 +6869,9 @@ function pc(){
 addEventListener('resize',pc);pc();
 })();
 </script>
-<style>
-/* ===== Cấp đồ hoạ: yếu / thường / 2K / 4K ===== */
-html.g-low *,html.g-low *::before,html.g-low *::after,html.g-std *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.g-low .ba-stage>svg,html.g-std .ba-stage>svg{filter:none}
-html.g-low .bz-idle,html.g-low .e0,html.g-low .mo,html.g-low .rm-eye,html.g-low .rm-mouth,html.g-low #play .left svg *,html.g-low .dead .dz{animation:none!important}
-html.g-low .bspk{display:none}
-html.g-2k svg,html.g-4k svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
-html.g-4k .ba-hp i{box-shadow:0 0 14px #ff6b81}
-html.g-4k .borb{box-shadow:0 0 36px 16px #ffb21f}
-html.g-4k .bnum{text-shadow:0 0 18px #ffb21f}
-html.g-4k .bspk{box-shadow:0 0 10px 3px #ffd23a}
-#gfxBox{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 0;font-weight:900;font-size:14px}
-#gfxBox b{margin-right:4px}#gfxBox .pill{font-size:13px;padding:5px 10px}
-#gfxBox .pill.sel{border-color:var(--blue);color:var(--blue)}
-#gfxBox small{opacity:.65;font-size:11px}
-</style>
 <script>
 (function(){
+const GI={auto:'<path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4h4M4 13a8 8 0 0 0 14.5 4.500M20 20v-4h-4"/>','4k':'<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/>','2k':'<path d="M7 4h10l4 6-9 10-9-10zM3 10h18"/>',std:'<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/>',low:'<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>'};
 const N={'4k':'4K','2k':'2K',std:'Thường',low:'Yếu'}, ORDER=['low','std','2k','4k'];
 let slow=false;
 function detect(){
@@ -6810,10 +6890,9 @@ function apply(){
  ORDER.forEach(k=>c.toggle('g-'+k,k===l));
  const box=document.getElementById('gfxBox');if(!box)return;
  const cur=N[S.set.gfx]?S.set.gfx:'auto';
- box.innerHTML='<b>Đồ hoạ</b>'+['auto','4k','2k','std','low'].map(k=>`<button type="button" class="pill ${k===cur?'sel':''}" data-g="${k}">${N[k]||'Tự động'}</button>`).join('')+(cur==='auto'?`<small>Đang dùng: ${N[l]}</small>`:'');
+ box.innerHTML='<b>Đồ hoạ</b>'+['auto','4k','2k','std','low'].map(k=>`<button type="button" class="pill ${k===cur?'sel':''}" data-g="${k}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GI[k]}</svg>${N[k]||'Tự động'}</button>`).join('')+(cur==='auto'?`<small>Đang dùng: ${N[l]}</small>`:'');
 }
 const tab=document.getElementById('tab-ver');
-tab.insertAdjacentHTML('beforeend','<div id="gfxBox"></div>');
 document.getElementById('gfxBox').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.set.gfx=b.dataset.g;save();apply();sfx('ok')};
 const baseConfetti=confetti;
 confetti=function(el,n){const k={low:.3,std:.8,'2k':1,'4k':1.6}[level()];return baseConfetti(el,Math.round((n||20)*k))};
@@ -6822,19 +6901,6 @@ apply();
 setTimeout(()=>{if(document.hidden)return;let n=0,t0=0;const f=t=>{t0=t0||t;if(++n<90)return requestAnimationFrame(f);slow=(n-1)*1000/(t-t0)<40;apply()};requestAnimationFrame(f)},2500);
 })();
 </script>
-<style>
-.screen .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.screen .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.screen .opts .opt{min-width:0;overflow:hidden}
-.screen .q{min-height:0}
-.screen .q .t.long{font-size:clamp(18px,3.4dvh,34px)!important;line-height:1.35;white-space:normal}
-#raceScr .right,#cookScr .right{min-width:0;min-height:0}
-#raceScr .q,#cookScr .q{flex:1 1 0;overflow:hidden}
-#raceScr .opts,#cookScr .opts{flex:none}
-#raceScr .opt,#cookScr .opt{max-height:18dvh;min-height:52px}
-@media (orientation:portrait){#raceScr .q,#cookScr .q{flex:1 0 auto;height:auto!important;min-height:180px!important;overflow:visible}#raceScr .right,#cookScr .right{flex:1 0 auto;height:auto}#raceScr .q .t.long,#cookScr .q .t.long{font-size:clamp(17px,2.4dvh,34px)!important}}
-@media (orientation:portrait) and (max-width:520px){html:not(.ipad) #cookScr .opt{padding:8px 4px;max-height:64px}html:not(.ipad) #cookScr .q{min-height:150px!important}}
-</style>
 <script>
 /* Thoát màn / quay lại: tắt ngay giọng đọc, bỏ các lượt đọc đang chờ */
 (function(){
@@ -6852,6 +6918,63 @@ finishRace=guard(finishRace,'ropts');
 finishCooking=guard(finishCooking,'copts');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 addEventListener('pagehide',hush);
+})();
+</script>
+<script>
+/* ===== Phạm vi tự nhập (5–1000) ===== */
+(function(){
+const custom=()=>!S.auto[topic]&&!RANGES.includes(range);
+const baseBuild=buildLesson;
+buildLesson=function(){
+ baseBuild();
+ const on=custom();
+ $('ranges').insertAdjacentHTML('beforeend',`<button type="button" class="rc custom ${on?'sel':''}" data-r="custom" style="--c1:#8fd3ff;--c2:#3b8cf0;--sh:#2563b8"><span class="rl">✏️ Tự nhập phạm vi</span><b class="rn">${on?'Phạm vi '+range:'Nhập số'}</b></button>`);
+};
+const baseClick=$('ranges').onclick;
+$('ranges').onclick=e=>{
+ const b=e.target.closest('[data-r]');if(!b)return;
+ if(b.dataset.r!=='custom')return baseClick(e);
+ showModal(`<h3>Nhập phạm vi học</h3><input class="crin" id="crIn" type="number" inputmode="numeric" min="5" max="1000" placeholder="50" value="${custom()?range:''}"><div class="crq">${[30,50,70,200,500].map(n=>`<button type="button" class="pill" data-n="${n}">${n}</button>`).join('')}</div><div id="crErr" style="min-height:20px;color:#d6455d;font-weight:800"></div><button class="big" id="crOk">Chọn</button><button class="big alt" id="crNo">Huỷ</button>`);
+ const input=$('crIn');
+ input.closest('div').querySelector('.crq').onclick=ev=>{const p=ev.target.closest('[data-n]');if(p)input.value=p.dataset.n};
+ const ok=()=>{const n=Number(input.value);
+  if(!Number.isInteger(n)||n<5||n>1000){$('crErr').textContent='Nhập một số từ 5 đến 1000';return}
+  S.auto[topic]=0;range=S.range=n;save();closeModal();buildLesson()};
+ $('crOk').onclick=ok;$('crNo').onclick=closeModal;
+ input.onkeydown=ev=>{if(ev.key==='Enter')ok()};
+};
+})();
+</script>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const wrap=(nodes,cls)=>{if(!nodes.length)return;const g=document.createElementNS(NS,'g');g.setAttribute('class',cls);nodes[0].before(g);g.append(...nodes);return g};
+const add=(svg,html,first)=>svg.insertAdjacentHTML(first?'afterbegin':'beforeend',html);
+function animate(){
+ document.querySelectorAll('#parkScr .pg-card').forEach(card=>{
+  const svg=card.querySelector('.pg-art svg');if(!svg||svg.dataset.an)return;svg.dataset.an=1;
+  const k=card.dataset.pg, kids=[...svg.children].filter(e=>!/^(defs|clipPath)$/i.test(e.tagName));
+  if(k==='race'){
+   const body=wrap(kids.slice(1),'an-bob');body.style.animationDuration='.65s';
+   body.querySelectorAll('circle[r="10"]').forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');
+    body.insertAdjacentHTML('beforeend',`<g class="an-wheel"><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="none"/><path d="M${x-7} ${y}h14M${x} ${y-7}v14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>`)});
+   add(svg,'<path class="an-line" d="M-8 42h20M-12 52h24M-4 62h16" stroke="#9aa8c8" stroke-width="2.5" stroke-linecap="round" fill="none"/>',true);
+  }else if(k==='ice'){
+   const star=kids[kids.length-1];star.classList.add('an-star');
+   const glass=wrap(kids.slice(1,-1),'an-bob');
+   wrap([...glass.querySelectorAll(':scope>circle, :scope>path[stroke="#3a7d44"]')],'an-cherry');
+  }else if(k==='rest'){
+   const groups=kids.filter(e=>e.tagName==='g');
+   groups.forEach((g,i)=>{const w=wrap([g],'an-bob');w.style.animationDelay=(-i*1.3)+'s'});
+   svg.querySelectorAll('.bot-arm.r').forEach(e=>e.classList.add('an-wave'));
+   [...svg.children].filter(e=>e.tagName==='path').forEach(e=>e.classList.add('an-star'));
+  }else if(k==='boss'){wrap(kids,'an-bob')}
+ });
+}
+const base=buildPark;
+buildPark=function(){const r=base.apply(this,arguments);animate();return r};
+animate();
 })();
 </script>
 </body>
