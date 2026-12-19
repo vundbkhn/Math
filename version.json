@@ -1,5 +1,5 @@
 {
-  "version": "3.30.0",
+  "version": "3.31.8",
   "app": "Bé Học Toán",
-  "notes": "Dọn mã nguồn, giao diện giữ nguyên."
+  "notes": "Thử thách bài 2: thêm so sánh biểu thức với biểu thức, xếp 3 số vào dãy so sánh, chọn số điền vào ô trống."
 }
